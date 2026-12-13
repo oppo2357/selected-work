@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102f34">
+<meta name="description" content="Drain a tidal lock, ride the float and ring the bell for the last ferry. A short first-person level by offcanon studio.">
+<title>Return Bell · offcanon studio</title>
+<link rel="icon" type="image/svg+xml" href="bell.svg">
+<link rel="preload" as="font" href="narrow.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="body.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="title">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="vessel" viewBox="0 0 60 52">
+<path fill="currentColor" d="M1 24h58L48 37H11zm10-13h36v10H11zm8-10h8v9h-8zm15 5h9v5h-9z"/>
+<path fill="none" stroke="currentColor" stroke-width="4" d="M0 44q5 5 10 0t10 0 10 0 10 0 10 0 10 0"/>
+</symbol>
+<symbol id="arrow" viewBox="0 0 34 22"><path d="M1 11h30M20 1l11 10-11 10" stroke="currentColor" stroke-width="3" fill="none"/></symbol>
+<symbol id="horn" viewBox="0 0 26 26"><path d="M2 9h5l7-6v20l-7-6H2Z" fill="currentColor"/><path d="M17 8q5 5 0 10m3-14q8 9 0 18" stroke="currentColor" stroke-width="1.8" fill="none"/></symbol>
+<symbol id="break" viewBox="0 0 22 22"><path fill="currentColor" d="M4 3h5v16H4zm9 0h5v16h-5z"/></symbol>
+<symbol id="parcel" viewBox="0 0 24 22"><path fill="none" stroke="currentColor" stroke-width="2.1" d="M1 3.5h22v15H1zM2 5l10 7L22 5"/></symbol>
+<symbol id="crest" viewBox="0 0 32 32"><path d="M4 24c6-5 2-13 7-17 3-3 7-3 10 0 5 4 1 12 7 17ZM14 26q2 6 4 0M14 2h4v5h-4z" fill="currentColor"/></symbol>
+</svg>
+<canvas id="sea" aria-label="Lock Seven, a first-person harbor level"></canvas>
+<div id="vignette"></div>
+<header id="toolbar">
+<button id="block" class="minibtn" title="Toggle the playable blockout (B)" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 7v11l-10 5-10-5V7zM2 7l10 5 10-5M12 12v11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>Blockout</span></button>
+<button id="sound" class="minibtn" aria-label="Sound" aria-pressed="true" title="Sound (M)"><svg aria-hidden="true"><use href="#horn"/></svg><span>Sound on</span></button>
+<button id="pause" class="minibtn" aria-label="Pause" title="Pause or show controls (P)"><svg aria-hidden="true"><use href="#break"/></svg></button>
+</header>
+<section id="splash" aria-labelledby="title">
+<div class="ink"><div class="by"><svg aria-hidden="true"><use href="#vessel"/></svg><span>offcanon studio</span></div>
+<h1 id="title">Return<span>Bell</span></h1>
+<p>Ring the bell for the last ferry.</p>
+<button class="primary" id="play" disabled><span>Loading the lock…</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+</div>
+<p class="slip">Lock No. 07 <span>·</span> First person <span>·</span> 2 min</p>
+<a id="credits" href="licenses.txt" rel="noopener" target="_blank">Credits</a>
+</section>
+<section id="hud">
+<div id="metric" hidden></div>
+<div id="objective"><svg aria-hidden="true"><use href="#crest"/></svg><div><strong id="task"></strong><div id="cargo" hidden><svg aria-hidden="true"><use href="#parcel"/></svg>Post collected</div></div></div>
+<div id="reticle" aria-hidden="true"></div>
+<div id="message"><div id="note" role="status"></div><div id="lesson"></div></div>
+<button id="act" class="primary" hidden><kbd id="hotkey">E</kbd><span></span></button>
+<div id="look" hidden>Drag to look</div>
+<div id="pad" aria-hidden="true"><i></i></div>
+</section>
+<section id="menu" aria-labelledby="paused">
+<div><div class="by"><svg aria-hidden="true"><use href="#vessel"/></svg><span>Lock No. 07</span></div>
+<h2 id="paused">Paused</h2>
+<div class="guide keys">
+<p><b>W A S D</b>Walk</p><p><b>Mouse or drag</b>Look around</p><p><b>Arrow keys</b>Walk and turn</p><p><b>E or click</b>Use</p><p><b>B</b>Toggle blockout</p><p><b>P</b>Pause or resume</p>
+</div>
+<div class="guide fingers"><p>Use the left pad to walk. Swipe elsewhere to look around. Tap the gold prompt to interact.</p></div>
+<p id="tip"></p>
+<button id="resume" class="primary">Resume<svg aria-hidden="true"><use href="#arrow"/></svg></button><button id="reset" class="quiet">Restart</button>
+</div>
+</section>
+<div id="veil"></div>
+<section id="win">
+<div class="by"><svg aria-hidden="true"><use href="#vessel"/></svg><span id="receipt"></span></div>
+<h2 id="farewell"></h2><p id="postscript"></p>
+<button class="primary" id="again">Play again<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+</section>
+<section id="problem" hidden>
+<h2>Return Bell</h2><p id="reason">This level needs WebGL 2. Try a current browser with graphics acceleration enabled.</p><button id="reload" class="primary">Retry</button>
+</section>
+<noscript>Enable JavaScript to play Return Bell.</noscript>
+<script src="game.js"></script>
+</body>
+</html>
