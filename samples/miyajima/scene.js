@@ -61,7 +61,27 @@ async function start(){
   const water=makeWater(scene,sun);
   let transition=null,active='gate',last=0,waterTime=0;
   const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  // With still water there is no reason to redraw a stationary scene.
+  let pending=false;
+  function invalidate(){
+    if(pending || document.hidden)return;
+    pending=true;
+    requestAnimationFrame(frame);
+  }
+  controls.addEventListener('change',invalidate);
+  document.addEventListener('visibilitychange',invalidate);
+  canvas.addEventListener('webglcontextrestored',()=>{
+    for(const light of [sun,gateSun])light.shadow.needsUpdate=true;
+    invalidate();
+  });
+  controls.enableDamping=!reduced.matches;
+  reduced.addEventListener('change',()=>{
+    controls.enableDamping=!reduced.matches;
+    if(reduced.matches && transition)view(active,true);
+    invalidate();
+  });
   function view(key,instant=false){
+    invalidate();
     const v=views[key],target=new T.Vector3(...v.target);
     const scale=Math.max(1,1.02/camera.aspect);
     const position=new T.Vector3(...v.offset).multiplyScalar(scale).add(target);
@@ -72,7 +92,7 @@ async function start(){
     });document.querySelector('#detail').textContent=v.text;
   }
   document.querySelectorAll('button[data-view]').forEach(el=>el.onclick=()=>view(el.dataset.view));
-  controls.addEventListener('start',()=>{transition=null;});
+  controls.addEventListener('start',()=>{transition=null;invalidate();});
   controls.listenToKeyEvents(canvas);controls.keys={LEFT:'ArrowLeft',UP:'ArrowUp',RIGHT:'ArrowRight',BOTTOM:'ArrowDown'};
   canvas.addEventListener('keydown',e=>{
     if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
@@ -83,10 +103,13 @@ async function start(){
     s.phi=T.MathUtils.clamp(s.phi,.12,controls.maxPolarAngle);
     camera.position.copy(controls.target).add(new T.Vector3().setFromSpherical(s));controls.update();
   });
-  function resize(){renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);camera.aspect=canvas.clientWidth/canvas.clientHeight;camera.updateProjectionMatrix();}
+  function resize(){renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);camera.aspect=canvas.clientWidth/canvas.clientHeight;camera.updateProjectionMatrix();invalidate();}
   new ResizeObserver(resize).observe(canvas);resize();view('gate',true);
   function frame(now){
-    if(document.hidden || (now-last<32 && !transition))return;
+    pending=false;
+    if(document.hidden)return;
+    if(!reduced.matches)invalidate();
+    if(!reduced.matches && now-last<32 && !transition)return;
     const dt=Math.min((now-last)/1000,.12);last=now;
     if(transition){const t=T.MathUtils.clamp((now-transition.start)/830,0,1),ease=t*t*(3-2*t);
       camera.position.lerpVectors(transition.from,transition.position,ease);controls.target.lerpVectors(transition.at,transition.target,ease);
@@ -94,6 +117,5 @@ async function start(){
     controls.update();if(!reduced.matches)waterTime+=dt*.34;water.material.uniforms.time.value=waterTime;
     renderer.render(scene,camera);canvas.dataset.view=active;canvas.dataset.settled=String(transition===null);status.hidden=true;
   }
-  renderer.setAnimationLoop(frame);
 }
 start().catch(e=>{console.error(e);status.textContent='The live view could not load. Download the torii below to inspect it in 3D.';});
