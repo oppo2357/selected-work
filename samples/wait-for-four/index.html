@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff6dc">
+<title>Wait for Four! · offcanon studio</title>
+<meta name="description" content="One tune for a puzzle, a chase and a tiny victory. A playable orchestral miniature from offcanon studio.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ef4c31' d='M52 16 Q49 3 30 4 Q12 4 14 29 L1 21 Q5 56 32 56 Q57 54 54 23 L64 20Z'/%3E%3Ccircle cx='42' cy='17' r='4' fill='%23182732'/%3E%3C/svg%3E">
+<link rel="preload" href="fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stage.css">
+<script defer src="notes.js"></script>
+<script defer src="player.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><svg viewBox="0 0 42 28" aria-hidden="true"><path d="M3 26Q7 6 17 8T24 20Q29 2 37 2" fill="none" stroke="currentColor" stroke-width="4"/><ellipse cx="7" cy="22" rx="7" ry="5"/><ellipse cx="34" cy="8" rx="7" ry="5"/></svg>offcanon studio</div>
+  <span>Adaptive game music</span>
+</header>
+<h1>Wait for Four<span>!</span></h1>
+<p class="deck">Three birds on the beat. One takes the scenic route.</p>
+
+<figure aria-label="Four little birds hopping to the score">
+<svg id="scene" viewBox="0 0 900 245" role="img" aria-labelledby="bird-title">
+<title id="bird-title">A swallow, a plump robin and a tall heron wait for a yellow chick to catch up.</title>
+<defs>
+ <pattern id="chisel" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M2 0V10" stroke="#fff6dc" stroke-width="2" opacity=".42"/></pattern>
+ <pattern id="speck" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.5" fill="#142b36" opacity=".32"/><circle cx="11" cy="11" r="1.5" fill="#142b36" opacity=".32"/></pattern>
+</defs>
+<g id="staff" fill="none" stroke="#c5b79a" stroke-width="1.7">
+ <path d="M9 126 Q180 129 377 126T891 126 M8 145 Q225 148 455 145T892 145 M10 164 Q202 167 441 164T891 165 M9 183 Q172 186 450 183T892 183"/>
+ <path d="M11 202 Q250 205 452 202 T890 203" stroke="#183039" stroke-width="3.8"/>
+ <path d="M13 126V202 M888 126V203 M880 126V203" stroke="#183039" stroke-width="3"/>
+ <circle cx="871" cy="154" r="4" fill="#183039" stroke="none"/><circle cx="871" cy="174" r="4" fill="#183039" stroke="none"/>
+</g>
+<g fill="#183039" opacity=".11">
+ <ellipse cx="135" cy="207" rx="70" ry="7"/><ellipse cx="309" cy="207" rx="70" ry="7"/>
+ <ellipse cx="484" cy="207" rx="65" ry="7"/><ellipse cx="762" cy="207" rx="46" ry="7"/>
+</g>
+<!-- Each body turns on its own feet. Beaks and wing roots have independent pivots. -->
+<g id="players" fill="#162e3b" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(135 203)">
+ <g class="bird">
+  <path stroke="#162e3b" stroke-width="5.5" fill="none" d="M-8-37L-18-2h14M20-46L23-3h16"/>
+  <path d="M-24-58L-96-91L-81-65L-101-63L-58-40Z"/>
+  <path fill="#29718a" d="M-77-72Q-44-50-22-89C-4-130 50-127 59-83C54-15-42-6-77-72"/>
+  <path fill="#112e3a" d="M-39-66Q-26-73-19-99Q-11-119 9-122L-3-137Q15-135 22-122L28-146Q37-137 34-119Q54-116 59-84L30-73Z"/>
+  <path fill="#fff1c9" d="M-21-29Q-4-37 12-73L58-80Q50-23-21-29"/>
+  <path fill="#df5037" d="M14-79L57-89Q56-66 33-59Z"/>
+  <path d="M-32-70Q-8-105 19-88L4-60L-42-47Z"/>
+  <circle cx="35" cy="-99" r="11" fill="#ffefce"/><circle cx="39" cy="-100" r="5.9"/>
+  <path d="M54-95L84-90L54-83" fill="#e59b12"/>
+  <path class="beak" d="M54-89L79-90L55-78Z" fill="#c84126"/>
+  <g class="wing"><path d="M4-72Q-20-87-78-47Q-26-31 4-72" fill="#12465e"/><path d="M-9-67L-45-49M-25-65L-56-50" stroke="#6ba9a8" fill="none" stroke-width="3.2"/></g>
+ </g>
+</g>
+<g transform="translate(311 203)">
+ <g class="bird">
+  <path stroke="#162e3b" stroke-width="6" fill="none" d="M-15-32L-12-3h13M22-31L17-3h16"/>
+  <path fill="#7e342c" d="M-44-53L-90-72L-85-54L-99-43L-39-39Z"/>
+  <path fill="#d84c32" d="M-63-73C-54-157 64-158 64-78C78 6-76-6-63-73"/>
+  <path fill="#9f3122" d="M-54-100Q-27-136 9-137Q-31-169-35-151L-18-138Q-74-151-55-123L-36-127Z"/>
+  <path fill="#f9ae40" d="M20-87Q46-74 64-82Q73-30 7-21C-37-30-17-76 20-87Z"/>
+  <path d="M-48-57Q-41-110-13-91L16-63L-14-26Z" fill="url(#speck)"/>
+  <path d="M52-103L83-93L52-86Z"/>
+  <path class="beak" d="M53-93L78-93L54-81Z" fill="#87331e"/>
+  <ellipse cx="27" cy="-106" rx="13" ry="14" fill="#fff6dc"/><ellipse cx="32" cy="-106" rx="6" ry="8"/>
+  <path fill="none" stroke="#ffefc6" stroke-width="3.5" d="M18-122Q26-130 31-126"/>
+  <g class="wing"><path d="M-13-82Q-30-88-40-74L-74-53L-48-50Q-58-39-35-41C-4-31 7-75-13-82" fill="#922f29"/><path stroke="#fe9c54" stroke-width="4" d="M-29-71l-19 12M-18-64l-20 13"/></g>
+ </g>
+</g>
+<g transform="translate(483 202)">
+ <g class="bird">
+  <path stroke="#162e3b" stroke-width="5.3" fill="none" d="M-13-88L-19-46L-12-3L2-3M14-69L13-3L29-3"/>
+  <path fill="#28655c" d="M-28-97L-86-115L-65-88L-84-92L-44-73Z"/>
+  <path fill="#5e9c78" d="M27-174C30-202 63-201 62-171Q61-153 35-154C22-141 63-88 23-69Q-43-50-66-104Q-40-97 6-112Q21-114 17-136Z"/>
+  <path fill="#fff0ca" d="M53-160Q43-157 34-158Q31-145 42-117Q52-70 4-66Q29-82 23-114Q12-155 31-178Z"/>
+  <path d="M16-164Q24-184 4-194L20-191L-7-205Q14-208 35-195Q57-203 63-177Q34-181 16-164"/>
+  <path fill="#d88a0d" d="M59-182L124-170L59-172Z"/><path class="beak" fill="#ae3b23" d="M59-174L123-170L58-166Z"/>
+  <circle cx="44" cy="-181" r="8.5" fill="#fff5d9"/><circle cx="47" cy="-182" r="4.7"/>
+  <g class="wing"><path d="M5-116C-24-117-48-87-75-90Q-66-81-56-79Q-36-61-7-77Q13-88 5-116Z" fill="#236359"/><path d="M-9-103Q-26-88-57-80Q-33-68-9-83Z" fill="url(#chisel)"/><path d="M-3-108Q-28-90-49-88" fill="none" stroke="#97c59c" stroke-width="3"/></g>
+ </g>
+</g>
+<g transform="translate(757 202)">
+ <g class="bird">
+  <path d="M-7-28L-18-4L-32-4M9-27L15-11L5-7" fill="none" stroke="#162e3b" stroke-width="5"/>
+  <path fill="#d59312" d="M24-46L65-69L54-47L64-42L34-35Z"/>
+  <path fill="#f7b625" d="M-46-63C-42-110 26-103 34-61L46-46C49-3-52-5-46-63Z"/>
+  <path fill="#ffdf83" d="M-43-54Q-22-63-11-47Q-3-34 26-20Q-34-6-43-54"/>
+  <path fill="#e79610" d="M-16-89Q-20-110-1-119Q4-110-5-101Q19-117 17-105L9-93Z"/>
+  <path d="M-41-72L-66-67L-43-61Z" fill="#d24c27"/><path class="beak" d="M-41-67L-63-67L-43-56Z" fill="#a13820"/>
+  <ellipse cx="-21" cy="-73" rx="10" ry="12" fill="#fff6dc"/><ellipse cx="-24" cy="-72" rx="5.4" ry="7.6"/>
+  <circle cx="-15" cy="-54" r="6.3" fill="#df5927"/>
+  <g class="wing"><path d="M8-55Q18-65 54-43Q52-36 42-38Q48-27 29-33Q8-30 8-55Z" fill="#d8791b"/><path d="M20-51l18 9M19-45l11 7" fill="none" stroke="#ffcb4e" stroke-width="3.4"/></g>
+ </g>
+</g>
+</g>
+<g fill="none" stroke="#c24828" stroke-width="4" stroke-linecap="round">
+ <path d="M655 95Q655 79 670 73 M674 100L689 89 M680 115L695 113"/>
+</g>
+<g id="hopmarks" fill="#182f3b">
+ <path d="M205 50v29c-13-2-17 12-7 12q10 0 10-8V60q12 3 13 12Q225 57 205 50Z" transform="rotate(11 210 81)"/>
+ <path d="M352 38v20c-10-1-13 9-5 9q8 0 8-7V41l17-5v18c-11-1-12 9-6 9q9 0 9-6V29Z" transform="rotate(-9 356 50)"/>
+</g>
+<g fill="none" stroke="#da8d1d" stroke-dasharray="4 9" stroke-linecap="round" stroke-width="3"><path d="M610 171Q654 106 699 174"/></g>
+</svg>
+</figure>
+<section id="desk" aria-label="Music controls">
+ <div class="track" aria-hidden="true"><div id="bars"></div><div id="needle"></div></div>
+ <div class="controls">
+  <button id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M5 2L22 12L5 22Z"/></svg><span id="playText">Play 23s</span></button>
+  <div class="parts" role="group" aria-label="Switch the score">
+   <button type="button" data-part="puzzle" aria-label="Puzzle loop" aria-pressed="false">Puzzle</button>
+   <button type="button" data-part="rush" aria-label="Chase loop" aria-pressed="false">Chase</button>
+   <button type="button" data-part="clear" aria-label="Finish once" aria-pressed="false">Finish</button>
+  </div>
+ </div>
+ <audio id="simple" preload="none" hidden></audio>
+ <p id="status" role="status">Puzzle and Chase loop. Finish plays once.</p>
+</section>
+<footer><a href="wait-for-four.mp3" id="mp3">Listen as MP3 <span>↗</span></a><span>144 BPM<span class="divider"> / </span>F major</span><details><summary>Score notes</summary>
+<div class="credits">
+<p>Four little jumps go C, A, C … F. The bassoon sneaks through the gap. On the final lap, a woodblock gets the gap to itself.</p>
+<p>The two 12-bar loops share a clock. Switch between clarinet and brass on the next beat. Finish brings everyone home at the next bar.</p>
+<p>Original music, illustration and interactive arrangement by offcanon studio. Instrument recordings from <a href="https://versilian-studios.com/vsco-community/">VSCO 2 CE</a> and <a href="https://versilian-studios.com/vcsl/">VCSL</a> by Versilian Studios (CC0). Title set in <a href="fraunces-OFL.txt">Fraunces</a>.</p>
+</div></details></footer>
+<noscript><p>The live player needs JavaScript. The MP3 plays the complete arrangement.</p></noscript>
+</main>
+</body>
+</html>
