@@ -1,0 +1,33 @@
+{
+  "scope": "Rendered shortcode with its CSS and SVG, JavaScript disabled. Click 3 hours, ArrowRight to 4 hours and inspect 940, 342 and 270 CSS pixel containers for horizontal overflow.",
+  "archiveSHA256": "6c251226612794b3d8db1f07ce81855bbdaaa3f7cf1760ed3c1ca945f93e70e9",
+  "records": [
+    {
+      "engine": "chromium",
+      "version": "149.0.7827.55",
+      "widths": [
+        940,
+        342,
+        270
+      ]
+    },
+    {
+      "engine": "firefox",
+      "version": "151.0",
+      "widths": [
+        940,
+        342,
+        270
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "widths": [
+        940,
+        342,
+        270
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "archive": "pressroom-rental.zip",
+  "sha256": "6c251226612794b3d8db1f07ce81855bbdaaa3f7cf1760ed3c1ca945f93e70e9",
+  "wordpress": "7.2",
+  "php": "8.3.37",
+  "database": "SQLite",
+  "themes": [
+    "ipsum",
+    "twentytwentyfive"
+  ],
+  "browser": "Chromium 149.0.7827.55",
+  "runUTC": "2026-12-14T15:47:49.284Z",
+  "passed": [
+    "Dashboard archive upload, Install Now, Activate Plugin and Settings page",
+    "Defaults at 2 hours show $36.00 + $25.00 = $61.00 with JavaScript disabled",
+    "All six duration choices work locally, no requests on selection, no overflow at ten viewport widths from 320 to 1280",
+    "Two independent instances, unique IDs, one stylesheet, Tab entry, arrow selection and visible focus",
+    "No plugin stylesheet on a page without the shortcode",
+    "Settings save and fresh view with 3–5 hours at $12.35 plus $7.50 shows $44.55 at 3 and $69.25 at 5",
+    "Reversed hour limits preserve the complete prior schedule",
+    "PHP validation rejects nine malformed, fractional, zero or out-of-range values",
+    "Single 8-hour option at both pricing caps gives $89,999.91 without wrapping the total",
+    "One cent per hour, all eight choices, zero deposit removes the deposit line",
+    "JavaScript-enabled visitor on an ordinary Shortcode block",
+    "Forced-colors mode and keyboard selection",
+    "Second bundled theme, Twenty Twenty-Five, at 320, 390 and 1280",
+    "Disposable site retains the schedule after deactivation and deletes it on WordPress uninstall"
+  ]
+}
