@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Where New York’s affordable housing starts grew · offcanon</title>
+<meta name="description" content="Compare five fiscal years of affordable housing starts in New York City by borough, income band and type of development.">
+<style>:root{--ink:#142922;--tone:#07594f;--warm:#963b1a;--paper:#fffdf7;--soft:#dde8e2;--cool:#bed2ca;--line:#beccc3;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,Helvetica,sans-serif;--display:Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,p{margin:0}
+[hidden]{display:none!important}
+main{width:min(90%,981px);margin:0 auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);padding:19px 0 13px;font-size:13px}
+.tag{color:var(--tone);display:flex;align-items:center;gap:13px;text-transform:uppercase;font-size:12px;font-weight:700;letter-spacing:.12em}
+.stamp{width:17px;height:20px;display:inline-block;background:linear-gradient(to right,var(--tone) 16%,transparent 16% 27%,var(--tone) 27% 43%,transparent 43% 54%,var(--tone) 54% 71%,transparent 71% 83%,var(--tone) 83%);clip-path:polygon(0 100%,0 49%,25% 49%,25% 19%,46% 19%,46% 44%,75% 44%,75% 0,100% 0,100% 100%)}
+.tag b{font:normal 18px Georgia;color:var(--warm)}
+.hero{display:grid;grid-template-columns:1fr 24.4%;align-items:center;gap:4%;margin:29px 0 26px}
+.block{width:100%;margin-top:8px}
+h1,h2,.read p,.deck{font-family:var(--display);font-weight:400}
+h1{font-size:clamp(37px,4.2vw,55px);letter-spacing:-.044em;line-height:1.045;text-wrap:balance}
+.deck{margin-top:17px;font-size:clamp(17px,1.6vw,20px);line-height:1.42;color:#263d35;text-wrap:pretty}
+.deck strong{font-weight:700;color:#0a5047}
+.controls{display:grid;grid-template-columns:.85fr 1.35fr .92fr auto;gap:clamp(14px,2.55vw,37px);align-items:end;padding:15px 0 18px;border-top:3px solid var(--ink);border-bottom:1px solid var(--line)}
+label{display:block;font-size:14px;font-weight:bold;line-height:1.2}
+label span{font-weight:400}
+button,select{color:var(--ink);font:normal 16px/1.3 Arial,sans-serif;cursor:pointer;margin:0;min-height:44px;border:0;background:none}
+select{width:100%;display:block;margin-top:7px;appearance:none;border:1px solid #718b81;border-radius:3px;padding:8px 32px 8px 12px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='8'%3E%3Cpath d='m1 1 5.5 5.5L12 1' stroke='%2307594f' fill='none' stroke-width='2'/%3E%3C/svg%3E") right 13px center no-repeat}
+button,a{padding:0;color:var(--tone);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+button{font-weight:600;font-size:14px}
+#reset{display:flex;gap:6px;align-items:center;padding-right:3px}
+a:hover,button:hover,summary:hover{color:var(--warm);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #b64c20;outline-offset:4px}
+#display{padding:21px 0 0}
+h2{font-size:28px;line-height:1.22;letter-spacing:-.025em}
+#location{display:inline-block;vertical-align:middle}
+.legend,.legend>span{display:flex;align-items:center}
+.legend{display:inline-flex;gap:24px;margin-left:36px;font-size:14px;vertical-align:middle;color:#263d35}
+.legend>span{gap:7px}
+.legend i{display:block;flex:none;height:13px;width:18px;background:var(--tone)}
+.legend>span+span i{background:var(--cool)}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;text-align:right;font-size:17px}
+th,td{font-weight:400;padding:0}
+th:first-child{text-align:left}
+.series{margin-top:16px}
+.series thead,.bridge thead{font-size:13px;color:#3a534b}
+.series th:first-child{width:7%;padding-left:11px}
+.series th.headbar{font-size:0;text-align:left}
+.series th:nth-child(3),.series th:last-child{width:10%}
+.series tbody td:nth-child(3){font-weight:700;color:var(--tone)}
+.series thead th{padding-bottom:4px}
+.series tbody{line-height:1.1}
+.series tbody th,.series tbody td{height:37px}
+.series tbody th{font-size:15px;position:relative}
+.pair th:before{content:"";position:absolute;top:1px;bottom:1px;left:0;background:#b65125;width:3px}
+.pair th{font-weight:bold}
+.track{background:var(--cool);height:24px}
+.track>div{height:100%;background:var(--tone)}
+.bar{padding-right:5px;border-left:1px solid #94a79c}
+#comparison{display:flex;justify-content:flex-end;gap:28px;align-items:center;font-size:15px;line-height:1.5;margin-top:9px;padding-top:10px;border-top:1px solid var(--line)}
+#comparison strong{color:var(--tone)}#comparison span:first-child{margin-right:auto;font-size:14px;font-weight:700}
+.chartnote,.note{color:#42544c;line-height:1.5;font-size:14px}
+.chartnote{margin-top:14px;max-width:94ch}
+.under{display:grid;grid-template-columns:34% 1fr;gap:7%;border-top:1px solid var(--ink);margin-top:23px;padding-top:26px}
+.read p{margin-top:10px;font-size:19px;line-height:1.46}
+#example{margin-top:4px;text-align:left}
+.bridge{font-size:16px}
+.bridge thead th{font-weight:700;padding:5px 0 8px;white-space:nowrap;letter-spacing:.025em}
+.bridge tbody tr,.bridge tfoot{border-top:1px solid var(--line)}
+.bridge th:not(:first-child),.bridge td{width:17%}
+.bridge tbody th,.bridge td,.bridge tfoot th{padding:9px 0}
+.bridge tfoot{border-color:#406458}
+.bridge tfoot td,.bridge tfoot th{font-weight:700;color:var(--tone)}
+.bridge tr.sub{border:none;color:#455e55;font-size:14px}
+.bridge tr.sub th,.bridge tr.sub td{padding-top:0}
+.bridge tr.sub th{padding-left:14px;font-style:italic}
+.note{margin-top:7px;max-width:72ch}
+aside{margin-top:30px;border-block:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{padding:13px 0;font-size:16px;cursor:pointer;font-weight:600;color:var(--tone)}
+.methods{width:min(100%,740px);font-size:16px;line-height:1.62;padding:3px 0 15px;text-wrap:pretty}
+.methods p+p{margin-top:.8em}
+.download{display:inline-flex;align-items:center;gap:8px;font-weight:bold;font-size:15px;min-height:51px;text-decoration:none}
+.download span{font-size:11px;letter-spacing:.07em}
+footer{padding:16px 0 32px;border-bottom:0;font-size:13px;color:#42544c}
+@media(max-width:925px){
+ .legend{display:flex;margin:10px 0 0}
+ .series th:first-child{width:65px}.series th:nth-child(3),.series th:last-child{width:77px}
+ .hero{grid-template-columns:1fr 23%;gap:3%}
+ .under{grid-template-columns:32% 1fr;gap:5%}.read p{font-size:17px}
+ .controls{gap:12px}.controls label{font-size:13px}select{padding-left:9px}
+}
+@media(max-width:742px){
+ main{width:91%;max-width:605px}
+ header{font-size:12px;padding:13px 0 11px}.tag{font-size:11px;gap:9px;letter-spacing:.085em}
+ .hero{display:block;margin:22px 0 20px;position:relative}
+ h1{font-size:clamp(32px,7.7vw,42px);letter-spacing:-.042em;line-height:1.04}
+ .deck{margin-top:14px;font-size:17px}.block{display:none}
+ .controls{grid-template-columns:43% 1fr;gap:11px 13px;padding:12px 0}
+ .controls label{font-size:13px}.controls label:nth-child(2) span{font-size:12px}
+ select{margin-top:5px;font-size:16px;background-position:right 10px center;padding-right:24px}
+ #reset{justify-self:end;padding:0 2px 0 15px}
+ #comparison{gap:14px;font-size:14px}#comparison span:first-child{font-size:13px}
+ #display{padding-top:17px}h2{font-size:25px}
+ .legend{gap:5px 16px;font-size:13px;flex-wrap:wrap;line-height:1.35}.legend i{width:13px;height:12px}.legend>span{gap:5px}
+ .series{font-size:15px;margin-top:12px}.series tbody td,.series tbody th{height:32px}
+ .series th:first-child{width:49px;padding-left:7px}.series th:nth-child(3),.series th:last-child{width:59px}
+ .track{height:20px}.series tbody th,.series thead th{font-size:13px}.series .headbar{font-size:0}
+ .chartnote,.note{font-size:13px}.under{display:block;padding-top:19px;margin-top:19px}
+ .side{margin-top:7px}.bridge{font-size:15px}.bridge th:not(:first-child),.bridge td{width:19%}
+ .bridge tr.sub{font-size:13px}.bridge tr.sub th{padding-left:7px}.bridge thead th{font-size:12px}
+ footer{display:block}footer span{display:block}footer span+span{margin-top:4px}aside{margin-top:22px}
+}
+@media(max-width:520px){
+ .controls{grid-template-columns:45.5% 1fr;gap:9px 11px}
+ .controls label:nth-child(2) span{display:none}
+ .controls label:nth-child(2) select{margin-top:5px}
+ .series{display:block;margin-top:16px}
+ .series thead,.series tbody{display:block}
+ .series tr{display:grid;grid-template-columns:1fr 25% 25%;align-items:baseline}
+ .series th.headbar{display:none}
+ .series th:first-child,.series th:nth-child(3),.series th:last-child{width:auto}
+ .series tbody td,.series tbody th{height:auto}
+ .series tbody tr{margin:6px 0 8px;line-height:1.2}
+ .series tbody th,.series tbody td{font-size:14px}
+ .series thead th{padding-bottom:1px}
+ .series .bar{grid-area:2/1/3/4;padding:0;margin-top:3px;border:0}
+ .track{height:15px}.pair th:before{top:0;bottom:0}
+ #comparison{gap:9px;font-size:13px}#comparison span:first-child{font-size:12px}
+}
+@media(max-width:374px){
+ main{width:92%}header .tag{font-size:10px;gap:5px}
+ .controls{gap:10px 7px}select{font-size:15px;padding-left:6px}
+ .bridge{font-size:14px}.controls{grid-template-columns:49% 1fr}
+ #comparison{font-size:12px;gap:5px}
+ .legend{font-size:12px;gap:5px 9px}.series{font-size:14px}
+ .bridge tr.sub{font-size:12px}.bridge th:first-child{white-space:normal}
+}
+@media(forced-colors:active){.track,.legend i{forced-color-adjust:none}.pair th:before{border-inline-start:2px solid}}
+@media print{body{print-color-adjust:exact}main{width:100%}.controls button,#example,.download{display:none}.under,table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="tag"><span class="stamp" aria-hidden="true"></span> New York City <b>⁄</b> Housing</div><span>December 2026</span></header>
+<article>
+<div class="hero"><div>
+<h1>Fewer affordable housing starts, more in the two lowest income bands</h1>
+<p class="deck">New York City recorded <strong>1,939 fewer</strong> starts in FY 2026 than a year earlier. Starts for households earning up to half the area median income rose by <strong>4,387</strong>.</p>
+</div><svg class="block" viewBox="0 0 262 186" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round">
+<defs>
+ <g id="casement"><rect width="11" height="21" fill="#fffdf7"/><path d="M0 10h11M-1 22h13M-1-1h13"/></g>
+ <g id="window"><rect width="11" height="21" fill="#f4ad70"/><path d="M0 10h11M-1 22h13M-1-1h13"/></g>
+ <g id="floor"><use href="#casement"/><use x="21" href="#window"/><use x="46" href="#casement"/><use x="67" href="#casement"/></g>
+ <g id="radiator"><path d="M0 0H39V10H0Z" fill="#fdf9ee"/><path d="M4 0V10M9 0V10M14 0V10M19 0V10M24 0V10M29 0V10M34 0V10"/></g>
+ <g id="escape"><path d="M11 12 30 31M7 12 26 31M9 14h4m-1 3h4m-1 3h4m-1 3h4m-1 3h4m-1 3h4"/><use href="#radiator"/></g>
+</defs>
+<g color="#164240">
+<circle cx="194" cy="68" r="61" fill="#ffd6a7" stroke="none"/>
+<path d="M88 19q6-5 12 1 6-9 12-8m69 8q4-3 7 2 4-5 7-4M26 44q6-5 12 1 6-9 12-8"/>
+<path d="M0 173H262m-229 6h198m-161 5h101"/>
+<g><path d="M19 173V85h61v88" fill="#d0e2d9"/><path d="M45 85V72h25v13M17 85h67v5H17Z" fill="#fffdf7"/><use href="#casement" x="26" y="103"/><use href="#casement" x="45" y="103"/><use href="#window" x="26" y="133"/><use href="#casement" x="45" y="133"/></g>
+<path d="M152 173V65h80v108" fill="#83b4a7"/><path d="M156 64h80v6h-80Z" fill="#fffdf7"/><path d="M205 65V43h8v22m8 0V36m-4 5h11m-11-4h8M15 163v10m-3-10h6m-5-4h4"/>
+<g><use href="#window" x="165" y="81"/><use href="#casement" x="185" y="81"/><use href="#casement" x="205" y="81"/><use href="#casement" x="165" y="113"/><use href="#casement" x="185" y="113"/><use href="#window" x="205" y="113"/></g>
+<path d="M161 173v-29h71v29" fill="#194b45"/><path d="M171 152h15v21h-15zm22 0h28v14h-28z" fill="#ffcf9b"/>
+<g><path d="M73 40V28m-4 0h8m-4-8v-7m0 7h11m-7 1v19m24-4h17v4M108 36V25"/>
+<path d="M123 40l19-21m0 21-19-21m0 21V20m19 20V20" stroke-width="2.3"/>
+<path fill="#d98b60" d="M118 9h29v17h-29Z"/><path d="M117 9h32L132 1Z" fill="#164240"/><path d="M116 14h33m-33 8h33m-25 3v-15m6 0v16m6 0V10m6 0v16" stroke-width="1"/>
+</g>
+<path d="M57 173V45h104v128" fill="#ebae80"/>
+<path d="M53 39h112v6H53ZM55 46h108v4H55Z" fill="#fffdf7"/>
+<path d="M57 142h103v31H57z" fill="#efd6ae"/><path d="M58 146h102m-103-6h104M61 50v90m96 0V50"/>
+<use href="#floor" x="69" y="55"/><use href="#floor" x="69" y="85"/><use href="#floor" x="69" y="115"/>
+<use href="#window" x="69" y="85"/><use href="#casement" x="90" y="115"/>
+<g transform="translate(112 69)"><use href="#escape"/><use y="30" href="#escape"/><use y="60" href="#radiator"/></g>
+<path d="M125 139v21m7 0v-21m-7 5h7m-7 5h7m-7 5h7m-7 5h7"/>
+<path d="M72 168v-20h19v20m-9-19v19" fill="#21433e"/>
+<path d="M110 154h8v11h-8Zm27 0h10v11h-10z" fill="#fffdf7"/>
+<path d="M67 167h29v3H67zm-3 3h35v3H64Z" fill="#fdf9ee"/>
+<path d="M239 154c-7 3-14-1-14-9-5-4-5-12 1-17-1-9 9-14 15-10q8-1 10 9c8 3 9 15 2 18q-2 11-14 9" fill="#215d51"/>
+<path d="M237 173v-21m4 21v-22" stroke-width="2"/><path d="M239 154v-26m-9 10 9 8 9-11" stroke="#fdf9ee"/>
+</g></svg></div>
+<section aria-label="Explore affordable housing starts" id="explore">
+<div class="controls">
+<label for="place">Borough<select id="place">
+<option value="all">Citywide</option><option value="bx">Bronx</option><option value="bk">Brooklyn</option><option value="mn">Manhattan</option><option value="qn">Queens</option><option value="si">Staten Island</option></select></label>
+<label for="bracket">Income <span>(% of area median)</span><select id="bracket" aria-label="Income as a percentage of area median income">
+<option value="both">Up to 50%</option><option value="eli">0–30%</option><option value="vli">31–50%</option><option value="lo">51–80%</option><option value="mo">81–120%</option><option value="mi">121–165%</option></select></label>
+<label for="period">Compare<select id="period"><option value="26">2025 to 2026</option><option value="25">2024 to 2025</option><option value="24">2023 to 2024</option><option value="23">2022 to 2023</option></select></label>
+<button id="reset" type="button"><svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9a7 7 0 1 1 2 6M3 3v6h6"/></svg>Reset</button></div>
+<noscript>The charts need JavaScript. The full <a href="starts.csv" download>five-year table is available as CSV</a>.</noscript>
+<div id="display" hidden>
+<h2 id="location">Citywide</h2>
+<div class="legend"><span><i></i><span id="range">Up to 50% of AMI</span></span><span><i></i>All other starts</span></div>
+<table class="series" role="table" aria-label="Annual affordable housing starts">
+<thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">FY</th><th class="headbar" aria-hidden="true"></th><th scope="col" role="columnheader">In band</th><th scope="col" role="columnheader">Total</th></tr></thead>
+<tbody id="series" role="rowgroup"></tbody>
+</table>
+<p id="comparison"></p>
+<p class="chartnote">A start records financing or a notice of intent to market a unit. It does not measure completions or move-ins. <span id="supers"></span></p>
+<div class="under">
+<div class="read"><h2 id="what">What changed?</h2><p id="result" role="status" aria-live="polite" aria-atomic="true"></p><button id="example" type="button">See Manhattan</button></div>
+<div class="side">
+<table class="bridge" aria-label="Change by kind of affordable housing start">
+<thead><tr><th id="scope" scope="col">In band</th><th id="base" scope="col">FY25</th><th id="end" scope="col">FY26</th><th scope="col">Change</th></tr></thead>
+<tbody id="detail"></tbody>
+<tfoot id="sum"></tfoot>
+</table>
+<p class="note">Agreement-only units are part of preservation. They secure new or extended affordability terms without construction.</p>
+</div>
+</div>
+</div>
+</section>
+<aside>
+<details id="method">
+<summary>What counts as a start?</summary>
+<div class="methods">
+<p>New York City’s Department of Housing Preservation and Development (HPD) records a project start at loan closing and regulatory agreement, or at notice of intent to market affordable units. The fiscal year ends June 30. FY 2026 covers July 1, 2025 through June 30, 2026.</p>
+<p>Each count is a unit credited to a housing plan. Some units are newly built, while preservation can keep an existing apartment affordable. A start does not tell us when a unit was finished, who moved in or whether a household’s actual rent fell.</p>
+<p>Income bands describe the income levels for which the units are designated affordable. AMI means area median income. The dollar amounts associated with the bands vary by year and household size. The lowest two bands combine HPD’s 0–30% and 31–50% categories. Totals include units for building superintendents, which have no income band.</p>
+<p>For the chart, choose a borough and an income group. Each bar starts at zero and spans the year’s total. All five bars use one scale within the selected geography. The two years marked at left feed the table below. The table counts only the selected income group.</p>
+</div>
+</details>
+<details id="sources">
+<summary>Sources and checks</summary>
+<div class="methods">
+<p>Data come from HPD’s <a href="https://data.cityofnewyork.us/d/hg8x-zxpr">building file</a> and <a href="https://data.cityofnewyork.us/d/hq68-rnsi">project file</a>, updated September 30, 2026. We grouped building counts by project start month, borough, reporting construction type and the extended affordability flag. We used “All Counted Units” to exclude market-rate units. Empty income cells count as zero. Every row’s bands plus superintendent units add to its total.</p>
+<p>The two files agree on six category counts and the total in every month from July 2021 through June 2026. Citywide totals match all five years in the <a href="https://www.nyc.gov/assets/operations/downloads/pdf/mmr2026/hpd.pdf#page=7">Mayor’s Management Report</a>. FY 2026 includes 13,121 new construction starts and 13,792 preservation starts.</p>
+<p>One March 2022 group in Manhattan carries both “New Construction” and the extended affordability flag. We follow HPD’s reporting type for all 11 units. Six are in the moderate band and five in the middle band. Only preservation entries with that flag are counted as agreement-only.</p>
+<p>All figures use counts drawn from the files. A percentage calculated from counts can differ from the report’s printed percentages. For FY 2022, the 0–30% band has 3,748 of 17,461 starts (21.5% to one decimal). The report shows 22%.</p>
+<p><a href="https://data.cityofnewyork.us/resource/hg8x-zxpr.json?%24select=date_trunc_ym%28project_start_date%29+as+month%2Cborough%2Creporting_construction_type%2Cextended_affordability_status%2Csum%28extremely_low_income_units%29+as+eli%2Csum%28very_low_income_units%29+as+vli%2Csum%28low_income_units%29+as+lo%2Csum%28moderate_income_units%29+as+mo%2Csum%28middle_income_units%29+as+mi%2Csum%28other_income_units%29+as+other%2Csum%28all_counted_units%29+as+units&amp;%24where=project_start_date+%3E%3D+%272021-07-01%27+and+project_start_date+%3C+%272026-07-01%27&amp;%24group=date_trunc_ym%28project_start_date%29%2Cborough%2Creporting_construction_type%2Cextended_affordability_status&amp;%24order=date_trunc_ym%28project_start_date%29%2Cborough%2Creporting_construction_type%2Cextended_affordability_status&amp;%24limit=5000">Reproduce the monthly aggregate</a> · <a href="https://data.cityofnewyork.us/resource/hq68-rnsi.json?%24select=date_trunc_ym%28project_start_date%29+as+month%2Csum%28extremely_low_income_units%29+as+eli%2Csum%28very_low_income%29+as+vli%2Csum%28low_income_units%29+as+lo%2Csum%28moderate_income%29+as+mo%2Csum%28middle_income%29+as+mi%2Csum%28other%29+as+other%2Csum%28all_counted_units%29+as+units&amp;%24where=project_start_date+%3E%3D+%272021-07-01%27+and+project_start_date+%3C+%272026-07-01%27&amp;%24group=date_trunc_ym%28project_start_date%29&amp;%24order=date_trunc_ym%28project_start_date%29&amp;%24limit=5000">Check project totals</a>. The city may revise these files. The downloadable table preserves the data used here.</p>
+</div>
+</details>
+<a class="download" href="starts.csv" download="nyc-starts-FY22-FY26.csv"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 1v12m-5-5 5 5 5-5M3 13v5h14v-5"/></svg>Download all counts <span>CSV</span></a>
+</aside>
+<footer><span>Source · NYC Housing Preservation and Development</span><span>Independent analysis by <b>offcanon</b></span></footer>
+</article>
+</main>
+<script>const cube=[[[[996,212,498,93,1201,9,3009],[402,706,804,5,312,21,2250],[120,280,313,24,1,7,745]],[[954,903,1370,155,1299,13,4694],[368,183,234,254,5,7,1051],[0,0,0,0,0,0,0]],[[131,200,474,124,531,3,1463],[299,751,287,374,10,7,1728],[227,24,12,4,0,5,272]],[[243,56,647,9,611,3,1569],[6,30,18,19,1,0,74],[0,0,0,0,0,0,0]],[[0,1,277,0,0,0,278],[2,3,215,107,0,1,328],[0,0,0,0,0,0,0]]],[[[910,413,937,46,2305,13,4624],[423,317,312,99,16,18,1185],[161,533,631,85,0,12,1422]],[[903,905,1448,158,2154,13,5581],[532,1565,1617,329,3,8,4054],[186,591,756,18,0,9,1560]],[[206,352,491,279,126,3,1457],[1186,484,596,49,87,8,2410],[407,91,35,3,4,3,543]],[[473,169,455,24,542,5,1668],[176,24,17,17,5,2,241],[39,48,318,266,7,0,678]],[[0,1,14,0,9,0,24],[3,1,0,2,0,0,6],[0,0,0,0,0,0,0]]],[[[786,517,714,0,3679,12,5708],[137,1107,76,8,3,9,1340],[32,996,1498,79,0,22,2627]],[[1243,750,1769,328,1746,13,5849],[615,986,380,222,2,25,2230],[106,24,111,13,41,3,298]],[[484,122,255,90,240,6,1197],[525,433,563,148,77,14,1760],[619,367,294,278,22,8,1588]],[[648,414,718,490,703,7,2980],[3,11,8,4,3,1,30],[31,173,246,256,17,4,727]],[[0,3,13,0,27,0,43],[76,2,0,2,0,0,80],[0,0,0,0,0,0,0]]],[[[477,518,581,101,2870,8,4555],[554,643,529,21,0,17,1764],[581,241,1282,324,2,9,2439]],[[948,738,1346,72,1861,11,4976],[475,888,1409,27,0,17,2816],[92,46,13,1,3,2,157]],[[288,143,279,301,406,3,1420],[710,1272,1184,99,80,20,3365],[409,256,770,338,111,12,1896]],[[243,168,484,38,1767,5,2705],[275,111,515,237,202,5,1345],[1,76,661,3,0,3,744]],[[0,3,19,23,9,0,54],[462,40,25,87,0,2,616],[0,0,0,0,0,0,0]]],[[[1409,678,1886,54,647,13,4687],[584,1819,226,30,1,39,2699],[107,551,367,52,1,11,1089]],[[816,1015,1684,117,622,12,4266],[1657,801,147,278,0,13,2896],[222,41,155,25,9,3,455]],[[307,303,528,207,279,5,1629],[616,538,575,51,103,18,1901],[530,468,412,211,11,30,1662]],[[519,346,643,281,628,7,2424],[7,3,16,4,0,0,30],[24,226,505,179,0,6,940]],[[12,43,42,17,0,1,115],[954,442,693,18,1,5,2113],[1,6,0,0,0,0,7]]]];
+'use strict';
+const el=id=>document.getElementById(id), place=el('place'), bracket=el('bracket'), period=el('period');
+const key=['all','bx','bk','mn','qn','si'], range=['Up to 50%','0–30%','31–50%','51–80%','81–120%','121–165%'];
+const locs=['Citywide','Bronx','Brooklyn','Manhattan','Queens','Staten Island'];
+const integers=new Intl.NumberFormat('en-US'), fmt=n=>integers.format(n), signed=n=>n<0?'−'+fmt(-n):n?'+'+fmt(n):'0';
+let lastWrite=-Infinity, shareTimer;
+function share(url){
+ clearTimeout(shareTimer);
+ const write=()=>{history.replaceState(null,'',url);lastWrite=performance.now()};
+ const remaining=180-(performance.now()-lastWrite);
+ if(remaining>0)shareTimer=setTimeout(write,remaining);
+ else write();
+}
+function count(year,borough,income) {
+ const col=[0,0,1,2,3,4][income],v=[0,0,0,0,0];
+ year.forEach((bb,i)=>{
+  if(borough && borough!==i+1)return;
+  bb.forEach((row,k)=>{v[k]+=income===0?row[0]+row[1]:row[col];v[3]+=row[6];v[4]+=row[5]})
+ });
+ return {built:v[0],kept:v[1]+v[2],agreement:v[2],band:v[0]+v[1]+v[2],total:v[3],supers:v[4]};
+}
+function detail(name,k,a,b,cl=''){
+ const d=b[k]-a[k];
+ return '<tr data-kind="'+k+'" class="'+cl+'"><th scope="row">'+name+'</th><td>'+fmt(a[k])+'</td><td>'+fmt(b[k])+'</td><td>'+signed(d)+'</td></tr>';
+}
+const shift=n=>n>0?'rose by '+fmt(n):n<0?'fell by '+fmt(-n):'held steady';
+function compose(a,b,idx,inc,p){
+ const d=b.band-a.band,k=b.kept-a.kept,j=b.built-a.built,t=b.total-a.total,
+       intro=(idx===0?'Citywide':'In '+(idx===1?'the Bronx':locs[idx]))+', starts '+(inc?'in this income band':'in these two bands')+' '+shift(d)+'. ';
+ if(p===26 && inc===0 && idx===0)
+  return 'Preservation accounted for 2,465 of the 4,387 additional starts in the two lowest bands. New construction accounted for the other 1,922.';
+ if(p===26 && inc===0 && idx===3)
+  return 'Manhattan was the only borough where starts in these two bands fell. The drop of 495 in preservation more than offset the gain of 179 in new construction.';
+ if(j===0 && k===0)return intro+'Both new construction and preservation stayed level.';
+ if(j!==0 && k!==0 && Math.sign(j)!==Math.sign(k))return intro+'In that group, new construction '+shift(j)+' while preservation '+shift(k)+'.';
+ if(d && t && Math.sign(t)!==Math.sign(d))return intro+'Across all income bands and superintendent units, the total moved the other way. It '+shift(t)+'.';
+ if(!j)return intro+'All of the change came from preservation.';
+ if(!k)return intro+'All of the change came from new construction.';
+ return intro+'New construction '+shift(j)+' and preservation '+shift(k)+' in the selected group.';
+}
+function render(update=true){
+ const area=place.selectedIndex,inc=bracket.selectedIndex,p=+period.value,idx=p-22,
+       years=cube.map(y=>count(y,area,inc)),b=years[idx],a=years[idx-1],max=Math.max(...years.map(y=>y.total));
+ el('location').textContent=locs[area]+' · FY 2022–26';
+ el('range').textContent=range[inc]+' of area median income';
+ el('series').innerHTML=years.map((q,i)=>{
+   const y=i+22,selected=y===p || y===p-1;
+   return '<tr role="row" data-fy="'+y+'" class="'+(selected?'pair':'')+'"><th role="rowheader" scope="row">20'+y+'</th><td class="bar" aria-hidden="true"><div class="track" style="width:'+(q.total/max*100)+'%"><div style="width:'+(q.total?q.band/q.total*100:0)+'%"></div></div></td><td role="cell">'+fmt(q.band)+'</td><td role="cell">'+fmt(q.total)+'</td></tr>';
+ }).join('');
+ el('comparison').innerHTML='<span>FY '+(p-1)+' to FY '+p+'</span> <strong>In band '+signed(b.band-a.band)+'</strong><span>Total '+signed(b.total-a.total)+'</span>';
+ el('supers').textContent='Totals include units for building superintendents ('+fmt(a.supers)+' in FY '+(p-1)+', '+fmt(b.supers)+' in FY '+p+').';
+ el('what').textContent='From FY '+(p-1)+' to FY '+p;
+ el('result').textContent=compose(a,b,area,inc,p);
+ el('base').textContent='FY'+(p-1);el('end').textContent='FY'+p;
+ el('scope').textContent=range[inc]+' AMI';
+ el('detail').innerHTML=detail('New construction','built',a,b)+detail('Preservation','kept',a,b)+detail('of which agreement-only','agreement',a,b,'sub');
+ el('sum').innerHTML=detail('Total in band','band',a,b);
+ const special=area===3 && inc===0 && p===26;
+ el('example').textContent=special?'Back to the citywide view →':'See Manhattan’s FY26 drop at 0–50% AMI →';
+ el('example').dataset.to=special?'all':'mn';
+ el('display').hidden=false;
+ if(update&&location.protocol.indexOf('http')===0) {
+  const params=new URLSearchParams();
+  if(area)params.set('borough',place.value);
+  if(inc)params.set('band',bracket.value);
+  if(p!==26)params.set('to',period.value);
+  share(location.pathname+(params.size?'?'+params:'')+location.hash);
+ }
+}
+function jump(where){
+ place.value=where;bracket.value='both';period.value='26';
+ render();
+}
+const qs=new URLSearchParams(location.search);
+for(const [q,s] of [['borough',place],['band',bracket],['to',period]]) {
+ if([...s.options].some(o=>o.value===qs.get(q)))s.value=qs.get(q);
+ s.addEventListener('change',()=>render());
+}
+el('example').addEventListener('click',()=>{
+ jump(el('example').dataset.to);place.focus({preventScroll:true});
+ el('explore').scrollIntoView({block:'start'});
+});
+el('reset').addEventListener('click',()=>jump('all'));
+render(false);
+
+</script>
+</body>
+</html>
