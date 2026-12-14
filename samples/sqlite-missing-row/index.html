@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#fcfbf7">
+<title>Find a broken SQLite reference when the row ID is NULL · offcanon</title>
+<meta name="description" content="Use the declared key to trace a SQLite foreign key violation in a restored database. Test three queries against a small shipment ledger.">
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#232921;--muted:#51594f;--rule:#caced0;--accent:#9b3211;--paper:#fcfbf7;--key:#195348}
+html{scroll-padding-top:20px}
+body{background:var(--paper);color:var(--ink);margin:0;font:17px/1.6 "Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header,main,footer{max-width:930px;margin:auto;width:calc(100% - 64px)}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:24px 0 16px;border-bottom:2px solid var(--ink);font-size:14px}
+header div{display:flex;align-items:baseline;gap:14px}
+header strong{font-size:23px;line-height:1.16;letter-spacing:-1.15px}
+header span,header time,footer{color:var(--muted)}
+header span{border-left:1px solid #a8b0a6;padding-left:14px}
+.mast{display:grid;grid-template-columns:minmax(0,1fr) 25%;align-items:center;gap:20px;margin:41px 0 27px}
+.parcel{width:100%;margin-top:-10px}
+.kind{font-size:13px;letter-spacing:.115em;font-weight:700;text-transform:uppercase;color:var(--accent);margin:0 0 13px}
+h1,h2,h3{margin:0;line-height:1.16}
+h1{font-size:clamp(39px,4.66vw,52px);letter-spacing:-.044em;font-weight:720;text-wrap:balance}
+h1 code{background:transparent;padding:0;font-size:.98em;color:var(--accent)}
+h2{display:flex;align-items:baseline;gap:11px;margin:38px 0 13px;font-size:27px;letter-spacing:-.028em}
+h2 span{font:600 .8em/1 Consolas,monospace;color:var(--accent);border-bottom:2px solid;padding-bottom:3px}
+h3{font-size:17px}
+p{margin:0 0 16px}
+.stand{font-size:20px;line-height:1.5;letter-spacing:-.007em}
+.text{width:min(100%,758px)}
+a{color:var(--key);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{color:var(--accent);text-decoration-thickness:2px}
+code,pre,samp{font-family:Consolas,"Liberation Mono",monospace}
+p code{background:#e9ede6;border-radius:3px;padding:1px 4px;font-size:.935em;overflow-wrap:anywhere}
+.file{display:flex;align-items:center;gap:15px;margin-top:18px}
+.file span{font-size:14px;color:var(--muted)}
+.file a{display:flex;gap:9px;align-items:center;justify-content:center;min-height:44px;font-weight:600;font-size:16px;background:var(--ink);color:white;text-decoration:none;border-radius:5px;padding:8px 14px}
+.file a:hover{background:var(--key);text-decoration:underline}
+details{margin:5px 0 15px}
+summary{font-size:15px;color:var(--key);font-weight:600;width:max-content;max-width:100%;cursor:pointer;padding:9px 0}
+summary:hover{text-decoration:underline;text-underline-offset:3px}
+pre{max-width:100%;margin:12px 0 18px;padding:15px 18px;overflow:auto;font-size:15px;line-height:1.53;background:#e8eeeb;tab-size:4;color:#142e25}
+.shell{font-size:16px;margin-top:0}
+.out{background:#f3efe4;border-left:3px solid #b24d26;padding:12px 16px}
+.read,details pre{background:#e8eeeb}
+.map,.rows{margin-top:16px}
+table{width:100%;text-align:left;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+th{font-weight:600;border-top:1.25px solid #3e453b;border-bottom:1px solid #abb4ac;color:var(--muted);font-size:14px}
+td,th{padding:8px 10px}
+td{border-bottom:1px solid #cbd0c8}
+tbody td:first-child{font-weight:600}
+.map{margin-bottom:17px}
+.map td,.map th{font:15px/1.4 Consolas,"Liberation Mono",monospace}
+.map th{font-weight:bold}
+#variants{min-width:0;border:0;margin:0;padding:0;display:flex;gap:9px;flex-wrap:wrap}
+#variants[hidden],button[hidden]{display:none}
+legend{padding:0;font-size:14px;font-weight:600;margin-bottom:6px}
+label{cursor:pointer;display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.2;min-height:42px;padding:6px 13px;background:white;border:1px solid #949b92;border-radius:4px}
+label:hover{border-color:var(--key);box-shadow:0 0 0 1px var(--key)}
+label:has(input:checked){font-weight:600;background:#e3efea;color:#163d32;border-color:var(--key)}
+input{accent-color:var(--key);width:16px;height:16px;margin:0}
+.rows td:last-child{font-size:15px}
+.rows tr.flag td{background:#f9e6d1;color:#7c2a0d}
+.flag td:last-child{font-weight:bold}
+#diagnosis{margin:13px 0 8px;font-size:16px;min-height:3.2em}
+.code{background:#202b28;color:#fffefa;margin-top:12px}
+.code>div{padding:7px 12px 7px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #64716a}
+.code strong{font-weight:500;font-size:14px;color:#d7e7e0}
+button{appearance:none;color:#fff;background:transparent;white-space:nowrap;border:1px solid #a0b4ad;padding:7px 11px;border-radius:4px;font:600 14px/1.2 "Segoe UI",sans-serif;cursor:pointer;min-height:36px}
+button:hover{background:#416053}
+.code pre{margin:0;color:#fffefa;background:transparent}
+#copied{display:block;min-height:1.8em;font-size:14px;color:var(--key);padding-top:3px}
+aside{margin-top:35px;border-top:1px solid var(--rule);padding-top:16px;color:var(--muted);font-size:15px}
+aside p{margin:8px 0}
+footer{margin-top:28px;border-top:1.5px solid var(--ink);padding:14px 0 34px;font-size:14px}
+:focus-visible{outline:3px solid #195fbd;outline-offset:3px}
+.code :focus-visible{outline-color:#ffe3a3;outline-offset:-3px}
+@media(max-width:740px){
+ header,main,footer{width:calc(100% - 44px)}
+ .mast{margin:31px 0 20px;gap:8px;grid-template-columns:minmax(0,1fr) 22%}
+ h1{font-size:clamp(32px,5.2vw,39px)}h2{font-size:24px}
+ .stand{font-size:18px}
+ body{font-size:16px}.file{gap:10px}
+ #variants{gap:6px}label{font-size:14px;padding:7px 10px}
+ pre{font-size:14px;padding:12px}
+ .read,details pre{white-space:pre-wrap;overflow-wrap:anywhere}
+}
+@media(max-width:550px){
+ header,main,footer{width:calc(100% - 34px)}
+ header{padding:17px 0 13px;gap:4px}
+ header strong{font-size:19px}header div{gap:9px}header span{padding-left:9px}header span,header time{font-size:12px}
+ .mast{display:block;position:relative;margin:20px 0 16px}
+ .parcel{position:absolute;width:82px;right:-3px;top:-3px}
+ .kind{font-size:12px;height:48px;display:flex;align-items:center;margin-bottom:12px}
+ h1{font-size:clamp(28px,7.9vw,37px);letter-spacing:-.039em;line-height:1.14}
+ .stand{font-size:17px;line-height:1.51}
+ .file{flex-wrap:wrap;gap:4px 11px}
+ .file a{font-size:14px;padding:9px 12px}.file span{font-size:12px}
+ h2{font-size:22px;margin-top:29px;gap:9px}
+ td,th{padding:7px 5px}td,.rows td:last-child{font-size:14px}th{font-size:13px}
+ .map th,.map td{font-size:13px;padding:7px 3px}
+ .read,details pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+ .out,.shell{font-size:14px}
+ #variants{display:grid;gap:4px}label{padding:8px 11px}
+ #diagnosis{font-size:15px;min-height:4.8em}
+ .code>div{padding-left:12px}
+ .code pre{font-size:clamp(12px,3.5vw,14px)}
+}
+@media(max-width:365px){
+ header span{display:none}.map td,.map th{font-size:12px}
+ .code pre{padding:10px 5px;white-space:pre-wrap;overflow-wrap:anywhere}
+ .file span{display:none}td,th{padding:7px 3px}
+}
+@media print{.file a,body{background:white;color:black}#variants,.file,#copy,#copied,footer,.parcel,details:not([open]){display:none}
+ .mast{display:block}header,main{max-width:100%;width:100%}body{font-size:11pt}h1{font-size:23pt}.kind{height:auto}
+ h2{font-size:15pt;break-after:avoid}table,pre,.code,.experiment{break-inside:avoid}pre,.code pre,.code strong{color:black}.code>div{padding-left:0}pre{font-size:10pt;padding:6pt;white-space:pre-wrap}}
+</style></head><body>
+<header><div><strong>offcanon</strong><span>Database notes</span></div><time datetime="2026-12-14">14 Dec 2026</time></header>
+<main><article>
+<div class="mast">
+<div class="title"><p class="kind">SQLite &nbsp;/&nbsp; Ubuntu</p>
+<h1>Find a broken SQLite reference when the row ID is <code>NULL</code></h1></div>
+<svg class="parcel" viewBox="0 0 274 220" aria-hidden="true" fill="none" stroke="#252821" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+<path d="M10 189 132 151 256 183 126 217Z" fill="#eae5d9" stroke="none"/>
+<path d="M20 59 114 18 249 49 162 99Z" fill="#fae5b8"/>
+<path d="M20 59 162 99 162 209 20 162Z" fill="#eac388"/>
+<path d="M162 99 249 49 249 152 162 209Z" fill="#be8650"/>
+<path d="M75 35 214 69 214 99 210 98 207 104 202 103 199 109 195 107 195 80 55 44Z" fill="#f6763a" stroke-width="1.2"/>
+<path d="M79 41 204 74 204 93" stroke-width=".95" stroke="#b54516"/>
+<path d="M162 96 246 49M22 65l132 38M26 157l129 42" opacity=".37" stroke-width=".9"/>
+<path d="M162 112v18m0 12v60M114 22 137 28" stroke-width="1"/>
+<g transform="matrix(1 .30 0 1 42 79)">
+<path d="M0 0h92v65H0Z" stroke-width="1.2" fill="#fffdf4"/>
+<path d="M8 8h34M52 8h15m4 0h8" stroke-width="1.7"/>
+<text fill="#24291f" stroke="none" font-family="Consolas,monospace" letter-spacing="-1.2" x="7" y="38" font-weight="bold" font-size="30">S-15</text>
+<path d="M0 44h92" stroke-width=".85"/>
+<text fill="#24291f" stroke="none" font-family="Consolas,monospace" x="8" y="58" font-weight="bold" font-size="11" letter-spacing="1.25">SOUTH / 42</text>
+<path d="M76 18v19m4-19v19m5-19v19" stroke-width="2.1"/>
+</g>
+<g transform="matrix(1 -.645 0 1 190 137)" stroke-width="2"><path d="M0 23h29M7 16V-3L2 3m5-6 5 6M22 16V-3l5 6m-5-6-5 6"/></g>
+<path d="M172 191l12-8m56-88v24m0 7v7m-216 6 9 3m-6 4 4 1" stroke-width="1.1" stroke="#7b4a28"/>
+<path d="M4 42l7 3M16 26l8 10M35 23l-1 8" stroke="#b0431b" stroke-width="2.8"/>
+</svg>
+</div>
+<div class="text">
+<p class="stand">You restore an order database. SQLite reports <code>ok</code> for the integrity check, then flags a shipment with no matching order. It gives you the table name and a blank row ID. How do you find the shipping label?</p>
+<p>The two checks answer different questions. <code>PRAGMA integrity_check</code> checks the database structure and some constraints. It skips foreign keys. Run <code>PRAGMA foreign_key_check</code> separately, then use the columns that define the relationship.</p>
+<h2><span>1</span>Reproduce the missing ID</h2>
+<p>Use Python 3 with its standard <code>sqlite3</code> module. The example builds three shipments in memory and deliberately creates a bad reference. It takes no file paths and leaves your databases alone.</p>
+<div class="file"><a href="trace_shipment.py" download="trace_shipment.py"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 16v4h16v-4M12 3v12m-5-5 5 5 5-5"/></svg>Download trace_shipment.py</a><span>1,670 bytes</span></div>
+<details id="source"><summary>Read the Python file</summary><pre tabindex="0" aria-label="Python example"><code>&quot;&quot;&quot;Trace a broken foreign key in a private, in-memory SQLite database.&quot;&quot;&quot;
+from contextlib import closing
+import sqlite3
+
+# Create a deliberately inconsistent fixture in memory only.
+FIXTURE = &quot;&quot;&quot;
+PRAGMA foreign_keys = OFF;
+CREATE TABLE orders (
+    shop TEXT NOT NULL,
+    order_no INTEGER NOT NULL,
+    PRIMARY KEY (shop, order_no)
+);
+CREATE TABLE shipments (
+    label TEXT PRIMARY KEY,
+    shop TEXT,
+    order_no INTEGER,
+    FOREIGN KEY (shop, order_no)
+        REFERENCES orders (shop, order_no)
+) WITHOUT ROWID;
+INSERT INTO orders VALUES (&#x27;North&#x27;, 42);
+INSERT INTO shipments VALUES
+    (&#x27;S-14&#x27;, &#x27;North&#x27;, 42),
+    (&#x27;S-15&#x27;, &#x27;South&#x27;, 42),
+    (&#x27;S-16&#x27;, &#x27;South&#x27;, NULL);
+&quot;&quot;&quot;
+
+FIND = &quot;&quot;&quot;
+SELECT s.label, s.shop, s.order_no
+FROM shipments AS s
+WHERE s.shop IS NOT NULL
+  AND s.order_no IS NOT NULL
+  AND NOT EXISTS (
+      SELECT 1 FROM orders AS o
+      WHERE o.shop = s.shop
+        AND o.order_no = s.order_no
+  )
+ORDER BY s.label;
+&quot;&quot;&quot;
+
+
+def fixture(db):
+    db.executescript(FIXTURE)
+    db.commit()
+    db.execute(&quot;PRAGMA foreign_keys = ON&quot;)
+    if db.execute(&quot;PRAGMA foreign_keys&quot;).fetchone() != (1,):
+        raise RuntimeError(&quot;SQLite foreign key checks are unavailable&quot;)
+
+
+def show(db, title, sql):
+    print(title)
+    for row in db.execute(sql):
+        print(&quot; | &quot;.join(&quot;NULL&quot; if v is None else str(v) for v in row))
+
+
+def main():
+    with closing(sqlite3.connect(&quot;:memory:&quot;)) as db:
+        fixture(db)
+        show(db, &quot;Structure&quot;, &quot;PRAGMA integrity_check&quot;)
+        show(db, &quot;Violation&quot;, &quot;PRAGMA foreign_key_check&quot;)
+        show(db, &quot;Key map&quot;, &quot;PRAGMA foreign_key_list(shipments)&quot;)
+        show(db, &quot;Shipment&quot;, FIND)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre></details>
+<p>In the download directory on Ubuntu, run this command.</p>
+<pre class="shell" tabindex="0" aria-label="Terminal command"><code>python3 trace_shipment.py</code></pre>
+<p>The first two checks print these lines. The script displays Python’s <code>None</code> as <code>NULL</code>.</p>
+<pre class="out" tabindex="0" aria-label="Check results"><samp>Structure
+ok
+Violation
+shipments | NULL | orders | 0</samp></pre>
+<p>The second field would normally be a row ID. Here, <code>shipments</code> was created <code>WITHOUT ROWID</code>. Each shipment is identified by its <code>label</code> instead. The final <code>0</code> identifies the failed foreign key on that table.</p>
+<h2><span>2</span>Look up the key columns</h2>
+<p>Read <code>PRAGMA foreign_key_list(shipments)</code>. Match the final <code>0</code> above to the <code>id</code> field below. These are the first five fields of each result.</p>
+<div class="map"><table aria-label="Foreign key map"><thead><tr><th>id</th><th>seq</th><th>table</th><th>from</th><th>to</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>orders</td><td>shop</td><td>shop</td></tr><tr><td>0</td><td>1</td><td>orders</td><td>order_no</td><td>order_no</td></tr></tbody></table></div>
+<p>Both rows belong to the same key. The <code>seq</code> values give the column order. A shipment needs an order with the same shop <em>and</em> order number. For this composite key, SQLite also accepts a reference if either part is <code>NULL</code>.</p>
+<h2><span>3</span>Trace the shipment</h2>
+<p>The only order in this example is <strong>North, 42</strong>. Compare the rows each query flags. The results come from running the three queries on the same example database.</p>
+<section class="experiment" aria-label="Compare three ways to match orders">
+<fieldset id="variants" hidden><legend>Match by</legend>
+<label><input type="radio" name="view" value="number"><span>Order number only</span></label>
+<label><input type="radio" name="view" value="all"><span>Both columns</span></label>
+<label><input type="radio" name="view" value="key" checked><span>Both, skip NULLs</span></label>
+</fieldset>
+<table class="rows" aria-label="Which shipments did the query flag?"><thead><tr><th>Label</th><th>Shop</th><th>Order</th><th>Query result</th></tr></thead>
+<tbody><tr><td>S-14</td><td>North</td><td>42</td><td>Match</td></tr><tr class="flag"><td>S-15</td><td>South</td><td>42</td><td>Flagged</td></tr><tr><td>S-16</td><td>South</td><td>NULL</td><td>Exempt</td></tr></tbody></table>
+<p id="diagnosis" role="status" aria-atomic="true">Only S-15 is flagged. Shop South has no order 42. S-16 has no order number, so the foreign key allows it.</p>
+<div class="code"><div><strong id="sqltitle">SQL · Match both columns and skip NULLs</strong><button id="copy" type="button" hidden>Copy SQL</button></div>
+<pre tabindex="0" aria-label="Selected query"><code id="sql">SELECT s.label, s.shop, s.order_no
+FROM shipments AS s
+WHERE s.shop IS NOT NULL
+  AND s.order_no IS NOT NULL
+  AND NOT EXISTS (
+      SELECT 1 FROM orders AS o
+      WHERE o.shop = s.shop
+        AND o.order_no = s.order_no
+  )
+ORDER BY s.label;</code></pre></div>
+<small id="copied" role="status"></small>
+</section>
+<p>The query tests for a complete key first. <code>NOT EXISTS</code> then selects shipments with no parent order. Matching on <code>order_no</code> alone would let North’s order hide the error in South.</p>
+<p>With both guards in place, the final line of the Python run identifies one label.</p>
+<pre class="out" tabindex="0" aria-label="Offending shipment"><samp>S-15 | South | 42</samp></pre>
+<h2><span>4</span>Check the restored copy</h2>
+<p>Use a trusted, isolated restore before switching traffic to it. Set the filename below to that copy. The path check fails on a missing file, and <code>mode=ro</code> opens the database read-only.</p>
+<p>If the database uses <a href="https://www.sqlite.org/wal.html#read_only_databases">write-ahead logging</a>, keep any accompanying <code>-wal</code> and <code>-shm</code> files with it. A read-only connection may still need to create these files in the restore directory. Do not test against your only backup.</p>
+<pre class="read" tabindex="0" aria-label="Open an existing restore in Python"><code>from contextlib import closing
+from pathlib import Path
+import sqlite3
+
+path = Path(&quot;restored.db&quot;).resolve(strict=True)
+uri = path.as_uri() + &quot;?mode=ro&quot;
+with closing(sqlite3.connect(uri, uri=True)) as db:
+    print(db.execute(&quot;PRAGMA integrity_check&quot;).fetchall())
+    for row in db.execute(&quot;PRAGMA foreign_key_check&quot;):
+        print(row)</code></pre>
+<p>Map each reported constraint to its declared columns. Adapt the lookup to the actual schema, including key types and collations. The example uses matching declared types and SQLite’s default text comparison.</p>
+<p>Take the label back to the source records before deciding on a repair. After any approved correction, repeat both checks on a fresh restore. Expect <code>ok</code> from the integrity check and no violation rows from the foreign key check. Separately confirm that the orders you expected to recover are present.</p>
+<aside>
+<h3>Test notes</h3>
+<p>Tested with Python 3.14.4 on Ubuntu 26.04 LTS under WSL (SQLite 3.46.1) and Windows (SQLite 3.50.4). On each system, the lookup matched all 112 violations across 256 sample rows and 16 sets of parent orders.</p>
+<p>SQLite documents the <a href="https://www.sqlite.org/pragma.html#pragma_integrity_check">integrity check</a>, the <a href="https://www.sqlite.org/pragma.html#pragma_foreign_key_check">four violation fields</a> and <a href="https://www.sqlite.org/foreignkeys.html#fk_composite">composite keys</a>. Python documents <a href="https://docs.python.org/3.14/library/sqlite3.html#how-to-work-with-sqlite-uris">read-only connections</a>.</p>
+</aside></div>
+</article></main>
+<footer><span>offcanon studio</span><a href="#source" id="jump">Python source ↑</a></footer>
+<script>const views={"number":{"sql":"SELECT s.label, s.shop, s.order_no\nFROM shipments AS s\nWHERE NOT EXISTS (\n      SELECT 1 FROM orders AS o\n      WHERE o.order_no = s.order_no\n  )\nORDER BY s.label;","title":"Test only · Incomplete key","note":"The query misses S-15 because North also uses 42. It flags S-16 even though the missing order number is allowed.","labels":["S-16"],"verdicts":{"S-14":"Match","S-15":"Missed","S-16":"False alarm"}},"all":{"sql":"SELECT s.label, s.shop, s.order_no\nFROM shipments AS s\nWHERE NOT EXISTS (\n      SELECT 1 FROM orders AS o\n      WHERE o.shop = s.shop\n        AND o.order_no = s.order_no\n  )\nORDER BY s.label;","title":"Test only · Missing NULL guards","note":"Two rows flagged. S-16 is a false alarm. It has no order number, so SQLite does not require a matching order.","labels":["S-15","S-16"],"verdicts":{"S-14":"Match","S-15":"Flagged","S-16":"False alarm"}},"key":{"sql":"SELECT s.label, s.shop, s.order_no\nFROM shipments AS s\nWHERE s.shop IS NOT NULL\n  AND s.order_no IS NOT NULL\n  AND NOT EXISTS (\n      SELECT 1 FROM orders AS o\n      WHERE o.shop = s.shop\n        AND o.order_no = s.order_no\n  )\nORDER BY s.label;","title":"SQL · Match both columns and skip NULLs","note":"Only S-15 is flagged. Shop South has no order 42. S-16 has no order number, so the foreign key allows it.","labels":["S-15"],"verdicts":{"S-14":"Match","S-15":"Flagged","S-16":"Exempt"}}};
+const byId=id=>document.getElementById(id);
+const choices=byId('variants'),button=byId('copy'),source=byId('source');
+const picker=()=>choices.querySelector('input:checked').value;
+function show(){
+ const v=views[picker()];
+ document.querySelectorAll('.rows tbody tr').forEach(tr=>{
+  const flag=v.labels.includes(tr.cells[0].textContent);
+  tr.classList.toggle('flag',flag);
+  tr.cells[3].textContent=v.verdicts[tr.cells[0].textContent];
+ });
+ byId('sqltitle').textContent=v.title;
+ byId('sql').textContent=v.sql;
+ byId('diagnosis').textContent=v.note;
+ byId('copied').textContent='';
+ button.hidden=picker()!=='key';
+}
+choices.hidden=false;
+choices.addEventListener('change',show);
+window.addEventListener('pageshow',show);
+show();
+byId('jump').addEventListener('click',()=>{source.open=true;});
+if(location.hash==='#source')source.open=true;
+button.addEventListener('click',async()=>{
+ if(picker()!=='key')return;
+ try{
+  await navigator.clipboard.writeText(byId('sql').textContent);
+  if(picker()==='key')byId('copied').textContent='SQL copied.';
+ }catch{
+  const range=document.createRange(),sel=window.getSelection();
+  range.selectNodeContents(byId('sql'));
+  sel.removeAllRanges();sel.addRange(range);
+  byId('copied').textContent='SQL selected. Use your device’s copy command.';
+ }
+});
+</script></body></html>
