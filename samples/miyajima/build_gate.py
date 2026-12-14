@@ -570,8 +570,14 @@ for s,name in ((1,'Eastern sun'),(-1,'Western crescent')):
             z=-.177+.354*t
             a=sqrt(max(0,.196**2-z*z)); b=sqrt(max(0,.19**2-z*z))
             outer=-a; inner=outer + .13*(sin(pi*t)**.82)
-            for y in (outer,inner):vs.append(gable(y,z,.085))
-        for i in range(38):fs.append((i*2,i*2+1,i*2+3,i*2+2))
+            # Each end tapers to one vertex. Cap with triangles to avoid collapsed quads.
+            vs.append(gable(outer,z,.085))
+            if 0 < i < 38:
+                vs.append(gable(inner,z,.085))
+        fs.append((0,2,1))
+        for j in range(1,73,2):
+            fs.append((j,j+1,j+3,j+2))
+        fs.append((73,74,75))
         mesh(name+' / gilded crescent',vs,fs,[gilt],metal)
 
 # The viewport opens on a three-quarter view of the offshore inscription.
