@@ -22,4 +22,6 @@ The installation archive was tested on WordPress 7.2 with PHP 8.3.37 and SQLite.
 
 The [cross-browser checks](browser-checks.json) tested the rendered component in isolation in Chromium, Firefox and WebKit. Full WordPress checks ran in Chromium.
 
+On short screens the floating search button in Ipsum can cover part of the note at some scroll positions. Scrolling reveals it. Check theme overlays before deploying.
+
 [Settings screen](admin.png) · [Mobile layout at 320 pixels](width-320.png)
