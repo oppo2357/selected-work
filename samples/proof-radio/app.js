@@ -141,9 +141,12 @@
     if (answers[index] || hintUsed || !rounds[index]?.hint) return;
     hintUsed = true;
     $('hint').setAttribute('aria-pressed', 'true');
-    $('hint').setAttribute('aria-label', 'Hint revealed');
+    const hint = String(rounds[index].hint);
+    const spokenHint = hint.replace(/•+/g, dots => ' ' + dots.length + (dots.length === 1 ? ' missing letter ' : ' missing letters '));
+    $('hint').setAttribute('aria-label', 'Title word. ' + spokenHint);
+    $('hint-result').setAttribute('aria-label', 'Title word. ' + spokenHint);
     $('hint').setAttribute('aria-disabled', 'true');
-    $('masked').textContent = rounds[index].hint;
+    $('masked').textContent = hint;
     shown($('hint-result'), true);
     soundEffect([392, 440]);
   }
@@ -209,7 +212,7 @@
         icon.replaceWith(svg(right ? 'check' : 'cross'));
       } else icon.style.visibility = 'hidden';
       const status = right ? 'Correct answer' : 'Incorrect answer';
-      button.setAttribute('aria-label', button.textContent + '. ' + status + (selected ? '. Your pick.' : '.'));
+      button.setAttribute('aria-label', key(n) + '. ' + round.choices[order[n]].title + '. ' + status + (selected ? '. Your pick.' : '.'));
     });
     const source = round.choices[round.answer];
     link('claim', source.url);
@@ -226,6 +229,7 @@
     const verdict = hit ? 'Correct! +1' : 'It was ' + key(correct) + '.';
     $('verdict').textContent = verdict;
     $('verdict').setAttribute('aria-label', verdict + ' ' + round.choices[round.answer].title);
+    $('next').setAttribute('aria-describedby', 'verdict');
     soundEffect(hit ? [392, 494, 587] : [330, 220]);
     $('next').focus({preventScroll:true});
     $('result').scrollIntoView({block:'nearest'});
@@ -282,6 +286,7 @@
     shown($('hint-result'), false);
     $('channel').textContent = 'END';
     $('label').textContent = 'End';
+    $('hint').setAttribute('aria-label', 'End of transmission');
     $('clue').textContent = 'Signing off. ' + score + ' of ' + rounds.length + ' signals decoded.';
     $('final-title').textContent = score + ' / ' + rounds.length + ' correct';
     const hints = answers.filter(a => a.hintUsed).length;
