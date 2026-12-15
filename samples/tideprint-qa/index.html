@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f8f5ec">
+  <title>Tideprint · Game embed QA case study</title>
+  <meta name="description" content="A local QA case study from a six-level HTML5 game. Compare two viewport fixes and a blocked return button in a sandboxed iframe.">
+  <link rel="stylesheet" href="case.css">
+</head>
+<body>
+  <a class="skip" href="#evidence">Skip to screenshots</a>
+  <header class="wrap top">
+    <div class="identity">
+      <svg width="42" height="34" viewBox="0 0 42 34" aria-hidden="true">
+        <circle cx="22" cy="7" r="5.5" fill="var(--accent)"/>
+        <path d="M1 19q5-8 10 0t10 0t10 0t10 0M1 27q5-8 10 0t10 0t10 0t10 0" fill="none" stroke="currentColor" stroke-width="3.3"/>
+      </svg>
+      Game embed QA
+    </div>
+    <nav aria-label="Page">
+      <a href="#scope">Test scope</a>
+      <a class="ask" href="#brief">Get a quote <span aria-hidden="true">↘</span></a>
+    </nav>
+  </header>
+  <main>
+    <div class="wrap intro">
+      <div>
+        <p class="eyebrow"><span></span>Tideprint &nbsp;/&nbsp; In-house case study</p>
+        <h1>Six levels cleared.<br><em>Controls off-screen.</em></h1>
+      </div>
+      <p class="lead">My automated test cleared <strong>Tideprint</strong> by scrolling hidden buttons into view. At 844 × 390, the game opened with part of the board and all four arrows outside the frame.</p>
+    </div>
+    <section class="wrap proof" id="evidence" aria-label="Before and after screenshots">
+      <div class="switch" role="tablist" aria-label="Compare findings">
+        <button type="button" id="t-landscape" role="tab" aria-selected="true" aria-controls="landscape"><span>01</span> Landscape</button>
+        <button type="button" id="t-portrait" role="tab" aria-selected="false" aria-controls="portrait" tabindex="-1"><span>02</span> Portrait</button>
+        <button type="button" id="t-finish" role="tab" aria-selected="false" aria-controls="finish" tabindex="-1"><span>03</span> End screen</button>
+      </div>
+      <div class="plate" role="tabpanel" id="landscape" aria-labelledby="t-landscape">
+        <div class="caption"><strong>844 × 390</strong> Chromium · Level 1 · Before the first tap</div>
+        <div class="compare">
+          <figure>
+            <figcaption><b>Before</b><span>Up arrow at 697 px</span></figcaption>
+            <a class="shot" href="assets/landscape-before.png" aria-label="Enlarge original landscape screenshot">
+              <img width="844" height="390" src="assets/landscape-before.png" alt="The frame cuts off the lighthouse board. The arrow controls are below the frame.">
+            </a>
+          </figure>
+          <figure>
+            <figcaption><b>After</b><span>Up arrow at 182 px</span></figcaption>
+            <a class="shot" href="assets/landscape-after.png" aria-label="Enlarge revised landscape screenshot">
+              <img width="844" height="390" src="assets/landscape-after.png" alt="The whole lighthouse board and the four arrow controls fit side by side.">
+            </a>
+          </figure>
+        </div>
+        <div class="explain">
+          <h2>The Up arrow was 307&nbsp;px below the frame.</h2>
+          <p>I moved the controls beside the board and scaled the artwork to the available height. Both now fit in the opening view.</p>
+        </div>
+      </div>
+      <div class="plate tall" role="tabpanel" id="portrait" aria-labelledby="t-portrait">
+        <div class="caption"><strong>360 × 640</strong> Chromium · Level 1 · Just solved</div>
+        <div class="compare">
+          <figure>
+            <figcaption><b>Before</b><span>Next at 644 px</span></figcaption>
+            <a class="shot" href="assets/portrait-before.png" aria-label="Enlarge original portrait screenshot">
+              <img width="360" height="640" src="assets/portrait-before.png" alt="Level one is solved. The message is visible at the bottom but the Next print button is outside the viewport.">
+            </a>
+          </figure>
+          <figure>
+            <figcaption><b>After</b><span>Next at 570 px</span></figcaption>
+            <a class="shot" href="assets/portrait-after.png" aria-label="Enlarge revised portrait screenshot">
+              <img width="360" height="640" src="assets/portrait-after.png" alt="Next print is fully visible to the right of the level completion message.">
+            </a>
+          </figure>
+        </div>
+        <div class="explain">
+          <h2>“Next print” started outside the viewport.</h2>
+          <p>The automated tap scrolled 38&nbsp;px to reach it. A tighter control layout kept the button in view, and the same tap took no scrolling on retest.</p>
+        </div>
+      </div>
+      <div class="plate tall" role="tabpanel" id="finish" aria-labelledby="t-finish">
+        <div class="caption"><strong>360 × 640</strong> Chromium · Level 6 · After tapping Return</div>
+        <div class="compare">
+          <figure>
+            <figcaption><b>Before</b><span>Dialog stuck</span></figcaption>
+            <a class="shot" href="assets/finish-before.png" aria-label="Enlarge original end screen">
+              <img width="360" height="640" src="assets/finish-before.png" alt="The Edition complete dialog stays open after a tap on Return to the press.">
+            </a>
+          </figure>
+          <figure>
+            <figcaption><b>After</b><span>Back in play</span></figcaption>
+            <a class="shot" href="assets/finish-after.png" aria-label="Enlarge revised end screen">
+              <img width="360" height="640" src="assets/finish-after.png" alt="The dialog has closed and the level selector is available again.">
+            </a>
+          </figure>
+        </div>
+        <div class="explain">
+          <h2>“Return to the press” didn’t close the dialog.</h2>
+          <p>With form submission disabled, the dialog stayed open in Chromium and Firefox. I changed the button to close the dialog directly. The host permissions stayed the same.</p>
+        </div>
+      </div>
+    </section>
+    <section class="wrap details" id="scope" aria-labelledby="scope-title">
+      <div class="side">
+        <p class="eyebrow"><span></span>Test scope</p>
+        <h2 id="scope-title">What the retest covered</h2>
+        <p>Local Playwright tests in a cross-origin iframe. No physical phones or live game portals were tested.</p>
+        <a class="download" data-file="assets/evidence.json" href="data:application/json;base64,ew0KICAiZ2FtZSI6ICJUaWRlcHJpbnQsIHNpeC1sZXZlbCBkZW1vIiwNCiAgInNjb3BlIjogIkxvY2FsIFBsYXl3cmlnaHQgc2ltdWxhdGlvbiwgY3Jvc3Mtb3JpZ2luIGlmcmFtZS4gTm8gcGh5c2ljYWwgZGV2aWNlcyBvciBsaXZlIGhvc3QuIiwNCiAgImJ1aWxkX3NoYTI1NiI6IHsNCiAgICAiYmVmb3JlIjogew0KICAgICAgImluZGV4Lmh0bWwiOiAiYzQ5ODVjNDY2ZTM4YWNjYWFjYmRkMTNkZDc1MGY4MDgwNDA2Mzg3YzVlYTE3YjUwMDdjMjE3NTQ2NGEyMjBlOCIsDQogICAgICAicGxhdGVzLmpzIjogImJlMDUxM2RiMTNjMmE4OWJiZjFiM2JlNDI2YmY2MTZkOGU5OWYzY2JkOTJmZGNiMTIyZWEzMTE3YTk2MGYxY2UiLA0KICAgICAgInByZXNzLmNzcyI6ICJkNTM2M2MyZDI1MmY5ZmRlZmIxMmVmNzM0YjdhMWI5MDFlZWM0M2Q5Mzk0NGZkODk0OTExNmM5NGVjNTUwYmIxIiwNCiAgICAgICJwcmVzcy5qcyI6ICIzZGI2OWYzOGZkYTUyYzAxYTljMDY4NDYwZGU0N2UwMzA4N2VhZjg4ZjBkNzQ3ZjhhODQzNmFlMzVlOWI2ODUxIg0KICAgIH0sDQogICAgImFmdGVyIjogew0KICAgICAgImluZGV4Lmh0bWwiOiAiYzQ5ODVjNDY2ZTM4YWNjYWFjYmRkMTNkZDc1MGY4MDgwNDA2Mzg3YzVlYTE3YjUwMDdjMjE3NTQ2NGEyMjBlOCIsDQogICAgICAicGxhdGVzLmpzIjogImJlMDUxM2RiMTNjMmE4OWJiZjFiM2JlNDI2YmY2MTZkOGU5OWYzY2JkOTJmZGNiMTIyZWEzMTE3YTk2MGYxY2UiLA0KICAgICAgInByZXNzLmNzcyI6ICJiYTFjNTViMzAxNmYxYTNlMWYxOWQ3MmYwNmRiNzVmOTliM2YwZmZkNmJhMDQ0ZDEzMGNhODkwZmU4ZWU3YThjIiwNCiAgICAgICJwcmVzcy5qcyI6ICI0MWU5MmRiODRkYWViMzIyZTI4ZGZhZTlkM2E0OGEzNTRhYjdmNTkwZTliMTdhNDdiMjE0Mzk4YThhNzgzNzc0Ig0KICAgIH0NCiAgfSwNCiAgImNhbmRpZGF0ZV9sYXlvdXQiOiB7DQogICAgImVuZ2luZXMiOiBbDQogICAgICAiY2hyb21pdW0iLA0KICAgICAgImZpcmVmb3giLA0KICAgICAgIndlYmtpdCINCiAgICBdLA0KICAgICJ3aWR0aF9oZWlnaHRfY3NzX3B4IjogWw0KICAgICAgWw0KICAgICAgICAzMjAsDQogICAgICAgIDU2OA0KICAgICAgXSwNCiAgICAgIFsNCiAgICAgICAgMzIwLA0KICAgICAgICA2NDANCiAgICAgIF0sDQogICAgICBbDQogICAgICAgIDMyMCwNCiAgICAgICAgODAwDQogICAgICBdLA0KICAgICAgWw0KICAgICAgICAzNTAsDQogICAgICAgIDYzMA0KICAgICAgXSwNCiAgICAgIFsNCiAgICAgICAgMzYwLA0KICAgICAgICA2NDANCiAgICAgIF0sDQogICAgICBbDQogICAgICAgIDM2MCwNCiAgICAgICAgNzQxDQogICAgICBdLA0KICAgICAgWw0KICAgICAgICAzNjAsDQogICAgICAgIDgwMA0KICAgICAgXSwNCiAgICAgIFsNCiAgICAgICAgMzc1LA0KICAgICAgICA2NjcNCiAgICAgIF0sDQogICAgICBbDQogICAgICAgIDM3NSwNCiAgICAgICAgODEyDQogICAgICBdLA0KICAgICAgWw0KICAgICAgICAzOTAsDQogICAgICAgIDY5MA0KICAgICAgXSwNCiAgICAgIFsNCiAgICAgICAgMzkwLA0KICAgICAgICA4NDQNCiAgICAgIF0sDQogICAgICBbDQogICAgICAgIDM5MywNCiAgICAgICAgODUyDQogICAgICBdLA0KICAgICAgWw0KICAgICAgICA0MTIsDQogICAgICAgIDcyMA0KICAgICAgXSwNCiAgICAgIFsNCiAgICAgICAgNDEyLA0KICAgICAgICA3NDENCiAgICAgIF0sDQogICAgICBbDQogICAgICAgIDUwMCwNCiAgICAgICAgNzAwDQogICAgICBdLA0KICAgICAgWw0KICAgICAgICA1MDAsDQogICAgICAgIDc0MQ0KICAgICAgXSwNCiAgICAgIFsNCiAgICAgICAgNTY4LA0KICAgICAgICAzMjANCiAgICAgIF0sDQogICAgICBbDQogICAgICAgIDU2OCwNCiAgICAgICAgMzYwDQogICAgICBdLA0KICAgICAgWw0KICAgICAgICA1NjgsDQogICAgICAgIDM4NQ0KICAgICAgXSwNCiAgICAgIFsNCiAgICAgICAgNjAwLA0KICAgICAgICAzNTANCiAgICAgIF0sDQogICAgICBbDQogICAgICAgIDY0MCwNCiAgICAgICAgMzYwDQogICAgICBdLA0KICAgICAgWw0KICAgICAgICA2NjcsDQogICAgICAgIDM3NQ0KICAgICAgXSwNCiAgICAgIFsNCiAgICAgICAgNzQwLA0KICAgICAgICAzNjANCiAgICAgIF0sDQogICAgICBbDQogICAgICAgIDc2OCwNCiAgICAgICAgNDMyDQogICAgICBdLA0KICAgICAgWw0KICAgICAgICA4MDAsDQogICAgICAgIDQ1MA0KICAgICAgXSwNCiAgICAgIFsNCiAgICAgICAgODQ0LA0KICAgICAgICAzOTANCiAgICAgIF0sDQogICAgICBbDQogICAgICAgIDg5NiwNCiAgICAgICAgNDE0DQogICAgICBdLA0KICAgICAgWw0KICAgICAgICA5MzIsDQogICAgICAgIDQzMA0KICAgICAgXSwNCiAgICAgIFsNCiAgICAgICAgOTYwLA0KICAgICAgICA1MDANCiAgICAgIF0sDQogICAgICBbDQogICAgICAgIDEyODAsDQogICAgICAgIDgwMA0KICAgICAgXQ0KICAgIF0sDQogICAgImxldmVscyI6IDYsDQogICAgInN0YXRlc19wZXJfbGV2ZWwiOiBbDQogICAgICAic3RhcnQiLA0KICAgICAgImhpbnQiLA0KICAgICAgInNvbHZlZCINCiAgICBdLA0KICAgICJzdGF0ZXNfbWVhc3VyZWQiOiAxNjIwLA0KICAgICJmbGFnZ2VkX3N0YXRlcyI6IDAsDQogICAgIm1ldGhvZCI6ICJJbnRlcm5hbCBnYW1lIGFjdGlvbnMsIERPTSByZWN0YW5nbGVzIGFuZCBidXR0b24gY2VudHJlIGhpdCB0ZXN0cy4iLA0KICAgICJzYW5kYm94IjogImFsbG93LXNjcmlwdHMgcGx1cyBhbGxvdy1zYW1lLW9yaWdpbiBmb3Igd2lkdGhzIGF0IGxlYXN0IDc0MHB4LiINCiAgfSwNCiAgImNocm9taXVtX3RvdWNoIjogWw0KICAgIHsNCiAgICAgICJ3aWR0aCI6IDg0NCwNCiAgICAgICJoZWlnaHQiOiAzOTAsDQogICAgICAic2FuZGJveCI6ICJhbGxvdy1zY3JpcHRzIGFsbG93LXNhbWUtb3JpZ2luIiwNCiAgICAgICJ0YXBzIjogNzYsDQogICAgICAiY2xvc2VkIjogdHJ1ZQ0KICAgIH0sDQogICAgew0KICAgICAgIndpZHRoIjogNjY3LA0KICAgICAgImhlaWdodCI6IDM3NSwNCiAgICAgICJzYW5kYm94IjogImFsbG93LXNjcmlwdHMiLA0KICAgICAgInRhcHMiOiA3NiwNCiAgICAgICJjbG9zZWQiOiB0cnVlDQogICAgfSwNCiAgICB7DQogICAgICAid2lkdGgiOiA3NDAsDQogICAgICAiaGVpZ2h0IjogMzYwLA0KICAgICAgInNhbmRib3giOiAiYWxsb3ctc2NyaXB0cyIsDQogICAgICAidGFwcyI6IDc2LA0KICAgICAgImNsb3NlZCI6IHRydWUNCiAgICB9LA0KICAgIHsNCiAgICAgICJ3aWR0aCI6IDM2MCwNCiAgICAgICJoZWlnaHQiOiA2NDAsDQogICAgICAic2FuZGJveCI6ICJhbGxvdy1zY3JpcHRzIiwNCiAgICAgICJ0YXBzIjogNzYsDQogICAgICAiY2xvc2VkIjogdHJ1ZQ0KICAgIH0sDQogICAgew0KICAgICAgIndpZHRoIjogMTI4MCwNCiAgICAgICJoZWlnaHQiOiA4MDAsDQogICAgICAic2FuZGJveCI6ICJhbGxvdy1zY3JpcHRzIGFsbG93LXNhbWUtb3JpZ2luIiwNCiAgICAgICJ0YXBzIjogNzYsDQogICAgICAiY2xvc2VkIjogdHJ1ZQ0KICAgIH0NCiAgXSwNCiAgImlzb2xhdGVkX2ZpbmlzaF9jaGVjayI6IFsNCiAgICB7DQogICAgICAiZW5naW5lIjogImNocm9taXVtIiwNCiAgICAgICJidWlsZCI6ICJiZWZvcmUiLA0KICAgICAgInNhbmRib3giOiAiYWxsb3ctc2NyaXB0cyIsDQogICAgICAiY2xvc2VkIjogZmFsc2UNCiAgICB9LA0KICAgIHsNCiAgICAgICJlbmdpbmUiOiAiY2hyb21pdW0iLA0KICAgICAgImJ1aWxkIjogImJlZm9yZSIsDQogICAgICAic2FuZGJveCI6ICJhbGxvdy1zY3JpcHRzIGFsbG93LWZvcm1zIiwNCiAgICAgICJjbG9zZWQiOiB0cnVlDQogICAgfSwNCiAgICB7DQogICAgICAiZW5naW5lIjogImNocm9taXVtIiwNCiAgICAgICJidWlsZCI6ICJhZnRlciIsDQogICAgICAic2FuZGJveCI6ICJhbGxvdy1zY3JpcHRzIiwNCiAgICAgICJjbG9zZWQiOiB0cnVlDQogICAgfSwNCiAgICB7DQogICAgICAiZW5naW5lIjogImNocm9taXVtIiwNCiAgICAgICJidWlsZCI6ICJhZnRlciIsDQogICAgICAic2FuZGJveCI6ICJhbGxvdy1zY3JpcHRzIGFsbG93LWZvcm1zIiwNCiAgICAgICJjbG9zZWQiOiB0cnVlDQogICAgfSwNCiAgICB7DQogICAgICAiZW5naW5lIjogIndlYmtpdCIsDQogICAgICAiYnVpbGQiOiAiYmVmb3JlIiwNCiAgICAgICJzYW5kYm94IjogImFsbG93LXNjcmlwdHMiLA0KICAgICAgImNsb3NlZCI6IHRydWUNCiAgICB9LA0KICAgIHsNCiAgICAgICJlbmdpbmUiOiAid2Via2l0IiwNCiAgICAgICJidWlsZCI6ICJiZWZvcmUiLA0KICAgICAgInNhbmRib3giOiAiYWxsb3ctc2NyaXB0cyBhbGxvdy1mb3JtcyIsDQogICAgICAiY2xvc2VkIjogdHJ1ZQ0KICAgIH0sDQogICAgew0KICAgICAgImVuZ2luZSI6ICJ3ZWJraXQiLA0KICAgICAgImJ1aWxkIjogImFmdGVyIiwNCiAgICAgICJzYW5kYm94IjogImFsbG93LXNjcmlwdHMiLA0KICAgICAgImNsb3NlZCI6IHRydWUNCiAgICB9LA0KICAgIHsNCiAgICAgICJlbmdpbmUiOiAid2Via2l0IiwNCiAgICAgICJidWlsZCI6ICJhZnRlciIsDQogICAgICAic2FuZGJveCI6ICJhbGxvdy1zY3JpcHRzIGFsbG93LWZvcm1zIiwNCiAgICAgICJjbG9zZWQiOiB0cnVlDQogICAgfSwNCiAgICB7DQogICAgICAiZW5naW5lIjogImZpcmVmb3giLA0KICAgICAgImJ1aWxkIjogImJlZm9yZSIsDQogICAgICAic2FuZGJveCI6ICJhbGxvdy1zY3JpcHRzIiwNCiAgICAgICJjbG9zZWQiOiBmYWxzZQ0KICAgIH0sDQogICAgew0KICAgICAgImVuZ2luZSI6ICJmaXJlZm94IiwNCiAgICAgICJidWlsZCI6ICJiZWZvcmUiLA0KICAgICAgInNhbmRib3giOiAiYWxsb3ctc2NyaXB0cyBhbGxvdy1mb3JtcyIsDQogICAgICAiY2xvc2VkIjogdHJ1ZQ0KICAgIH0sDQogICAgew0KICAgICAgImVuZ2luZSI6ICJmaXJlZm94IiwNCiAgICAgICJidWlsZCI6ICJhZnRlciIsDQogICAgICAic2FuZGJveCI6ICJhbGxvdy1zY3JpcHRzIiwNCiAgICAgICJjbG9zZWQiOiB0cnVlDQogICAgfSwNCiAgICB7DQogICAgICAiZW5naW5lIjogImZpcmVmb3giLA0KICAgICAgImJ1aWxkIjogImFmdGVyIiwNCiAgICAgICJzYW5kYm94IjogImFsbG93LXNjcmlwdHMgYWxsb3ctZm9ybXMiLA0KICAgICAgImNsb3NlZCI6IHRydWUNCiAgICB9DQogIF0sDQogICJmdWxsX3BsYXl0aHJvdWdoIjogew0KICAgICJwYXNzZWRfYWZ0ZXJfcmV0ZXN0IjogWw0KICAgICAgWw0KICAgICAgICAiY2hyb21pdW0iLA0KICAgICAgICAzNjANCiAgICAgIF0sDQogICAgICBbDQogICAgICAgICJjaHJvbWl1bSIsDQogICAgICAgIDg0NA0KICAgICAgXSwNCiAgICAgIFsNCiAgICAgICAgImZpcmVmb3giLA0KICAgICAgICAzNjANCiAgICAgIF0sDQogICAgICBbDQogICAgICAgICJmaXJlZm94IiwNCiAgICAgICAgODQ0DQogICAgICBdLA0KICAgICAgWw0KICAgICAgICAid2Via2l0IiwNCiAgICAgICAgMzYwDQogICAgICBdLA0KICAgICAgWw0KICAgICAgICAid2Via2l0IiwNCiAgICAgICAgODQ0DQogICAgICBdDQogICAgXSwNCiAgICAiY2F2ZWF0IjogIldlYktpdCAzNjB4NjQwIHRpbWVkIG91dCBvbiBIaW50IHdpdGggMy41cyBsaW1pdC4gQm90aCBXZWJLaXQgc2l6ZXMgcGFzc2VkIGFsb25lIGF0IDEwcy4gQ2F1c2UgdW5rbm93bi4iDQogIH0sDQogICJjYXB0dXJlcyI6IHsNCiAgICAibGFuZHNjYXBlLWJlZm9yZS5wbmciOiB7DQogICAgICAic2l6ZSI6IFsNCiAgICAgICAgODQ0LA0KICAgICAgICAzOTANCiAgICAgIF0sDQogICAgICAic2FuZGJveCI6ICJhbGxvdy1zY3JpcHRzIGFsbG93LXNhbWUtb3JpZ2luIiwNCiAgICAgICJsZXZlbCI6ICJDaGFubmVsIGxpZ2h0IiwNCiAgICAgICJzZWxlY3RvciI6ICJbZGF0YS1kaXI9dXBdIiwNCiAgICAgICJ0b3BfYm90dG9tX2Nzc19weCI6IFsNCiAgICAgICAgNjk3LjM0Mzc1LA0KICAgICAgICA3MzMuMzQzNzUNCiAgICAgIF0sDQogICAgICAic2Nyb2xsX3kiOiAwLA0KICAgICAgInNoYTI1NiI6ICI2ZGU5OGQ5MzIxMTZhMTNkNjUxYjJjZDEyZmM3Y2RmYjhmMzJkZDA1MmQ5Y2UwNzhjMTNlMjUxZmJiZjM5MDk4Ig0KICAgIH0sDQogICAgInBvcnRyYWl0LWJlZm9yZS5wbmciOiB7DQogICAgICAic2l6ZSI6IFsNCiAgICAgICAgMzYwLA0KICAgICAgICA2NDANCiAgICAgIF0sDQogICAgICAic2FuZGJveCI6ICJhbGxvdy1zY3JpcHRzIiwNCiAgICAgICJsZXZlbCI6ICJDaGFubmVsIGxpZ2h0IiwNCiAgICAgICJzZWxlY3RvciI6ICIjYWR2YW5jZSIsDQogICAgICAidG9wX2JvdHRvbV9jc3NfcHgiOiBbDQogICAgICAgIDY0My43MzQzNzUsDQogICAgICAgIDY4MS40ODQzNzUNCiAgICAgIF0sDQogICAgICAic2Nyb2xsX3kiOiAwLA0KICAgICAgInNoYTI1NiI6ICI1Y2ZmNGIxNTc3MTBhMTQ3YTVkNzU4NTE3ZjAwMThmOTVhMjY3ZWIwMjhlYWE4NmIzY2U5NWMwNDFjMTFjNDRiIiwNCiAgICAgICJzY3JvbGxfeV9hZnRlcl9uZXh0X3RhcCI6IDM4DQogICAgfSwNCiAgICAiZmluaXNoLWJlZm9yZS5wbmciOiB7DQogICAgICAic2l6ZSI6IFsNCiAgICAgICAgMzYwLA0KICAgICAgICA2NDANCiAgICAgIF0sDQogICAgICAic2FuZGJveCI6ICJhbGxvdy1zY3JpcHRzIiwNCiAgICAgICJsZXZlbCI6ICJOaWdodCBjcm9zc2luZyIsDQogICAgICAic2VsZWN0b3IiOiAiI2FkdmFuY2UiLA0KICAgICAgInRvcF9ib3R0b21fY3NzX3B4IjogWw0KICAgICAgICA2MDIuNjcxODc1LA0KICAgICAgICA2NDAuNDIxODc1DQogICAgICBdLA0KICAgICAgInNjcm9sbF95IjogNTcsDQogICAgICAic2hhMjU2IjogIjQ2NWJjOGJmZWE3ZTg5ZDk5YTZmMmQ1NTBhOTdkZTFmYmY2Yzk0Yjk1MTI2OWJhZGM4Zjc1YjRhZmI2MDdlMjYiLA0KICAgICAgImRpYWxvZ19jbG9zZWQiOiBmYWxzZQ0KICAgIH0sDQogICAgImxhbmRzY2FwZS1hZnRlci5wbmciOiB7DQogICAgICAic2l6ZSI6IFsNCiAgICAgICAgODQ0LA0KICAgICAgICAzOTANCiAgICAgIF0sDQogICAgICAic2FuZGJveCI6ICJhbGxvdy1zY3JpcHRzIGFsbG93LXNhbWUtb3JpZ2luIiwNCiAgICAgICJsZXZlbCI6ICJDaGFubmVsIGxpZ2h0IiwNCiAgICAgICJzZWxlY3RvciI6ICJbZGF0YS1kaXI9dXBdIiwNCiAgICAgICJ0b3BfYm90dG9tX2Nzc19weCI6IFsNCiAgICAgICAgMTgxLjgyODEyNSwNCiAgICAgICAgMjIwLjgyODEyNQ0KICAgICAgXSwNCiAgICAgICJzY3JvbGxfeSI6IDAsDQogICAgICAic2hhMjU2IjogIjljNjEyOTNmZGYyZDJhYTZjNWIyZGMxNzc2OWI4MmZmYzBmMGIwZGFkYjEwNTIxYTE3NmI4MWM0NjZlYjMyYWMiDQogICAgfSwNCiAgICAicG9ydHJhaXQtYWZ0ZXIucG5nIjogew0KICAgICAgInNpemUiOiBbDQogICAgICAgIDM2MCwNCiAgICAgICAgNjQwDQogICAgICBdLA0KICAgICAgInNhbmRib3giOiAiYWxsb3ctc2NyaXB0cyIsDQogICAgICAibGV2ZWwiOiAiQ2hhbm5lbCBsaWdodCIsDQogICAgICAic2VsZWN0b3IiOiAiI2FkdmFuY2UiLA0KICAgICAgInRvcF9ib3R0b21fY3NzX3B4IjogWw0KICAgICAgICA1NjkuOTg0Mzc1LA0KICAgICAgICA2MDYuMjgxMjUNCiAgICAgIF0sDQogICAgICAic2Nyb2xsX3kiOiAwLA0KICAgICAgInNoYTI1NiI6ICJlZjRhMDZiYzJiNzEwMjJlYWRhZTE4MzgzM2IwOGE2ZjJkM2ZmNTE4MzliNmU0Y2M1OWEwZWIzOTBjMjVkZWYzIiwNCiAgICAgICJzY3JvbGxfeV9hZnRlcl9uZXh0X3RhcCI6IDANCiAgICB9LA0KICAgICJmaW5pc2gtYWZ0ZXIucG5nIjogew0KICAgICAgInNpemUiOiBbDQogICAgICAgIDM2MCwNCiAgICAgICAgNjQwDQogICAgICBdLA0KICAgICAgInNhbmRib3giOiAiYWxsb3ctc2NyaXB0cyIsDQogICAgICAibGV2ZWwiOiAiTmlnaHQgY3Jvc3NpbmciLA0KICAgICAgInNlbGVjdG9yIjogIiNhZHZhbmNlIiwNCiAgICAgICJ0b3BfYm90dG9tX2Nzc19weCI6IFsNCiAgICAgICAgNTg1LjU3ODEyNSwNCiAgICAgICAgNjIxLjg3NQ0KICAgICAgXSwNCiAgICAgICJzY3JvbGxfeSI6IDAsDQogICAgICAic2hhMjU2IjogIjgxNTI3OWI5NmI5NDU1NGJhNjZkOTMxZDJmOTg2MTU3OWMxNjFlMmVhMWViMTI4ZTBiYmRhY2Y2ZjYxODUwOTMiLA0KICAgICAgImRpYWxvZ19jbG9zZWQiOiB0cnVlDQogICAgfQ0KICB9LA0KICAiY2hyb21pdW1fY2FwdHVyZV92ZXJzaW9uIjogIjE0OS4wLjc4MjcuNTUiDQp9DQo=" download="tideprint-evidence.json">Download evidence <small>JSON</small> <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="results">
+        <div>
+          <h3>1,620 layout checks</h3>
+          <p>30 viewport sizes × 3 engines × 6 levels × 3 states. I used in-game functions to check the start, hint and solved states. The checks flagged no clipping, overlap or blocked button centers.</p>
+        </div>
+        <div>
+          <h3>380 simulated taps</h3>
+          <p>Five Chromium runs used screen coordinates. Each completed all six levels and closed the final dialog in 76 taps, with no scrolling before any tap.</p>
+        </div>
+        <div>
+          <h3>3 engines, one timeout</h3>
+          <p>Chromium, Firefox and WebKit all reached level one again at both sizes shown. One WebKit portrait run timed out on Hint at 3.5 seconds. Both WebKit sizes passed in isolation with a 10-second limit. The cause remains unknown.</p>
+        </div>
+        <details>
+          <summary>How I reproduced the three issues</summary>
+          <p>These steps use the original six-level build. It is not included here. The screenshots and measurements show what changed in the revised build.</p>
+          <ol>
+            <li><strong>Landscape.</strong> Load the original demo in an 844 × 390 iframe with scripts and same-origin access allowed. Before tapping, compare the Up arrow’s top edge with the frame height. The board and controls should fit together.</li>
+            <li><strong>Portrait.</strong> Use a 360 × 640 iframe with scripts only. Follow Hint to solve the first level. Check the Next print button’s bounds before tapping. It should be visible without scrolling.</li>
+            <li><strong>End screen.</strong> Keep the same sandbox. Finish all six levels, open View edition and tap Return to the press. The dialog should close. Recheck with forms allowed to isolate the permission dependency.</li>
+          </ol>
+          <p>Positions above are CSS pixels from the top of the frame, rounded to the nearest pixel. The evidence file includes the raw measurements and build hashes.</p>
+        </details>
+      </div>
+    </section>
+    <section id="brief" class="wrap brief" aria-labelledby="brief-title">
+      <div>
+        <p class="eyebrow"><span></span>HTML5 game QA</p>
+        <h2 id="brief-title">What happens in your embed?</h2>
+        <p>For a quote, send a test link, your target screen sizes and any iframe settings you know. Leave out credentials and player data.</p>
+        <a class="ask" href="mailto:tofumen88ovs@gmail.com?subject=Game%20embed%20QA%20quote">Email Yofune Press <span aria-hidden="true">↗</span></a>
+      </div>
+      <div>
+        <h3>What you get</h3>
+        <p>A prioritized issue list with screenshots, steps to reproduce each problem, expected behavior and the exact conditions tested.</p>
+        <a class="download" data-file="assets/test-brief.txt" href="data:text/plain;base64,SFRNTDUgZ2FtZSBlbWJlZCBRQSByZXF1ZXN0CgpHYW1lIG5hbWUgYW5kIGJ1aWxkIHZlcnNpb24KUGxheWFibGUgbGluayBvciBaSVAKVGFyZ2V0IGlmcmFtZSBzaXplKHMpIGFuZCBvcmllbnRhdGlvbgpIb3N0IHNhbmRib3ggc2V0dGluZ3MsIGlmIGtub3duClRhcmdldCBicm93c2VycyBvciBkZXZpY2VzCk1vc3QgaW1wb3J0YW50IHBsYXllciBqb3VybmV5Cktub3duIGlzc3VlcyBvciBhcmVhcyB0byBwcmlvcml0aXplCkRlc2lyZWQgZGVhZGxpbmUKRG8geW91IHdhbnQgYSByZXRlc3QgYWZ0ZXIgY2hhbmdlcz8KClBsZWFzZSB1c2UgYSB0ZXN0IGJ1aWxkIGFuZCBsZWF2ZSBvdXQgY3JlZGVudGlhbHMgYW5kIHBsYXllciBkYXRhLg0K" download="game-embed-brief.txt">Get the brief template <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>Tideprint · First-party demo</span><time datetime="2026-12-15">15 Dec 2026</time></footer>
+  <dialog id="viewer" aria-labelledby="zoom-title">
+    <div><strong id="zoom-title"></strong><button type="button" autofocus>Close <span aria-hidden="true">×</span></button></div>
+    <div class="enlarged"><img alt=""></div>
+  </dialog>
+  <script src="case.js"></script>
+</body>
+</html>
