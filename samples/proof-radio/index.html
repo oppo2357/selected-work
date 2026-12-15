@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f0df">
+  <title>Proof Radio — Tune in to ChatEVM × poidh</title>
+  <meta name="description" content="A tiny AI on Ethereum has picked up a poidh claim. Can you match its strange transmission to the original title?">
+  <meta property="og:url" content="https://oppo2357.github.io/selected-work/samples/proof-radio/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Proof Radio — ChatEVM × poidh">
+  <meta property="og:description" content="One scrambled signal. Three real claims. Which one did a tiny AI on Ethereum hear?">
+  <meta property="og:image" content="https://oppo2357.github.io/selected-work/samples/proof-radio/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Proof Radio, a shortwave guessing game for ChatEVM × poidh, Base bounty #1601.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://oppo2357.github.io/selected-work/samples/proof-radio/share.png">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./boot.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <defs>
+      <symbol id="antenna" viewBox="0 0 60 58">
+        <g fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 35a26 26 0 0 1 0-31m38 0a26 26 0 0 1 0 31M18 29a16 16 0 0 1 0-19m24 0a16 16 0 0 1 0 19M19 54l11-34 11 34m-18-9h14"/>
+          <circle cx="30" cy="19.5" r="4.5" fill="currentColor"/>
+        </g>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 20 20">
+        <path d="M2 10h15M11 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="out" viewBox="0 0 16 16">
+        <path d="M3 13 13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="check" viewBox="0 0 20 20">
+        <path d="m3 10 5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="cross" viewBox="0 0 20 20">
+        <path d="m4 4 12 12M4 16 16 4" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="replay" viewBox="0 0 20 20">
+        <path d="M3 9a7 7 0 1 1 1.25 5M3 4v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="station">
+    <header>
+      <h1 class="brand"><svg aria-hidden="true"><use href="#antenna"/></svg>Proof Radio</h1>
+      <nav aria-label="Game controls">
+        <button id="help" aria-haspopup="dialog"><span class="question-mark" aria-hidden="true">?</span>How to play</button>
+        <button id="sound" aria-label="Sound effects" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9h4l5-5v16l-5-5H3Z"/>
+            <path class="muted" d="m16 10 5 5m0-5-5 5"/>
+            <path class="loud" d="M16 8q3 4 0 8m3-11q6 7 0 14"/>
+          </svg>
+          <span id="sound-text">Sound off</span>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section class="receiver" aria-label="Proof Radio receiver">
+        <div class="case">
+          <span class="stud tl"></span><span class="stud tr"></span><span class="stud bl"></span><span class="stud br"></span>
+          <div class="display">
+            <div class="dial" aria-hidden="true">
+              <div id="numbers"></div>
+              <svg viewBox="0 0 500 24" preserveAspectRatio="none"><path id="ticks"/></svg>
+              <div id="needle"></div>
+            </div>
+            <div class="readout">
+              <div class="meter">
+                <span><i></i>ChatEVM</span>
+                <svg viewBox="0 0 140 28" preserveAspectRatio="none" aria-hidden="true"><path id="wave"/></svg>
+                <span id="channel">CH 01</span>
+              </div>
+              <p id="clue" tabindex="-1" dir="auto" aria-label="Recorded ChatEVM signal">Tuning in…</p>
+            </div>
+          </div>
+          <div class="hardware">
+            <div class="speaker" aria-hidden="true">
+              <div class="grille"></div>
+              <div class="plate"><span></span>PR<span class="diamond"></span>1601<span></span></div>
+            </div>
+            <div class="knob-area">
+              <button id="hint" type="button" aria-pressed="false" aria-label="Reveal a masked word from the source title">
+                <svg class="scale" viewBox="0 0 120 120" aria-hidden="true"><path id="marks"/></svg>
+                <span class="rim"><span class="knob"></span></span>
+                <span id="label">Hint</span>
+              </button>
+            </div>
+          </div>
+          <div class="hint-result" id="hint-result" role="status" hidden><span>Title word</span><strong id="masked"></strong></div>
+        </div>
+      </section>
+      <section id="game" aria-label="Guess the original claim">
+        <div class="status">
+          <span id="round">Round —</span>
+          <span id="progress" aria-hidden="true"></span>
+          <span id="score">Score 0</span>
+        </div>
+        <h2 id="question">Which title did the AI hear?</h2>
+        <p class="intro" id="intro">ChatEVM, a tiny AI on Ethereum, replied to a real poidh claim. Pick the title that prompted it.</p>
+        <div id="choices" role="group" aria-labelledby="question"></div>
+        <div class="result" id="result" hidden>
+          <div class="post">
+            <div>
+              <p id="verdict" role="status"></p>
+              <a id="claim" target="_blank" rel="noopener noreferrer"><span>View claim on poidh</span> <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+            <button id="next" class="primary"><span>Next round</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+          <details id="details">
+            <summary>Inspect the signal</summary>
+            <dl>
+              <dt>Source bounty</dt><dd id="bounty"></dd>
+              <dt>poidh claim</dt><dd id="claim-id"></dd>
+              <dt>Model input</dt><dd id="prompt" dir="auto"></dd>
+              <dt>Ethereum block</dt><dd id="block"></dd>
+            </dl>
+            <div class="sources">
+              <a id="model" target="_blank" rel="noopener noreferrer">ChatEVM <svg aria-hidden="true"><use href="#out"/></svg></a>
+              <a id="proof" target="_blank" rel="noopener noreferrer">Round data <svg aria-hidden="true"><use href="#out"/></svg></a>
+            </div>
+            <div id="live">
+              <p class="privacy">These optional checks send this round’s input and your IP address to public Ethereum endpoints. No wallet required.</p>
+              <div class="live-buttons">
+                <button id="verify"><svg aria-hidden="true"><use href="#replay"/></svg>Replay on Ethereum</button>
+                <button id="fresh"><svg aria-hidden="true"><use href="#antenna"/></svg>New signal</button>
+              </div>
+              <div class="live-result" role="status"><p id="replay-status"></p><p id="replay-output" dir="auto" hidden></p></div>
+              <div class="live-result" role="status"><p id="fresh-status"></p><p id="fresh-output" dir="auto" hidden></p></div>
+            </div>
+          </details>
+        </div>
+      </section>
+      <section id="finish" hidden aria-label="Final score">
+        <p class="status">End of transmission</p>
+        <h2 id="final-title" tabindex="-1">Final score</h2>
+        <p class="intro" id="stats"></p>
+        <ol id="log"></ol>
+        <button class="primary" id="again"><svg aria-hidden="true"><use href="#replay"/></svg>Play again</button>
+      </section>
+      <noscript>Turn on JavaScript to play Proof Radio.</noscript>
+    </main>
+    <footer>
+      <span>Signals by <a href="https://chatevm.abxfs.app/" target="_blank" rel="noopener noreferrer">ChatEVM <svg aria-hidden="true"><use href="#out"/></svg></a></span>
+      <span>Claims from <a href="https://poidh.xyz/" target="_blank" rel="noopener noreferrer">poidh <svg aria-hidden="true"><use href="#out"/></svg></a></span>
+      <a href="https://poidh.xyz/base/bounty/1601" target="_blank" rel="noopener noreferrer">Base bounty #1601 <svg aria-hidden="true"><use href="#out"/></svg></a>
+    </footer>
+  </div>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog">
+      <button class="close" aria-label="Close instructions"><svg aria-hidden="true"><use href="#cross"/></svg></button>
+      <h2 id="guide-title">How to play</h2>
+      <p>People submit claims on poidh to show they completed real tasks. We fed a claim title to ChatEVM, a tiny language model running on Ethereum.</p>
+      <p>The radio shows its recorded reply. Look for a word or idea that survived the static, then choose <b>A</b>, <b>B</b> or <b>C</b>. You can also use those keys.</p>
+      <p id="hint-help">Stuck? Press the <b>Hint</b> dial for a masked word from the original title. Each correct pick earns one point, even with a hint.</p>
+      <p id="replay-help">After a guess, open <b>Inspect the signal</b>. <span id="recorded-help"><b>Replay on Ethereum</b> checks the recorded reply.</span> <span id="fresh-help"><b>New signal</b> asks the same question at the latest block.</span> Both send this round’s input and your IP address to public Ethereum endpoints. Neither changes your score.</p>
+      <button class="primary">Back to the radio <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </form>
+  </dialog>
+</body>
+</html>
