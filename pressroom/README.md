@@ -1,5 +1,7 @@
 # Pressroom Rental
 
+[日本語の操作デモで料金設定を試す](https://oppo2357.github.io/selected-work/pressroom/demo/) · Browser simulation, no installation needed.
+
 A WordPress plugin for a fictional print studio. Visitors can see what they owe at check-in and how much they will have spent after the deposit comes back.
 
 ![Two hours of studio time at $18 per hour plus a $25 refundable deposit](desktop.png)

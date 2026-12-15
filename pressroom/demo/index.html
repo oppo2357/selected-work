@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="WordPressプラグイン Pressroom Rental の操作デモ。印刷工房の利用時間と料金を変えて、受付で支払う金額と保証金の返金後にかかる費用を確認できます。">
+<title>印刷工房の料金シミュレーター | Pressroom Rental</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect fill='%23123657' width='32' height='32' rx='4'/%3E%3Cpath fill='%23f9f4e8' d='M6 7h20v9H6zm2 12h16v3H18v7h-4v-7H8z'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#123657;--blue:#1648a6;--muted:#485f70;--orange:#a53417;--paper:#f9f4e8;--line:#cbd4dc;--fine: .83rem;font-family:Arial,"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;color:var(--ink);background:#fff;line-height:1.6;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+h1,h2,p,dl,dd,fieldset,legend{margin:0;padding:0;border:0}
+button,input{font:inherit;color:inherit;border-radius:0}
+button,a{touch-action:manipulation}
+button{border:0;background:none;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #b63f18;outline-offset:3px}
+a,.link{color:var(--blue);text-underline-offset:.24em;text-decoration-thickness:1px;text-decoration-line:underline;font-weight:600}
+a:hover,.link:hover{color:var(--orange);text-decoration-thickness:2px}
+.wrap{width:min(94%,76rem);margin:auto}
+.mast,.identity,nav,.head,.tools,.bill-title,.item,.buttons,.tip{display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.mast{min-height:5rem;border-bottom:2px solid var(--ink);flex-wrap:wrap;padding:.75rem 0}
+.identity{gap:.8rem}
+.brand{font:700 1.72rem/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.045em}
+.tag{font-size:var(--fine);color:var(--muted);font-weight:600;line-height:1.35;padding-left:.9rem;border-left:1px solid var(--line)}
+nav{font-size:.85rem;gap:1.35rem}
+nav a{display:inline-flex;align-items:center;gap:.35rem;min-height:2.4rem;text-decoration:none;color:var(--ink)}
+nav a:hover{text-decoration:underline}
+nav svg{height:1em;width:1em}
+.intro{margin:clamp(1.5rem,4vh,3rem) 0 1.6rem}
+h1{font-size:clamp(1.6rem,2.8vw,2.2rem);line-height:1.45;letter-spacing:.02em}
+.intro p,footer{color:var(--muted);font-size:.9rem}
+.intro p{margin-top:.4rem}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(18.6rem,26%);gap:clamp(1.25rem,2.8vw,2.4rem);align-items:start}
+.preview{min-width:0;container-type:inline-size;background:var(--paper);border:1px solid #d8d1c2;position:relative;scroll-margin-top:1rem}
+.preview:before,.preview:after{content:"";position:absolute;width:12px;height:12px;background:linear-gradient(to right,transparent 46%,#9a998b 46% 54%,transparent 54%),linear-gradient(transparent 46%,#9a998b 46% 54%,transparent 54%)}
+.preview:before{left:.55rem;top:.55rem}
+.preview:after{right:.55rem;bottom:.55rem}
+.desk{display:grid;grid-template-columns:1.13fr 1fr;align-items:center;gap:4.5cqi;padding:5cqi;min-height:27rem}
+.session,.bill,fieldset{min-width:0}
+.head{gap:.5rem}
+.head svg{display:block;width:29%;flex-shrink:0}
+.studio,.bill-title{font:700 .8rem/1.3 "Courier New",monospace;letter-spacing:.08em;text-transform:uppercase}
+.studio{color:var(--orange);font-size:clamp(.71rem,1.46cqi,.87rem)}
+.head h2{font:700 clamp(1.9rem,4.32cqi,2.65rem)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-.045em;margin:.3rem 0 .6rem}
+.rate{font-size:1rem}
+.rate b{font-size:1.2em}
+fieldset{margin:2.2rem 0 0}
+legend{font-weight:700;font-size:.98rem;margin-bottom:.65rem}
+#choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+#choices:has(> :nth-child(7)),#choices:has(> :nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+#choices:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+#choices:has(> :only-child){grid-template-columns:1fr}
+.option{position:relative;cursor:pointer}
+.option span{display:flex;align-items:center;justify-content:center;border:1px solid #788793;font-size:.94rem;font-weight:700;gap:.34rem;min-height:3.15rem}
+.option input{position:absolute;width:100%;height:100%;margin:0;opacity:0;inset:0;cursor:pointer}
+.option span:before{content:"";width:.76rem;height:.76rem;flex:none;border:1.5px solid currentColor;border-radius:50%}
+.option:hover span{border-color:var(--blue);background:#e5ebf5}
+.option input:checked+span{color:white;background:var(--blue);border-color:var(--blue)}
+.option input:checked+span:before{background:radial-gradient(circle,currentColor 43%,transparent 47%)}
+.option input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+.tip{font-size:var(--fine);color:var(--muted);flex-wrap:wrap;margin-top:1.3rem;gap:.3rem}
+.jump{display:none}
+.bill{background:#fffefa;position:relative;padding:2rem clamp(1.15rem,3cqi,2rem);container-type:inline-size}
+.bill:before,.bill:after{content:"";position:absolute;inset-inline:0;top:-1px;height:.55rem;background:radial-gradient(circle at center top,var(--paper) 43%,transparent 47%) center top / 1rem 100% repeat-x}
+.bill:after{top:auto;bottom:-1px;transform:rotate(180deg)}
+.bill-title{border-bottom:2px solid var(--ink);padding-bottom:.8rem;gap:.3rem}
+.dots{display:block;flex:none;width:2rem;height:.85rem;background:radial-gradient(circle closest-side,#1648a6 96%,transparent) left/46% 100% no-repeat,radial-gradient(circle closest-side,#e75833 96%,transparent) center/46% 100% no-repeat,radial-gradient(circle closest-side,#f3be39 96%,transparent) right/46% 100% no-repeat;background-blend-mode:multiply}
+.item{margin:1rem 0;align-items:baseline;gap:.2rem .5rem;flex-wrap:wrap;font-size:.925rem}
+.item dd{font-weight:700;margin-left:auto;font-size:1rem}
+#math{display:block;font-size:.86rem;color:var(--muted)}
+.due{padding-top:1rem;border-top:1px dashed #7b8892;font-weight:700}
+#total{font:700 clamp(1.7rem,18cqi,3.45rem)/1.06 Arial,sans-serif;letter-spacing:-.055em;margin-top:.18rem}
+#after{margin:1.1rem 0 0;font-size:.92rem}
+#cost{font-size:1.18rem}
+#none{margin-top:.7rem;font-size:.9rem}
+#admin{scroll-margin-top:1rem}
+.tools{padding:.15rem 0 .85rem;border-bottom:2px solid var(--ink)}
+.tools h2{font-size:1.12rem;letter-spacing:.01em}
+.tools button{font-size:.81rem;min-height:2rem}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.95rem .8rem;margin:1.2rem 0 .7rem}
+.fields label{font-size:.89rem;font-weight:700}
+.fields span{display:flex;white-space:nowrap;align-items:center;gap:.3rem;border:1px solid #7d8c9b;padding:0 .72rem;height:2.95rem;font-size:.84rem;font-weight:400;color:var(--muted);margin-top:.32rem}
+.fields input{display:block;width:100%;min-width:0;background:transparent;padding:0;outline:none;font:500 1.13rem/1.5 Arial,sans-serif;color:var(--ink);border:0;height:100%}
+.fields span:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.hint,#feedback{font-size:var(--fine);color:var(--muted)}
+.apply{display:block;min-height:3.05rem;width:100%;color:#fff;background:var(--blue);font-weight:700;font-size:.95rem;margin-top:1.1rem}
+.apply:hover{background:#10357d}
+#feedback:not(:empty){margin-top:.75rem;padding:.55rem .7rem;color:var(--ink);background:#f2f6fa;border-left:3px solid var(--blue)}
+#feedback.error:not(:empty){border-color:#aa3019;background:#fff2ed;color:#922712}
+.buttons{justify-content:flex-start;gap:.65rem 1.1rem;flex-wrap:wrap;margin-top:.7rem}
+.buttons button{font-size:.84rem;min-height:2.2rem}
+footer{margin:1.7rem 0;border-top:1px solid var(--line);padding-top:1.2rem;font-size:.84rem;line-height:1.9}
+code{font:600 .9rem/1.5 "Courier New",monospace;color:var(--ink)}
+@container (max-width:45rem){
+ .desk{grid-template-columns:1fr;gap:1.1rem;padding:clamp(1.1rem,6cqi,2rem);min-height:0}
+ .session{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 1.15rem}
+ .head svg{width:26%}
+ .head h2{font-size:clamp(1.72rem,4.5cqi,2.12rem)}
+ fieldset{margin-top:0}
+ .tip{margin-top:0;grid-column:1/-1}
+ .bill{padding:1.5rem 1.4rem}
+ .option span{min-height:2.8rem;font-size:.86rem}
+ .option span:before{width:.63rem;height:.63rem}
+ .item{margin:.8rem 0}
+ #after{margin-top:.6rem}
+ #choices:has(> :nth-child(7)),#choices:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (max-width:36rem){
+ .session{display:block}
+ .head svg{width:24%;max-width:6.1rem}
+ .studio{font-size:.72rem;letter-spacing:.05em}
+ .head h2{font-size:clamp(1.82rem,9.1cqi,2.6rem);margin:.18rem 0 .3rem}
+ fieldset{margin-top:1.15rem}
+ .tip{margin-top:.65rem}
+ .bill{padding:1.35rem min(5cqi,1.5rem)}
+ #choices:has(> :nth-child(7)),#choices:has(> :nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@container (max-width:24rem){
+ #choices:has(> :nth-child(7)),#choices:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rate{font-size:.9rem}
+ .option span{gap:.24rem}
+ .item{font-size:.88rem}
+}
+@container (max-width:18rem){#choices{grid-template-columns:repeat(2,minmax(0,1fr))}.head svg{width:21%}.head h2{font-size:1.55rem}}
+@container (min-width:45.01rem){.head svg{width:27%}.head h2{letter-spacing:-.052em}}
+@container (max-width:22rem){.tip{font-size:.77rem}.item{margin:.63rem 0}.due{padding-top:.7rem}.bill-title{padding-bottom:.6rem}fieldset{margin-top:.8rem}.desk{gap:.75rem}}
+@media(max-width:57rem){
+ .wrap{width:min(94%,46rem)}
+ .layout{grid-template-columns:1fr;gap:1.5rem}
+ .jump{display:inline-flex;align-items:center;min-height:2rem}
+ .mast{min-height:4rem}
+ .intro{margin:1.25rem 0}
+ .fields{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .buttons{justify-content:center;gap:1.5rem}
+}
+@media(max-width:40rem){
+ .wrap{width:min(92%,33rem)}
+ .mast{gap:.25rem;padding:.8rem 0 .4rem}
+ .brand{font-size:1.45rem}
+ .identity{gap:.55rem}
+ .tag{font-size:.72rem;padding-left:.55rem}
+ nav{font-size:.8rem;gap:1rem}
+ nav a{min-height:1.95rem}
+ .intro{margin:.95rem 0}
+ h1{font-size:clamp(1.22rem,5.55vw,1.65rem)}
+ .intro p{font-size:.82rem;line-height:1.65}
+ .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:24rem){.tag span{display:none}.identity{flex-wrap:wrap}.mast nav{gap:.75rem}.tip{font-size:.77rem}}
+@media(max-width:22rem){.brand{font-size:1.27rem}.tag{font-size:.68rem}.tools h2{font-size:1rem}.buttons{gap:.8rem}}
+@media(forced-colors:active){.option input:checked+span{outline:2px solid Highlight}.option input:checked+span:before{border-width:.35rem}.option input:focus-visible+span{outline:3px dashed CanvasText}.apply{border:2px solid ButtonText}}
+nav{flex-wrap:wrap;row-gap:0}nav .contact{color:var(--blue);text-decoration:underline}.tip .jump{border:1px solid currentColor;padding:0 .4rem}@media(max-width:23rem){.mast nav{gap:.5rem;font-size:.75rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="mast">
+  <div class="identity"><span class="brand" lang="en">Pressroom Rental</span><span class="tag">WordPress<span> プラグイン</span></span></div>
+  <nav aria-label="実装資料">
+    <a href="../admin.png" target="_blank" rel="noopener">管理画面の例<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
+    <a href="https://github.com/oppo2357/selected-work/tree/main/pressroom" target="_blank" rel="noopener">ソースを見る<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13L13 3M4 3h9v9" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
+    <a class="contact" href="mailto:tofumen88ovs@gmail.com?subject=WordPress%20Pressroom%20Rental">改修の相談</a>
+  </nav>
+</header>
+<main>
+  <div class="intro">
+    <h1>印刷工房の料金シミュレーター</h1>
+    <p>利用時間と料金を変えて試せます。架空の工房の例で、税計算は行わず、保証金は全額返金を想定しています。<br>このデモでは保存・予約・決済は行いません。</p>
+  </div>
+  <noscript>このデモの操作には JavaScript が必要です。実際のプラグインの見積もりは JavaScript を無効にしても動作します。</noscript>
+  <div class="layout">
+    <section id="preview" class="preview" aria-label="お客様向けの見積もり" tabindex="-1">
+      <div class="desk">
+        <div class="session">
+          <div class="head">
+            <div>
+              <p class="studio" lang="en">Birch Street Printshop</p>
+              <h2 lang="en">Studio rental</h2>
+              <p class="rate">1時間あたり <b id="unit">$18.00</b></p>
+            </div>
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 144" fill="none">
+  <g transform="rotate(13 80 72)">
+    <path fill="#e75833" d="M22 112V48h95l-1 66-4-1v4l-5-4v6l-3-4-1 5-6-2v4l-5-6-5 3-3-4-3 2-2-4-5 7-5-3-1 4-6-4-2 3-7-5-3 4-3-3-4 4-7-6-3 3-6-7-2 4z"/>
+    <path stroke="#f9f4e8" stroke-width="1.8" d="M27 98v17m5-9v10m4-9v13m3-30v7m0 12v9m5-12v13m8-20v4m0 6v13m9-16v15m4-12v12m9-15v15m5-11v12m9-16v15m6-17v17m3-10v8m8-18v14m4-23v7m0 6v14m4-16v11" opacity=".75"/>
+    <g fill="#123657">
+      <rect x="17" y="27" width="102" height="37" rx="5"/>
+      <path d="M10 40h7v10h-7zm109 0h9v10h-9z"/>
+      <path d="M8 44h6v32h108V44h6v32a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6z"/>
+      <path d="M59 78h18v13H59zM55 88h26v7H55z"/>
+      <path d="M57 94h22l-4 21c-1 6 6 10 4 18-1 5-6 8-11 8s-10-3-11-8c-2-8 5-12 4-18z"/>
+    </g>
+    <path stroke="#f9f4e8" stroke-width="2" d="M23 32h89m-87 5h55m6 0h9M13 43v6m110-6v6M58 86h20m-21 8h22m-15 4 2 17"/>
+    <circle cx="68" cy="131" r="3" fill="#f9f4e8"/>
+  </g>
+</svg>
+          </div>
+          <fieldset>
+            <legend id="prompt">利用時間を選んでください</legend>
+            <div id="choices"></div>
+          </fieldset>
+          <div class="tip"><span>通貨は米ドル（USD）です。</span><a class="jump" href="#admin">料金設定を変える ↓</a></div>
+        </div>
+        <div class="bill" aria-live="polite" aria-atomic="true">
+          <p class="bill-title"><span>お見積もり / USD</span><span class="dots" aria-hidden="true"></span></p>
+          <dl>
+            <div class="item"><dt>工房利用料<span id="math">2時間 × $18.00</span></dt><dd id="fee">$36.00</dd></div>
+            <div class="item" id="deposit-line"><dt>保証金（返金あり）</dt><dd id="dep">$25.00</dd></div>
+            <div class="due"><dt>受付で支払う金額</dt><dd id="total">$61.00</dd></div>
+            <div class="item" id="after"><dt>実質負担額（返金後）</dt><dd id="cost">$36.00</dd></div>
+          </dl>
+          <p hidden id="none">保証金はかかりません。</p>
+        </div>
+      </div>
+    </section>
+    <section id="admin" aria-labelledby="settings-title">
+      <div class="tools">
+        <h2 id="settings-title">管理者の料金設定</h2>
+        <button type="button" class="link" id="reset">初期値に戻す</button>
+      </div>
+      <form id="settings" autocomplete="off" novalidate>
+        <div class="fields">
+          <label>最短利用時間<span><input id="minimum" inputmode="numeric" required value="1" aria-describedby="rules">時間</span></label>
+          <label>最長利用時間<span><input id="maximum" inputmode="numeric" required value="6" aria-describedby="rules">時間</span></label>
+          <label>1時間の料金<span>$<input id="rate" inputmode="decimal" required value="18.00" aria-describedby="rules"></span></label>
+          <label>保証金<span>$<input id="deposit" inputmode="decimal" required value="25.00" aria-describedby="rules"></span></label>
+        </div>
+        <p id="rules" class="hint">利用時間は1〜8時間。最短と最長をそろえると時間を固定できます。金額は小数第2位まで。保証金が0なら明細の保証金欄は非表示です。</p>
+        <button type="submit" class="apply">見積もりに反映する</button>
+        <p id="feedback" role="status" aria-atomic="true"></p>
+      </form>
+      <div class="buttons">
+        <button type="button" class="link" id="sample">3〜5時間の料金例</button>
+        <button type="button" class="link" id="reverse">入力エラーを試す</button>
+      </div>
+      <a class="jump" href="#preview">見積もりに戻る ↑</a>
+    </section>
+  </div>
+</main>
+<footer>
+  <p>日本語・円表示への変更や、施設ごとの料金ルールに合わせた改修もご相談いただけます。</p>
+  <p>WordPressでは固定ページに <code>[pressroom_rental]</code> を置くだけ。以後は管理画面から料金を変更できます。</p>
+  <p>この日本語デモは JavaScript で動作します。実際のプラグインは英語表示で、利用時間の切り替えに JavaScript は不要です。</p>
+</footer>
+</div>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const defaults = Object.freeze({minimum:1,maximum:6,rate:1800,deposit:2500});
+  let schedule = defaults;
+  const decimal = n => Math.floor(n / 100) + '.' + String(n % 100).padStart(2,'0');
+  const money = n => '$' + Math.floor(n / 100).toLocaleString('en-US') + decimal(n).slice(-3);
+  const cents = text => {
+    const [whole, fraction=''] = text.split('.');
+    return Number(whole)*100 + Number(fraction.padEnd(2,'0'));
+  };
+  function fill(values){
+    $('minimum').value = values.minimum;
+    $('maximum').value = values.maximum;
+    $('rate').value = decimal(values.rate);
+    $('deposit').value = decimal(values.deposit);
+  }
+  function bill(hours){
+    const {rate,deposit} = schedule;
+    const fee = hours*rate;
+    $('math').textContent = hours+'時間 × '+money(rate);
+    $('fee').textContent = $('cost').textContent = money(fee);
+    $('dep').textContent = money(deposit);
+    $('total').textContent = money(fee+deposit);
+    $('deposit-line').hidden = $('after').hidden = deposit===0;
+    $('none').hidden = deposit!==0;
+  }
+  function render(){
+    const {minimum,maximum,rate} = schedule;
+    const start = Math.min(maximum,Math.max(minimum,2));
+    $('unit').textContent = money(rate);
+    $('prompt').textContent = minimum===maximum ? '利用時間（固定）' : '利用時間を選んでください';
+    const items = document.createDocumentFragment();
+    for(let h=minimum; h<=maximum; h++){
+      const label = document.createElement('label');
+      const radio = document.createElement('input');
+      const text = document.createElement('span');
+      label.className = 'option';
+      radio.type = 'radio';
+      radio.name = 'duration';
+      radio.value = h;
+      radio.checked = h===start;
+      text.textContent = h+'時間';
+      label.append(radio,text);
+      items.append(label);
+    }
+    $('choices').replaceChildren(items);
+    bill(start);
+  }
+  function message(text,invalid=false){
+    $('feedback').classList.toggle('error',invalid);
+    $('feedback').textContent = text;
+  }
+  function reject(reason){
+    fill(schedule);
+    message(reason+' 4項目とも直前の設定を維持しました。',true);
+  }
+  function apply(valid,notice){
+    schedule = valid;
+    fill(schedule);
+    render();
+    message(notice);
+    if($('preview').getBoundingClientRect().top < -80){
+      $('preview').focus({preventScroll:true});
+      $('preview').scrollIntoView({block:'start'});
+    }
+  }
+  function validate(){
+    const next = {};
+    for(const key of Object.keys(defaults)){
+      const value = $(key).value.replace(/^[ \t\n\r\x00\x0B]+|[ \t\n\r\x00\x0B]+$/g,'');
+      if(key==='minimum'||key==='maximum'){
+        if(!/^[1-8]$/.test(value)) return reject('最短・最長は1〜8の整数で入力してください。');
+        next[key] = Number(value);
+      }else{
+        if(!/^[0-9]{1,4}(?:\.[0-9]{1,2})?$/.test(value) || (key==='rate' && cents(value)===0)){
+          return reject((key==='rate'?'1時間の料金は $0.01':'保証金は $0.00')+'〜$9,999.99 の範囲で、小数第2位までの半角数字で入力してください。');
+        }
+        next[key] = cents(value);
+      }
+    }
+    if(next.minimum>next.maximum) return reject('最短の'+next.minimum+'時間が最長の'+next.maximum+'時間を超えています。');
+    apply(next,'見積もりに反映しました。');
+  }
+  $('choices').addEventListener('change',event=>bill(Number(event.target.value)));
+  $('settings').addEventListener('submit',event=>{event.preventDefault();validate();});
+  $('settings').addEventListener('input',()=>message('編集中です。反映するまで見積もりは変わりません。'));
+  $('reset').addEventListener('click',()=>apply(defaults,'初期設定に戻しました。'));
+  $('sample').addEventListener('click',()=>apply({minimum:3,maximum:5,rate:1235,deposit:750},'3〜5時間、1時間 $12.35、保証金 $7.50 の例を反映しました。'));
+  $('reverse').addEventListener('click',()=>{
+    const {minimum,maximum} = schedule;
+    $('minimum').value = minimum===maximum ? 6 : maximum;
+    $('maximum').value = minimum===maximum ? 1 : minimum;
+    validate();
+  });
+  fill(schedule);
+  render();
+})();
+</script>
+</body>
+</html>
