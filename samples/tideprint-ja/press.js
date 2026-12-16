@@ -124,6 +124,10 @@ document.querySelectorAll("[data-dir]").forEach(b=>b.onclick=()=>move(b.dataset.
 get("blue").onclick=()=>choose(0);get("red").onclick=()=>choose(1);
 get("undo").onclick=undo;get("reset").onclick=()=>loadPage(page);get("hint").onclick=hint;
 get("sound").onclick=()=>{soundOn=!soundOn;get("sound").textContent=soundOn?"音：オン":"音：オフ";get("sound").setAttribute("aria-pressed",String(soundOn));sound("switch");};
+// Portal sandboxes can disable form submission even for method="dialog".
+const returnToPress=get("finished").querySelector("button");
+returnToPress.type="button";
+returnToPress.onclick=()=>get("finished").close();
 get("advance").onclick=()=>{
   if(page<editions.length-1){loadPage(page+1);return;}
   const total=editions.reduce((sum,_,i)=>sum+bestMoves(i),0);
