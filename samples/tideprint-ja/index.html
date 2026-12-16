@@ -11,6 +11,17 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:type" content="website">
   <link rel="stylesheet" href="./press.css"><script src="./plates.js" defer></script><script src="./press.js" defer></script>
+<style>
+@media (min-width: 620px) and (max-height: 520px) {
+  #finished { width: min(720px,94vw) !important; padding: 18px !important; }
+  #finished form { display:grid; grid-template-columns: 2fr 3fr; gap: 0 20px; }
+  #finished form > * { grid-column: 1; }
+  #finished form > div:nth-of-type(2) { grid-column: 2; grid-row: 1 / 5; margin:0 !important; padding: 4px 0 !important; border:0 !important; }
+  #finished h2 { font-size: 22px !important; margin: 5px 0; }
+  #finished #summary { margin: 5px 0; }
+  #finished button { justify-self:start; align-self:end; }
+}
+</style>
 </head>
 <body>
 <header><div class="mast"><svg viewBox="0 0 40 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" d="M1 16q5-8 10 0t10 0t10 0t10 0M1 23q5-8 10 0t10 0t10 0t10 0"/><circle cx="21" cy="6" r="4" fill="currentColor"/></svg><span>Tideprint</span></div><span class="mastsub">港の試し刷り</span><button id="sound" aria-pressed="false">音：オフ</button></header>
@@ -40,8 +51,20 @@
 <footer style="text-align:center;border-top:1px solid var(--line);padding:16px 10px;font-size:14px">
   <a href="https://offcanon.booth.pm/items/9405113" target="_blank" rel="noopener" style="display:inline-block;padding:10px 4px;color:inherit;text-underline-offset:4px">PC版 全30面・300円をBOOTHで見る ↗<br><small>新しいタブで開きます</small></a>
 </footer>
-<dialog id="finished"><form method="dialog"><div class="kicker"><i></i> 港の風景</div><h2>全6面、刷り上がり！</h2><p id="summary"></p>
-  <p style="line-height:1.7">製品版は第7面から始められます。<br><a style="color:inherit;text-underline-offset:4px" href="https://offcanon.booth.pm/items/9405113" target="_blank" rel="noopener">PC版 全30面 · 300円（BOOTH）↗</a></p>
-  <button autofocus>刷り台へ戻る</button></form></dialog>
+<dialog id="finished" style="width:min(420px,94vw);max-width:94vw;padding:clamp(16px,5vw,28px)">
+  <form method="dialog">
+    <div class="kicker"><i></i> 港の風景</div>
+    <h2 style="font-size:clamp(23px,6vw,32px)">全6面、刷り上がり！</h2>
+    <p id="summary"></p>
+    <div style="border-block:1px solid var(--line);padding:14px 0;margin:16px 0 10px;line-height:1.6">
+      <strong style="color:var(--blue)">次の一枚は「パフィン岬」</strong>
+      <p style="margin:6px 0 10px">7面目からは版の回転、三色刷り、左右反転が順に登場します。</p>
+      <div style="font-size:14px;text-align:center">Windows版 全30面（体験版6面を含む）</div>
+      <a style="color:white;background:var(--blue);text-align:center;font-weight:600;text-decoration:none;display:block;padding:10px 0;margin:5px 0 10px" href="https://offcanon.booth.pm/items/9405113" target="_blank" rel="noopener" aria-label="Windows版 全30面 300円をBOOTHで見る（新しいタブ）">BOOTHで見る · 300円 ↗</a>
+      <small style="display:block">記録は引き継げません。購入版の「作品集」で第2章を選ぶと、7面目から遊べます。</small>
+    </div>
+    <button autofocus style="background:transparent;color:var(--ink)">刷り台へ戻る</button>
+  </form>
+</dialog>
 </body>
 </html>
