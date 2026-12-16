@@ -10,7 +10,14 @@ A WordPress plugin for a fictional print studio. Visitors can see what they owe 
 
 ## What changes when the studio changes its rates?
 
-The administrator can edit four fields without touching the page. For example, switch to three to five hours at $12.35 per hour and a $7.50 deposit. Five hours now costs $61.75, with $69.25 due at check-in. Reversing the hour limits leaves the previous settings intact.
+The administrator can edit four fields without touching the page. Reversing the hour limits leaves the previous settings intact.
+
+### Try a rate change in the [Japanese demo](https://oppo2357.github.io/selected-work/pressroom/demo/#admin)
+
+1. Under **管理者の料金設定** (rate settings), select **3〜5時間の料金例**. This loads an hourly rate of $12.35 and a refundable deposit of $7.50.
+2. Scroll up and select **5時間** (five hours). Check-in costs **$69.25**. After the refund, the visitor pays **$61.75**.
+3. Change **1時間の料金** (hourly rate) to `10.00` and press **見積もりに反映する** (apply). The estimate returns to three hours, so expect **$37.50** at check-in and **$30.00** after the refund.
+4. Select **初期値に戻す** to restore the original two-hour example. The demo runs locally in your browser. **管理画面の例** opens a screenshot of the actual WordPress settings.
 
 ![The same page after changing the rates and choosing five hours](revised.png)
 
