@@ -55,3 +55,8 @@ video{display:block;width:100%;height:min(55dvh,620px);object-fit:contain}
 @media(max-width:760px){.intro{align-items:start;flex-direction:column;gap:15px}.intro p br{display:none}.intro p br:after{content:" "}.grid{grid-template-columns:1fr 1fr}.film{grid-row:span 2;height:100%}.dub,.gorge{height:230px}.glyphs{inset:2% 0 auto;justify-content:end;opacity:.76}.glyphs i:first-child,.glyphs i:last-child{font-size:78px}.card-info{bottom:56px}.action{bottom:15px}.subtitle{font-size:13px}}
 @media(max-width:520px){header{height:60px}.intro{padding:30px 0 22px}.grid{grid-template-columns:1fr}.card,.film{height:310px;grid-row:auto}.film img{object-position:46% 36%}.dub,.gorge{height:230px}.tag{top:14px}.glyphs{inset:0 3% auto auto;opacity:1}.glyphs i:first-child,.glyphs i:last-child{font-size:100px}footer{flex-wrap:wrap}footer details{margin-left:auto}.viewer-foot{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.card img{transition:none}}
+@media(min-width:761px){
+  .intro{display:grid;grid-template-columns:max-content 1fr;align-items:center;gap:12px 4vw}
+  .intro h1{grid-row:1/4}
+  .intro nav{grid-column:2}
+}
