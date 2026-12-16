@@ -45,6 +45,15 @@
           <div><dt>Up to three workflows</dt><dd>US$175</dd></div>
         </dl>
       </section>
+      <section class="qa-scope" aria-labelledby="viewport-title" id="viewport">
+        <h2 id="viewport-title">Tideprint · Six buttons below the fold</h2>
+        <p>At 320 × 568, the hint, undo, reset and three arrow buttons fell below the viewport in an early build of our puzzle game. At 360 × 640, all six fit. Testing only the larger screen would have missed the problem.</p>
+        <p>We measured the first puzzle at six viewport sizes in Chromium, Firefox and WebKit. At least one control extended outside the viewport in 9 of 18 checks before the layout change and 0 of 18 after it. These are desktop browser measurements with a one-pixel tolerance. They do not test touch input on physical phones.</p>
+        <nav class="sample-links" aria-label="Tideprint viewport evidence">
+          <a href="tideprint-viewport.csv" download>Download all 18 checks (CSV)</a>
+          <a href="tideprint/">Try the revised puzzle</a>
+        </nav>
+      </section>
       <section class="qa-scope" aria-labelledby="embed-title" id="embed">
         <h2 id="embed-title">Iframe check · US$39 total</h2>
         <p>Does a button still work when an embedded widget loses storage access? We test one click and its expected result in one self-contained HTML file at one viewport size. The price covers four Chromium cases across both host text directions and both storage settings.</p>
