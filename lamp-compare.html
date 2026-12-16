@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宵灯｜読書灯と常夜灯を比較する</title>
+<style>
+*{box-sizing:border-box}body{background:#faf7ef;color:#233931;margin:0;font:16px/1.65 system-ui,sans-serif}main,header,footer{width:min(1040px,91%);margin:auto}header,footer{padding:18px 0;display:flex;justify-content:space-between;font-size:14px}header{border-bottom:1px solid #b2b9aa}a{color:inherit}h1,header b{font-family:"Yu Mincho",serif}header b{font-size:21px;letter-spacing:.14em}h1{font-size:clamp(29px,4vw,54px);line-height:1.36;margin:0 0 .35em}p{margin:0}section{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:4%;padding:32px 0}figure{margin:0;position:relative;background:#102d31}img{display:block;width:100%;height:auto}figcaption{position:absolute;top:12%;left:7%;color:#fff;font-size:15px}figcaption b{display:block;font-size:26px}fieldset{border:0;padding:0;margin:22px 0 0}legend{font-size:14px;margin-bottom:6px;padding:0}label{display:inline-block;cursor:pointer;position:relative}input{position:absolute;opacity:0}span{display:block;padding:10px 24px;border:1px solid #245048;border-radius:30px}input:checked+span{background:#18453d;color:white}input:focus-visible+span{outline:3px solid #c75719;outline-offset:2px}table{width:100%;border-collapse:collapse;text-align:left;table-layout:fixed}th,td{border-bottom:1px solid #d2d4c9;padding:12px 3%}th:first-child{width:23%}thead{background:#18453d;color:white}tbody th{font-size:14px}td[data-active]{background:#ffeac2}strong{font-size:1.25em}button{background:#17453d;color:white;font:inherit;padding:10px 22px;cursor:pointer;border:0}aside{display:flex;align-items:center;justify-content:space-between;margin:20px 0;gap:10px}footer{border-top:1px solid #b2b9aa}
+@media(max-width:720px){section{display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:20px 0}fieldset{margin-top:12px}span{padding:9px 16px}body{font-size:14px}header,footer{font-size:12px;align-items:center}th,td{padding:10px 1.6%}tbody th{font-size:12px}figcaption b{font-size:20px}aside{display:grid}footer{gap:16px}footer a{white-space:nowrap}}
+thead th:not(:first-child){padding:0}
+thead button{width:100%;display:flex;align-items:center;justify-content:space-between;padding:10px 8%;min-height:48px;font-weight:700;flex-wrap:wrap;gap:2px}
+thead button::after{content:"選ぶ";font-size:12px;text-decoration:underline}
+thead button[aria-pressed=true]{background:#814315}
+thead button[aria-pressed=true]::after{content:"選択中";text-decoration:none}
+thead button:focus-visible{outline:3px solid #f6b943;outline-offset:-4px}
+td{cursor:pointer}td[data-active]{box-shadow:inset 2px 0 #af6728,inset -2px 0 #af6728}
+@media(max-width:720px){aside{grid-template-columns:1fr}aside button{width:100%}thead button{padding:8px 5%;justify-content:center;gap:5px}thead button::after{font-size:11px}}
+</style>
+<header><b>宵灯</b>テーブルランプ　/　架空商品の見本</header>
+<main><section><div><h1>夜の過ごし方で、<br>灯りを選ぶ。</h1>
+<p>本を開く机には、文字を照らす光を。<br>眠りにつく枕元には、ほのかな光を。</p>
+<fieldset><legend>どこで使いますか？</legend>
+<label><input type="radio" name="scene" value="L" checked><span>読書机で</span></label>
+<label><input type="radio" name="scene" value="S"><span>枕元で</span></label></fieldset></div>
+<figure><img src="samples/yoiakari/lamp-L.webp" width="960" height="540" alt="読書灯の点灯イメージ"><figcaption aria-live="polite"><b>宵灯 L</b>450 lm</figcaption></figure></section>
+<table aria-label="宵灯の2モデル比較"><thead><tr><th scope="col">仕様</th><th scope="col"><button type="button" data-model="L">宵灯 L</button></th><th scope="col"><button type="button" data-model="S">宵灯 S</button></th></tr></thead>
+<tbody><tr><th scope="row">用途</th><td>読書灯</td><td>常夜灯</td></tr>
+<tr><th scope="row">最大光束</th><td><strong>450</strong> lm</td><td><strong>40</strong> lm</td></tr>
+<tr><th scope="row">税込価格</th><td>8,800円</td><td>5,500円</td></tr><tr><th scope="row">直径×高さ</th><td>28 × 42 cm</td><td>18 × 25 cm</td></tr>
+<tr><th scope="row">電源</th><td>コンセント</td><td>USB-C</td></tr>
+<tr><th scope="row">調光</th><td>3段階</td><td>固定</td></tr></tbody></table>
+<aside><p id="result" role="status"></p><button type="button">デモカートに入れる</button></aside></main>
+<footer>仕様は架空で、点灯画像はイメージです。注文・決済は発生しません。<a href="index.html#lamp-title">制作例に戻る</a></footer>
+<script>
+const q=s=>document.querySelector(s), rows=q('tbody').rows;
+function selectLamp(){
+ const id=q('input:checked').value, col=id==='L'?1:2;
+ for(const b of document.querySelectorAll('[data-model]'))b.setAttribute('aria-pressed',String(b.dataset.model===id));
+ for(const row of rows)for(const cell of row.cells)cell.toggleAttribute('data-active',cell.cellIndex===col);
+ q('img').src='samples/yoiakari/lamp-'+id+'.webp';
+ q('img').alt=rows[0].cells[col].textContent+'の点灯イメージ';
+ q('figcaption').innerHTML='<b>宵灯 '+id+'</b>'+rows[1].cells[col].textContent;
+ const item='宵灯 '+id+'　'+rows[2].cells[col].textContent+'（税込）';
+ q('#result').textContent=item;
+ q('aside button').onclick=()=>q('#result').textContent=item+' をデモカートに入れました。';
+}
+q('table').onclick=e=>{
+ const cell=e.target.closest('td,th');
+ if(!cell||!cell.cellIndex)return;
+ q('input[value="'+(cell.cellIndex===1?'L':'S')+'"]').checked=true;selectLamp();
+};
+q('fieldset').onchange=selectLamp;window.onpageshow=selectLamp;selectLamp();
+</script></html>
