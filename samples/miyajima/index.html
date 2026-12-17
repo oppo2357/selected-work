@@ -33,6 +33,8 @@ button[aria-pressed=true]{background:#23453f;color:#fff;border-color:#23453f}but
 #view:not(:has(canvas[data-settled])) canvas{visibility:hidden}
 #status{inset:auto 0 0;margin:0}
 #status:empty{display:none}
+#orbit-help{display:none}
+#view:has(canvas[data-settled]) ~ footer #orbit-help{display:inline}
 </style>
 <main>
 <header><h1>Miyajima <small lang="ja">宮島</small></h1><p>Seto Inland Sea<br>Hiroshima, Japan</p></header>
@@ -47,7 +49,7 @@ button[aria-pressed=true]{background:#23453f;color:#fff;border-color:#23453f}but
 <button type="button" data-view="shrine" aria-pressed="false">Itsukushima Shrine</button>
 <button type="button" data-view="pagoda" aria-pressed="false">Five-storied Pagoda</button>
 </nav><p id="detail" class="detail" aria-live="polite">Drag to orbit, scroll or pinch to zoom.</p></div>
-<footer>Drag or use the arrow keys to orbit. Scroll or pinch to zoom. Download the Great Torii as <a href="./gate.blend" download>editable Blender source</a> or <a href="./gate.glb" download>GLB</a>.<br>
+<footer><span id="orbit-help">Drag or use the arrow keys to orbit. Scroll or pinch to zoom.</span> Download the Great Torii as <a href="./gate.blend" download>editable Blender source</a> or <a href="./gate.glb" download>GLB</a>.<br>
 Terrain and aerial imagery adapted from the <a href="https://maps.gsi.go.jp/development/ichiran.html">Geospatial Information Authority of Japan</a>. Map data <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>.
 <details><summary>Map data and architectural references</summary>
 <p>Terrain adapted from <a href="https://maps.gsi.go.jp/development/demtile.html">Geospatial Information Authority of Japan elevation tiles</a>. Building and street locations derived from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. The <a href="./inlet.json" download>derived layout</a> is available under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Architectural studies reference the Miyajima Tourist Association’s descriptions of the <a href="https://www.miyajima.or.jp/sightseeing/ss_ootorii.html">Great Torii</a>, <a href="https://www.miyajima.or.jp/sightseeing/ss_itsukushima.html">shrine buildings</a> and <a href="https://www.miyajima.or.jp/sightseeing/ss_goju.html">pagoda</a>. The tower’s three-bay frame, galleries and eaves follow the <a href="https://www.itsukushimajinja.jp/jp/images/040_page/construction/kouji_25032501.pdf">shrine’s pre-repair elevation and timber details</a>. Timber details, seasonal light, trees and tide are artistic interpretations.</p></details></footer>
