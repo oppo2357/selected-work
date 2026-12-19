@@ -16,7 +16,7 @@ function button(parent,label,fn){
 fetch('results.json').then(r=>r.json()).then(d=>{
  for(const [key,label,caption] of choices){
  const b=button(el('controls'),label,()=>{
- let pic='<svg viewBox="0 0 420 252" role="img" aria-label="Agent keywords as a percentage of claims, November to December"><g font-family="Arial" fill="#18221e" font-size="15">'
+ let pic='<svg viewBox="0 0 420 252" role="img" aria-label="Agent keywords as a percentage of claims, November to December"><g font-family="Arial" fill="#18221e" font-size="17">'
  for(let i=0;i<=40;i+=10)pic+='<path d="M88 '+(213-i*4)+'h244" stroke="#cacbc2"/>'
  for(const [k,l,color] of [['all','All claims','#b83b1b'],[key,label,'#1841ba']]){
  const [a,z]=d[k].map(rate),y=213-a*4,h=213-z*4
@@ -31,7 +31,7 @@ fetch('results.json').then(r=>r.json()).then(d=>{
  d.monthly.forEach((r,i)=>{
  const [n,h,t,w,k]=r,p=rate(r)
  const b=button(el('bars'),labels[i],()=>el('readout').textContent=labels[i]+' · '+h+' of '+n+' claims ('+p+'%) matched. '+t+' used AI terms. '+w+' wallets across '+k+' bounties.')
- b.innerHTML='<span>'+p+'%</span><b style="height:'+p*2.2+'%"></b>'+labels[i]
+ b.innerHTML='<span>'+p+'%</span><b style="height:'+p*1.95+'%"></b>'+labels[i]
  if(i===11)b.click()
  })
  for(const [id,rows] of Object.entries(d.byBounty)){
