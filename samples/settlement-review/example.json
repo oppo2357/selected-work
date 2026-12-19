@@ -1,0 +1,73 @@
+{
+  "receipts": [
+    [
+      "A",
+      "S1"
+    ],
+    [
+      "B",
+      "S2"
+    ],
+    [
+      "B",
+      "S2"
+    ],
+    [
+      "C",
+      "S3"
+    ],
+    [
+      "D",
+      "S4"
+    ]
+  ],
+  "worker_index": [
+    "A",
+    "D"
+  ],
+  "detail_submissions": [
+    [
+      "B",
+      "S2",
+      "me"
+    ],
+    [
+      "C",
+      "S3",
+      "other"
+    ]
+  ],
+  "actions": [
+    [
+      "A",
+      "buyer",
+      "refund"
+    ],
+    [
+      "B",
+      "worker",
+      "submit"
+    ],
+    [
+      "D",
+      "worker",
+      "claim"
+    ]
+  ],
+  "expected": {
+    "tracked": [
+      "A",
+      "B",
+      "D"
+    ],
+    "recovered": [
+      "B"
+    ],
+    "verify_manually": [
+      "C"
+    ],
+    "collect": [
+      "D"
+    ]
+  }
+}
