@@ -2,7 +2,7 @@
 
 ![Cream paper train crossing a viaduct, with steam trailing up into a star](proof.png)
 
-[Download the single-piece ornament](night-train.svg) · [Open the SVG directly](https://oppo2357.github.io/selected-work/samples/night-train/night-train.svg)
+[Print the A4 pattern at 100%](night-train-a4.pdf) · [Download the SVG](night-train.svg) · [Open the SVG directly](https://oppo2357.github.io/selected-work/samples/night-train/night-train.svg)
 
 I wanted the smoke to be the one part of a train that could carry weight. Follow the curl from the chimney and you will find it holds the star in midair.
 
