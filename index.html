@@ -38,7 +38,7 @@
         <nav class="sample-links" aria-label="ゲーム・映像・音響">
           <a href="samples/mothline/#art" lang="en">Pixel Art · Mothline</a>
           <a href="#brook" lang="en">2D Game Art</a>
-          <a href="#six-eaves" lang="en">3D Prop · GLB</a>
+          <a href="#six-eaves" lang="en">3D Prop · GLB / FBX</a>
           <a href="#brindlepot" lang="en">3D Character</a>
           <a href="samples/harbour-break/" lang="en">3D Motion (16:9 + 9:16)</a>
           <a href="#train-short" lang="en">Vertical Short · 15s</a>
@@ -242,9 +242,11 @@
         <div style="flex:1 1 320px;min-width:0">
           <h2 id="six-eaves-title">六つの軒 · Six Eaves</h2>
           <p>苔むした石灯籠。小径に向ける面を変えると、三日月と日の丸、二つの意匠を使い分けられます。</p>
-          <p>左右の画像は同じ石灯籠1基（高さ1.5 m）を二方向から描画したものです。Blender 5.2とGodot 4.5で読み込みを確認しました。</p>
+          <p>左右は同じ石灯籠を二方向から描画したものです。GLBとFBXをBlender 5.2とGodot 4.5で読み込み、高さ1.5 m、原点は底面中央であることを確認しました。</p>
+          <p>Godot 4.5ではGLB 1.1なら画像3枚が自動で反映されます。画像を個別に編集する場合はFBXとPNGを使い、粗さマップだけ手動で接続します。</p>
           <p><strong>GLBのファイル容量を21.4%削減</strong>（8.90 MB → 6.99 MB）。1.1では法線マップ用の接線を追加し、画像を可逆圧縮。1万三角形と2Kテクスチャ3枚の全画素を維持しました。頂点数は9,685から9,739に変わります。新規利用には1.1、頂点番号を使う既存の改変には1.0をお選びください。</p>
-          <p lang="en">One 1.5 m lantern, two views. I reduced the GLB from <strong>8.90 MB to 6.99 MB</strong> by losslessly repacking the textures. Version 1.1 adds tangents and keeps all 10,000 triangles and every pixel in the three 2K maps. Use 1.0 for edits tied to vertex indices.</p>
+          <p lang="en">One 1.5 m lantern, two views. Both formats use a base-center pivot. In Godot 4.5, GLB 1.1 loads all three maps automatically. The FBX comes with separate PNGs and needs the roughness map connected manually.</p>
+          <p lang="en">Lossless texture compression reduced the GLB from <strong>8.90 MB to 6.99 MB</strong>. Version 1.1 adds tangents and preserves all 10,000 triangles and every pixel in the three 2K maps. Keep 1.0 for edits tied to vertex indices.</p>
           <div class="sample-links">
             <a href="samples/six-eaves.png">画像を拡大 / View render</a>
             <a href="samples/six-eaves-tech.png">構造と材質 / Wireframe &amp; maps</a>
