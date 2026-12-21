@@ -40,8 +40,15 @@ td{cursor:pointer}td[data-active]{box-shadow:inset 2px 0 #af6728,inset -2px 0 #a
 <footer>仕様は架空で、点灯画像はイメージです。注文・決済は発生しません。<a href="index.html#lamp-title">制作例に戻る</a></footer>
 <script>
 const q=s=>document.querySelector(s), rows=q('tbody').rows;
-function selectLamp(){
+function selectLamp(updateUrl=false){
  const id=q('input:checked').value, col=id==='L'?1:2;
+ if(updateUrl && /^https?:$/.test(location.protocol)){
+  const url=new URL(location.href);
+  url.searchParams.set('model',id);
+  if(url.href!==location.href){
+   try{history.replaceState(history.state,'',url)}catch{/* Keep the comparison usable in restricted embeds. */}
+  }
+ }
  for(const b of document.querySelectorAll('[data-model]'))b.setAttribute('aria-pressed',String(b.dataset.model===id));
  for(const row of rows)for(const cell of row.cells)cell.toggleAttribute('data-active',cell.cellIndex===col);
  q('img').src='samples/yoiakari/lamp-'+id+'.webp';
@@ -54,7 +61,15 @@ function selectLamp(){
 q('table').onclick=e=>{
  const cell=e.target.closest('td,th');
  if(!cell||!cell.cellIndex)return;
- q('input[value="'+(cell.cellIndex===1?'L':'S')+'"]').checked=true;selectLamp();
+ q('input[value="'+(cell.cellIndex===1?'L':'S')+'"]').checked=true;selectLamp(true);
 };
-q('fieldset').onchange=selectLamp;window.onpageshow=selectLamp;selectLamp();
+function restoreLamp(){
+ const model=new URL(location.href).searchParams.get('model');
+ q(model==='S'?'input[value="S"]':'input[value="L"]').checked=true;
+ selectLamp();
+}
+q('fieldset').onchange=()=>selectLamp(true);
+window.onpageshow=restoreLamp;
+window.onpopstate=restoreLamp;
+restoreLamp();
 </script></html>
