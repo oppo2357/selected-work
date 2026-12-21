@@ -100,3 +100,12 @@ main{min-height:calc(100vh - clamp(58px,7.7vh,82px));display:grid;grid-template-
   }
   .ink-pick button:disabled i { opacity:.47 }
 }
+#finished{box-sizing:border-box;width:min(390px,94vw);max-height:94dvh;overflow:auto}
+.publish{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:15px;line-height:1.4}
+.publish a{display:block;color:var(--blue);padding:9px 0;text-underline-offset:3px}
+@media(max-height:430px),(max-width:370px){
+  #finished{padding:15px}
+  #finished h2{font-size:26px;margin:6px 0}
+  #finished p{margin:6px 0;font-size:14px}
+  .publish{margin-top:10px;padding-top:9px;font-size:14px}
+}
