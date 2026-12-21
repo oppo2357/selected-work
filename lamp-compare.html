@@ -37,9 +37,17 @@ td{cursor:pointer}td[data-active]{box-shadow:inset 2px 0 #af6728,inset -2px 0 #a
 <tr><th scope="row">電源</th><td>コンセント</td><td>USB-C</td></tr>
 <tr><th scope="row">調光</th><td>3段階</td><td>固定</td></tr></tbody></table>
 <aside><p id="result" role="status"></p><button type="button">デモカートに入れる</button></aside></main>
-<footer>仕様は架空で、点灯画像はイメージです。注文・決済は発生しません。<a href="index.html#lamp-title">制作例に戻る</a></footer>
+<footer>仕様は架空で、点灯画像はイメージです。注文・決済は発生しません。<span id="credit"></span></footer>
 <script>
 const q=s=>document.querySelector(s), rows=q('tbody').rows;
+if(new URL(location.href).searchParams.get('view')==='demo'){
+ q('#credit').textContent=' 制作：Yofune Press';
+}else{
+ const back=document.createElement('a');
+ back.href='index.html#lamp-title';
+ back.textContent='制作例に戻る';
+ q('#credit').append(back);
+}
 function selectLamp(updateUrl=false){
  const id=q('input:checked').value, col=id==='L'?1:2;
  if(updateUrl && /^https?:$/.test(location.protocol)){
