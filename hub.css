@@ -13,7 +13,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:var(--a
 .intro,.flagships,.archive-head{font-family:var(--hub);line-break:strict}
 .intro{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end;gap:var(--s5);padding:var(--s5) 0}
 .intro h1{grid-row:auto;font:700 64px/1 var(--hub);letter-spacing:-.01em}
-.intro p{font-size:20px;line-height:1.5;font-weight:600}
+.intro p{font-size:20px;line-height:1.5;font-weight:600;word-break:auto-phrase}
 .intro p[lang=en]{font-size:17px;font-weight:400;color:var(--soft)}
 
 /* 主要作例 */
@@ -28,7 +28,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:var(--a
 .flag-note + .kind{padding-top:var(--s4)}
 .flagships h3{margin:0 0 var(--s3);font:600 20px/1.4 var(--hub)}
 .row{display:grid;gap:var(--s4)}
-.row + .row{margin-top:var(--s5)}
+.row + .row,.work + .row{margin-top:var(--s5)}
+.sites{grid-template-columns:repeat(2,minmax(0,1fr))}
 .web-lead{grid-template-columns:7fr 5fr}
 .web-lead.flip{grid-template-columns:5fr 7fr}
 .web-more{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -49,6 +50,13 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:var(--a
 .decks .shot{aspect-ratio:16/9}
 .motion .shot{aspect-ratio:9/16}.motion .wide .shot{aspect-ratio:16/9}
 .web-lead img{object-position:0 0}
+/* PC画面とスマホ画面：列比を縦横比と同じにして、高さをそろえる */
+.pair{display:grid;grid-template-columns:1.6fr .4621fr;gap:var(--s2)}
+.pair .shot{aspect-ratio:16/10}.pair .shot + .shot{aspect-ratio:390/844}
+/* 複数ページのサイト：トップの下に下層を2画面 */
+.pages{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+.pages .shot{aspect-ratio:3/2}
+.pages .shot:first-child{grid-column:1/-1;aspect-ratio:16/10}
 /* 10枚の資料：表紙＋本文2枚。右列は、16:9を2枚積んだ高さ（間隔8px）が表紙と一致する幅 */
 .spread{display:grid;grid-template-columns:minmax(0,1fr) calc((100% - 22.2px)/3);gap:var(--s2)}
 .spread .shot:first-child{grid-row:span 2}
@@ -79,11 +87,15 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:var(--a
   .intro p{font-size:17px}.intro p[lang=en]{font-size:14px}
   .flagships h2,.archive-head h2{font-size:22px}
   .flagships h2 span,.flagships h3 span,.archive-head h2 span{display:block;margin-left:0;font-size:14px}
-  .jump{gap:0 var(--s4)}.jump a{padding:var(--s3) 0}
+  .jump{gap:0 var(--s3);font-size:15px}.jump a{padding:var(--s3) 0}
+  .flag-note span{display:block}
   .kind{padding-top:64px}
   .row,.web-more,.web-lead.flip{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
   .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .row + .row{margin-top:var(--s4)}
+  .row + .row,.work + .row{margin-top:var(--s4)}
+  /* スマホ版の画面は、見出しから客室までを正方形で見せる */
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .pair .shot + .shot{aspect-ratio:1}.pair .shot + .shot img{object-position:0 29.3%}
   .web-lead .shot{height:auto;aspect-ratio:16/10}
   .three-d .lead .shot{height:auto;aspect-ratio:2/1}
   .web-lead .shot.sq{aspect-ratio:1.13}
