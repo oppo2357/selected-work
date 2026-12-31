@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>予約とスタッフ｜北むき</title>
+<meta name="description" content="スタッフの紹介と担当日、予約の申し込み、葉桜台駅からの道順、取り消しの決まり、よくある質問。">
+<meta name="format-detection" content="telephone=no">
+<!-- 公開するときに、URLを書き替えて有効にしてください
+<link rel="canonical" href="https://example.com/">
+<meta property="og:url" content="https://example.com/">
+<meta property="og:image" content="https://example.com/assets/img/share.jpg">
+-->
+<meta property="og:title" content="予約とスタッフ｜北むき">
+<meta property="og:description" content="スタッフの紹介と担当日、予約の申し込み、葉桜台駅からの道順、取り消しの決まり、よくある質問。">
+<meta property="og:type" content="website">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/fonts/fonts.css">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ進む</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol>
+</svg>
+
+<!-- ここから共通の先頭（3ページとも同じ） -->
+<header class="header">
+  <div class="header__in wrap">
+    <a class="logo" href="./index.html"><svg viewBox="0 0 24 40" aria-hidden="true"><path class="logo__n" d="M12 1 22 28 12 22.5z"/><path class="logo__s" d="M12 1 2 28l10-5.5z"/><path class="logo__s" d="M2 34h20v4H2z"/></svg><span data-shop="name">北むき</span></a>
+    <nav class="nav" id="nav" aria-label="主なページ">
+      <a href="./menu.html">メニューと料金</a>
+      <a href="./reserve.html#staff">スタッフ</a>
+      <a href="./reserve.html#access">行き方</a>
+      <a class="nav__tel" href="tel:0420000168" data-shop="tel">042-000-0168</a>
+    </nav>
+    <a class="btn btn--line header__cta" href="./reserve.html" aria-current="page">予約する</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav">メニュー</button>
+  </div>
+</header>
+<noscript><p class="wrap noscript">料金の見積もりと予約フォームは、JavaScript を有効にすると使えます。お電話でもお受けします（042-000-0168）。</p></noscript>
+<!-- ここまで共通の先頭 -->
+
+<main id="main">
+  <form id="book" class="book" novalidate>
+    <div data-step="input">
+      <div class="book__head wrap">
+        <h1>予約とスタッフ</h1>
+        <p data-book-lead>担当を選び、日にちと時刻を決めてください。お店からの返信で、予約が決まります。</p>
+        <div class="ext" data-ext hidden></div>
+      </div>
+
+      <fieldset class="staff" id="staff">
+        <legend class="sr">担当を選ぶ</legend>
+        <div class="staff__wall" data-staff-wall></div>
+        <div class="staff__any wrap"><label><input type="radio" name="staff" value="" checked><span>指名なしで予約する</span></label><p class="field__note" data-staff-note></p></div>
+      </fieldset>
+
+      <div class="book__body wrap">
+        <div class="book__form">
+          <section class="block" aria-labelledby="b-day">
+            <h2 id="b-day">日にちと時刻</h2>
+            <div class="cal" data-cal role="radiogroup" aria-label="日にち"></div>
+            <p class="cal__key"><span class="key-off">休</span>お店の休み <span class="key-off">–</span>選んだ担当が不在</p>
+            <div class="slots" data-slots role="radiogroup" aria-label="開始の時刻"></div>
+            <p class="err" id="e-slot" role="alert"></p>
+          </section>
+
+          <section class="block" aria-labelledby="b-you">
+            <h2 id="b-you">お名前と連絡先</h2>
+            <div class="grid2">
+              <p class="in"><label for="name">お名前</label><input id="name" name="name" autocomplete="name" aria-describedby="e-name"><span class="err" id="e-name"></span></p>
+              <p class="in"><label for="kana">ふりがな</label><input id="kana" name="kana" aria-describedby="e-kana"><span class="err" id="e-kana"></span></p>
+              <p class="in"><label for="tel">電話番号</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e-tel"><span class="err" id="e-tel"></span></p>
+              <p class="in"><label for="email">メールアドレス（任意）</label><input id="email" name="email" type="email" autocomplete="email" aria-describedby="e-email"><span class="err" id="e-email"></span></p>
+            </div>
+            <div class="grid2">
+              <fieldset class="field"><legend>ご来店</legend><div class="seg seg--fill"><label><input type="radio" name="visit" value="はじめて" checked><span>はじめて</span></label><label><input type="radio" name="visit" value="2回目から"><span>2回目から</span></label></div></fieldset>
+              <fieldset class="field"><legend>過ごし方</legend><div class="seg seg--fill"><label><input type="radio" name="mood" value="静かに過ごす"><span>静かに過ごす</span></label><label><input type="radio" name="mood" value="おまかせ" checked><span>おまかせ</span></label></div></fieldset>
+            </div>
+            <fieldset class="field" data-patch hidden><legend>カラー剤で、かゆみや腫れが出たことは</legend><div class="seg seg--fill"><label><input type="radio" name="patch" value="ない"><span>ない</span></label><label><input type="radio" name="patch" value="わからない"><span>わからない</span></label><label><input type="radio" name="patch" value="ある"><span>ある</span></label></div><p class="err" id="e-patch"></p></fieldset>
+            <p class="in"><label for="memo">伝えておきたいこと（任意）</label><textarea id="memo" name="memo" rows="3" maxlength="400"></textarea></p>
+            <p class="agree"><label><input type="checkbox" id="agree" name="agree" aria-describedby="e-agree"><span><a href="#policy">取り消しの決まり</a>を読みました</span></label><span class="err" id="e-agree"></span></p>
+            <button class="btn btn--big" type="submit">予約の内容を確かめる</button>
+          </section>
+        </div>
+        <aside class="slip" aria-label="予約の内容" data-slip></aside>
+      </div>
+    </div>
+
+    <div class="book__check wrap" data-step="confirm" hidden>
+      <h1 tabindex="-1">内容を確かめてください</h1>
+      <div data-sheet></div>
+      <p class="err" id="e-send" role="alert"></p>
+      <div class="acts"><button class="btn btn--big" type="button" data-send>予約を申し込む</button><button class="link" type="button" data-back>内容を直す</button></div>
+    </div>
+
+    <div class="book__check wrap" data-step="done" hidden>
+      <h1 tabindex="-1">予約の申し込みを受け付けました</h1>
+      <p data-done-text>営業日の1日以内に、お店から電話でお返事します。お返事をもって、予約が決まります。</p>
+      <p class="done__demo" data-demo-note hidden>これは見本の画面です。入力した内容は、どこにも送信していません。</p>
+      <div data-memo></div>
+      <div class="acts"><button class="btn btn--big" type="button" data-copy>控えをコピーする</button><button class="btn btn--line btn--big" type="button" data-print>控えを印刷する</button></div>
+      <p aria-live="polite" data-copied></p>
+    </div>
+  </form>
+
+  <section class="access" id="access" aria-labelledby="access-title">
+    <div class="wrap access__in">
+      <div class="access__map"><svg viewBox="0 0 620 520" role="img" aria-label="葉桜台駅から北むきまでの地図。北口を出て川沿いの道を進み、二つめの橋を渡り、パン屋の角を左に曲がると右手にあります。">
+          <path class="m-water" d="M-10 352C120 330 190 300 300 296s220-30 330-86v44C520 306 410 336 306 340S130 372-10 396z"/>
+          <path class="m-road" d="M0 420C130 396 200 376 306 370S520 340 630 286M70 420V500M236 260V378M236 262 236 60M430 200V350M430 210 236 210M430 210H630M236 96H430V210M60 96H236M60 96V320"/>
+          <path class="m-rail" d="M0 500H620"/><path class="m-rail2" d="M0 500H620"/>
+          <rect class="m-sta" x="40" y="478" width="150" height="42"/>
+          <path class="m-route" d="M96 478V414C160 396 230 380 306 370S400 356 430 344V210H315"/>
+          <circle class="m-dot" cx="430" cy="210" r="7"/>
+          <rect class="m-home" x="258" y="223" width="76" height="38"/><path class="m-door" d="M306 223h18"/>
+          <text class="m-name" x="262" y="186">北むき</text>
+          <text x="56" y="505" class="m-stalabel">葉桜台駅 北口</text>
+          <text x="448" y="196">パン屋</text><text x="448" y="318">二つめの橋</text><text x="58" y="340" class="m-waterlabel">鳴子川</text>
+          <g class="m-north" transform="translate(574 60)"><path class="m-n" d="M0-34 12 6 0-2z"/><path class="m-n2" d="M0-34-12 6 0-2z"/><text x="-9" y="32">北</text></g>
+        </svg></div>
+      <div class="access__text">
+        <h2 id="access-title">駅からの道順</h2>
+        <address><span data-shop="address">東京都葉桜市北台2丁目9-4</span></address>
+        <ol>
+          <li><b>北口</b><span>改札を出て右。ロータリーの奥から、川沿いの道に入ります。</span></li>
+          <li><b>3分</b><span>二つめの橋を渡ります。欄干が緑色の、歩行者だけの橋です。</span></li>
+          <li><b>5分</b><span>パン屋の角を左へ。柿の木が見えたら、その手前です。</span></li>
+          <li><b>7分</b><span>水色の引き戸を開けてください。呼び鈴はありません。</span></li>
+        </ol>
+        <p>早く着いたときは、5分前からお入りいただけます。遅れそうなときは、<a href="tel:0420000168" data-shop="tel">042-000-0168</a> へお電話ください。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="rules wrap">
+    <section id="policy" aria-labelledby="policy-title">
+      <h2 id="policy-title">取り消しの決まり</h2>
+      <table data-policy>
+        <tbody>
+          <tr><th scope="row">前日の19:00まで</th><td>無料</td></tr>
+          <tr><th scope="row">当日</th><td>見積もり料金の50%</td></tr>
+          <tr><th scope="row">連絡がないとき</th><td>見積もり料金の100%</td></tr>
+        </tbody>
+      </table>
+      <p>日時の変更も、同じ時刻までは無料です。体調がすぐれないときは、当日でも料金をいただきません。お電話ください。</p>
+    </section>
+    <section id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">よくある質問</h2>
+      <details><summary>見積もりの料金から変わることはありますか</summary><p>髪の量や、前回の染まり方で変わることがあります。変わるときは、始める前に金額をお伝えします。そのうえで、やめていただいても料金はかかりません。</p></details>
+      <details><summary>日が暮れてからのカラーは、色を確かめられますか</summary><p>昼の光に近い手元灯で確かめます。窓の光で見たい方は、見積もりの画面に出る時刻までに始めてください。</p></details>
+      <details><summary>子どもを連れて行けますか</summary><p>はい。椅子の横に長椅子があります。ほかのお客さまがいないので、声が出ても大丈夫です。</p></details>
+      <details><summary>パーマや縮毛矯正はできますか</summary><p>お受けしていません。必要な方には、近くの美容室をご紹介します。</p></details>
+      <details><summary>男性も行けますか</summary><p>はい。顔そりはできません。</p></details>
+      <details><summary>支払いの方法を教えてください</summary><p>現金、クレジットカード、交通系ICカード、QRコード決済が使えます。お支払いは、終わってからです。</p></details>
+    </section>
+  </div>
+</main>
+
+<!-- ここから共通の末尾（3ページとも同じ） -->
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div>
+      <a class="logo" href="./index.html"><svg viewBox="0 0 24 40" aria-hidden="true"><path class="logo__n" d="M12 1 22 28 12 22.5z"/><path class="logo__s" d="M12 1 2 28l10-5.5z"/><path class="logo__s" d="M2 34h20v4H2z"/></svg><span data-shop="name">北むき</span></a>
+      <address>〒<span data-shop="zip">000-0000</span> <span data-shop="address">東京都葉桜市北台2丁目9-4</span></address>
+    </div>
+    <p data-hours-text>火から金 10:00〜20:00<br>土日祝 10:00〜18:00<br>休み 月曜、第3火曜</p>
+    <nav aria-label="ページの一覧">
+      <a href="./index.html">トップ</a>
+      <a href="./menu.html">メニューと料金</a>
+      <a href="./reserve.html">予約とスタッフ</a>
+      <a href="./reserve.html#faq">よくある質問</a>
+    </nav>
+  </div>
+  <!-- 公開するときは、この div.sample を3ページとも消してください -->
+  <div class="wrap sample">
+    <p>このサイトは制作見本です。店、人物、料金、住所は架空のものです。</p>
+    <div class="sample__themes" role="group" aria-label="配色の見本">
+      <button type="button" data-set-theme="" aria-pressed="true">北の空</button>
+      <button type="button" data-set-theme="hakka" aria-pressed="false">薄荷</button>
+      <button type="button" data-set-theme="fuji" aria-pressed="false">藤</button>
+    </div>
+  </div>
+</footer>
+<!-- ここまで共通の末尾 -->
+<script src="./studio.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
