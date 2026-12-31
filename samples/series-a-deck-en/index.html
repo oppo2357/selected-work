@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="aubergine">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Series A deck for B2B SaaS, 12 slides in PowerPoint</title>
+<meta name="description" content="Page through a 12-slide Series A deck built as native PowerPoint: charts, cohort table, operating plan and use of funds, in two colour themes.">
+<meta property="og:title" content="Series A deck for B2B SaaS">
+<meta property="og:description" content="12 native PowerPoint slides in two colour themes.">
+<meta property="og:image" content="assets/og.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/spectral-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>Series A deck for B2B SaaS</h1>
+  <fieldset class="themes">
+    <legend class="sr">Colour theme</legend>
+    <label><input type="radio" name="theme" value="aubergine" checked><span>Aubergine</span></label>
+    <label><input type="radio" name="theme" value="navy"><span>Navy</span></label>
+  </fieldset>
+  <a class="btn primary" href="assets/series-a-deck-preview.pdf" download>Download PDF</a>
+</header>
+
+<main class="viewer">
+  <nav class="rail" aria-label="Slides"><ol id="rail"></ol></nav>
+
+  <section class="stage-wrap" id="full" aria-label="Slide viewer">
+    <div class="stage" id="stage" tabindex="0" role="group" aria-roledescription="slide" aria-labelledby="slide-title">
+      <img id="slide" width="1920" height="1080" alt="">
+      <div class="fail" id="fail" hidden>
+        <p>This slide did not load.</p>
+        <button class="btn" type="button" id="retry">Load it again</button>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="move">
+        <button class="btn" type="button" id="prev">Previous</button>
+        <output class="count" id="count" for="prev next">1 of 12</output>
+        <button class="btn" type="button" id="next">Next</button>
+      </div>
+      <div class="tools">
+        <button class="btn" type="button" id="zoom" aria-pressed="false">Zoom in</button>
+        <button class="btn" type="button" id="fs">Full screen</button>
+      </div>
+    </div>
+
+    <div class="about" aria-live="polite">
+      <h2 id="slide-title"></h2>
+      <dl>
+        <div><dt>Investor question</dt><dd id="question"></dd></div>
+        <div><dt>Editable in PowerPoint</dt><dd id="parts"></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Sealwright is a fictional company and its figures are sample data. The legal dates on slide 3 are real.</p>
+  <p class="keys">Keys: <kbd>←</kbd> <kbd>→</kbd> move, <kbd>Z</kbd> zoom, <kbd>F</kbd> full screen</p>
+</footer>
+
+<noscript><p class="nojs">This viewer needs JavaScript. You can <a href="assets/series-a-deck-preview.pdf">open the PDF preview</a> instead.</p></noscript>
+<script src="app.js"></script>
+</body>
+</html>
