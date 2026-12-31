@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hikae 見積書・請求書・納品書</title>
+<meta name="description" content="見積書、請求書、納品書をブラウザだけで作る。Quotes, invoices and receipts made in your browser.">
+<meta name="theme-color" content="#f5f6f5">
+<link rel="icon" type="image/png" href="./assets/icon-64.png">
+<link rel="apple-touch-icon" href="./assets/icon-180.png">
+<link rel="stylesheet" href="./fonts.css">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body data-accent="ink" data-pane="edit">
+
+<svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-up" viewBox="0 0 16 16"><path d="M8 13V3.5M4 7.2 8 3.2l4 4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 3v9.5M4 8.8l4 4 4-4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><path d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 16 16"><path d="M2.5 4.5h11M6 4.5v-2h4v2M4 4.5l.7 9h6.6l.7-9M6.7 7v4M9.3 7v4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+  <symbol id="i-close" viewBox="0 0 16 16"><path d="m3.5 3.5 9 9M12.5 3.5l-9 9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="m3 8.5 3.4 3.4L13 4.8"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></symbol>
+  <symbol id="i-save" viewBox="0 0 16 16"><path d="M8 2.5v7M5 7l3 3 3-3M2.5 12.5v1h11v-1"/></symbol>
+  <symbol id="i-files" viewBox="0 0 16 16"><path d="M4.5 4.5v-2h6l3 3v6h-3M2.5 4.5h5.4l2.6 2.7v6.3h-8z"/></symbol>
+</svg>
+
+<a class="skip" href="#editor" data-t="skip"></a>
+
+<header class="bar">
+  <h1 class="brand"><span class="brand-mark" aria-hidden="true">控</span>Hikae</h1>
+  <div class="seg types" id="types" role="group" data-t-label="typeSwitch"></div>
+  <div class="bar-end">
+    <p class="saved" id="saved" aria-live="polite"></p>
+    <div class="seg langs" role="group" data-t-label="langSwitch">
+      <button type="button" data-lang="ja" lang="ja">日本語</button>
+      <button type="button" data-lang="en" lang="en"><span class="long">English</span><span class="short">EN</span></button>
+    </div>
+    <button type="button" class="btn quiet" id="open-lib"><svg class="i"><use href="#i-files"/></svg><span data-t="library"></span></button>
+    <button type="button" class="btn quiet check" id="open-check" aria-expanded="false" aria-controls="check"></button>
+    <button type="button" class="btn main" id="print"><span class="long" data-t="print"></span><span class="short">PDF</span></button>
+  </div>
+</header>
+
+<section class="check-pop" id="check" hidden aria-labelledby="check-title">
+  <h2 id="check-title" data-t="checkTitle"></h2>
+  <ul id="check-list"></ul>
+</section>
+
+<main class="work">
+  <form class="editor" id="editor" autocomplete="off" novalidate tabindex="-1">
+
+    <p class="notice" id="notice" role="alert" hidden></p>
+
+    <details class="sec" open>
+      <summary><h2 data-t="secDoc"></h2></summary>
+      <div class="grid">
+        <label class="f w3"><span data-t="number"></span><input type="text" data-p="number" maxlength="40"></label>
+        <label class="f w3"><span data-t="ref"></span><input type="text" data-p="ref" maxlength="60"></label>
+        <label class="f w6"><span data-t="subject"></span><input type="text" data-p="subject" maxlength="120"></label>
+        <label class="f w3 ja-w2"><span data-t="issued"></span><input type="date" data-p="issued" max="2199-12-31"></label>
+        <label class="f w2 era" data-in="ja"><span data-t="era"></span><select data-p="era" data-o="eras"></select></label>
+        <label class="f w3 ja-w2" data-on="quote invoice"><span data-t="due"></span><select data-p="dueTerm" id="dueTerm"></select></label>
+        <label class="f w3" id="due-row"><span data-t="dueDate"></span><input type="date" data-p="due" max="2199-12-31"></label>
+        <label class="f w3" data-on="receipt"><span data-t="paidOn"></span><input type="date" data-p="paidOn" max="2199-12-31"></label>
+        <label class="f w3"><span data-t="from"></span><input type="date" data-p="from" max="2199-12-31"></label>
+        <label class="f w3" data-on="quote invoice receipt"><span data-t="to"></span><input type="date" data-p="to" max="2199-12-31"></label>
+        <label class="f w3" data-on="receipt"><span data-t="paidBy"></span><input type="text" data-p="paidBy" maxlength="60"></label>
+      </div>
+    </details>
+
+    <details class="sec" open>
+      <summary><h2 data-t="secClient"></h2></summary>
+      <div class="grid">
+        <label class="f w6"><span data-t="clientName"></span><input type="text" data-p="client.name" maxlength="80"></label>
+        <label class="f w3 ja-w4"><span data-t="person"></span><input type="text" data-p="client.person" maxlength="80"></label>
+        <label class="f w2 hon" data-in="ja"><span data-t="honorific"></span><select data-p="client.honorific" data-o="honorifics"></select></label>
+        <label class="f w3" data-in="en"><span data-t="clientTaxId"></span><input type="text" data-p="client.taxId" maxlength="40"></label>
+        <label class="f w6"><span data-t="address"></span><textarea data-p="client.address" rows="2" maxlength="240"></textarea></label>
+      </div>
+    </details>
+
+    <details class="sec" open>
+      <summary><h2 data-t="secItems"></h2></summary>
+      <div class="items-top" data-in="ja">
+        <fieldset class="inline"><legend data-t="priceBasis"></legend>
+          <label class="rad"><input type="radio" name="taxMode" value="excl" data-p="taxMode"><span data-t="excl"></span></label>
+          <label class="rad"><input type="radio" name="taxMode" value="incl" data-p="taxMode"><span data-t="incl"></span></label>
+        </fieldset>
+        <label class="tick" data-on="delivery"><input type="checkbox" data-p="showPrices"><span data-t="showPrices"></span></label>
+      </div>
+      <p class="empty" id="no-items" data-t="noItems" hidden></p>
+      <ol class="items" id="items"></ol>
+      <button type="button" class="btn add" id="add-item"><svg class="i"><use href="#i-plus"/></svg><span data-t="addItem"></span></button>
+    </details>
+
+    <details class="sec" open>
+      <summary><h2 data-t="secTax"></h2></summary>
+      <div class="grid">
+        <label class="f w2" data-in="en"><span data-t="currency"></span><select data-p="currency" data-o="currencies"></select></label>
+        <label class="f w2" data-in="en"><span data-t="taxName"></span><input type="text" data-p="taxName" list="tax-names" maxlength="24"></label>
+        <label class="f w2" data-in="en"><span data-t="taxRate"></span><input type="text" inputmode="decimal" data-num data-p="taxRate" maxlength="8"></label>
+        <label class="f w2"><span data-t="discount"></span><select data-p="discountType" data-o="discounts"></select></label>
+        <label class="f w2" id="discount-row"><span data-t="discountValue"></span><input type="text" inputmode="decimal" data-num data-p="discountValue" maxlength="14"></label>
+        <label class="f w2" data-in="ja"><span data-t="rounding"></span><select data-p="rounding" data-o="roundings"></select></label>
+        <label class="f w2" data-in="en" data-on="invoice"><span data-t="paid"></span><input type="text" inputmode="decimal" data-num data-p="paid" maxlength="14"></label>
+        <label class="f w2" data-in="en" data-on="receipt"><span data-t="received"></span><input type="text" inputmode="decimal" data-num data-p="received" maxlength="14"></label>
+        <label class="tick w6" data-in="en"><input type="checkbox" data-p="reverseCharge"><span data-t="reverseCharge"></span></label>
+        <div class="w6" data-in="ja">
+          <label class="tick"><input type="checkbox" data-p="withholding" aria-describedby="wh-help"><span data-t="withholding"></span></label>
+          <p class="help" id="wh-help" data-t="withholdingHelp"></p>
+        </div>
+      </div>
+      <datalist id="tax-names"><option value="VAT"><option value="Sales tax"><option value="GST"><option value="Consumption tax"></datalist>
+    </details>
+
+    <details class="sec" open>
+      <summary><h2 data-t="secNotes"></h2></summary>
+      <label class="f"><span class="vh" data-t="notes"></span><textarea data-p="notes" rows="3" maxlength="900"></textarea></label>
+    </details>
+
+    <details class="sec" id="sec-pay">
+      <summary><h2 data-t="secPay"></h2><span class="peek" data-peek="bank"></span></summary>
+      <label class="f"><span data-t="bank" id="bank-label"></span><textarea data-p="bank" rows="4" maxlength="500"></textarea></label>
+    </details>
+
+    <details class="sec" id="sec-seller">
+      <summary><h2 data-t="secSeller"></h2><span class="peek" data-peek="seller.name"></span></summary>
+      <div class="grid">
+        <label class="f w6"><span data-t="sellerName"></span><input type="text" data-p="seller.name" maxlength="80"></label>
+        <div class="w6" data-in="ja">
+          <label class="tick"><input type="checkbox" data-p="seller.registered"><span data-t="registered"></span></label>
+        </div>
+        <label class="f w3" data-in="ja" id="reg-row"><span data-t="regNo"></span><input type="text" data-p="seller.regNo" maxlength="24" spellcheck="false" aria-describedby="reg-err"><em class="err" id="reg-err" hidden></em></label>
+        <label class="f w3" data-in="en"><span data-t="sellerTaxId"></span><input type="text" data-p="seller.regNo" maxlength="40" spellcheck="false"></label>
+        <label class="f w3"><span data-t="sellerPerson"></span><input type="text" data-p="seller.person" maxlength="80"></label>
+        <label class="f w6"><span data-t="address"></span><textarea data-p="seller.address" rows="2" maxlength="240"></textarea></label>
+        <label class="f w3"><span data-t="tel"></span><input type="text" inputmode="tel" data-p="seller.tel" maxlength="40"></label>
+        <label class="f w3"><span data-t="email"></span><input type="text" inputmode="email" data-p="seller.email" maxlength="80"></label>
+        <div class="f w3">
+          <span data-t="logo"></span>
+          <div class="pick"><button type="button" class="btn" data-pick="seller.logo" data-t="choose"></button><button type="button" class="btn quiet" data-drop="seller.logo" data-t="clear" hidden></button></div>
+        </div>
+        <div class="w3" data-in="ja">
+          <label class="f"><span data-t="seal"></span><select data-p="seller.seal" data-o="seals"></select></label>
+          <div class="pick" id="seal-pick"><button type="button" class="btn" data-pick="seller.sealImage" data-t="choose"></button><button type="button" class="btn quiet" data-drop="seller.sealImage" data-t="clear" hidden></button></div>
+        </div>
+      </div>
+    </details>
+  </form>
+
+  <section class="desk" id="desk" data-t-label="preview">
+    <div class="tools">
+      <fieldset class="swatches"><legend class="vh" data-t="accent"></legend>
+        <label><input type="radio" name="accent" value="ink" data-p="accent"><span class="dot ink"></span><span data-accent-name="ink"></span></label>
+        <label><input type="radio" name="accent" value="slate" data-p="accent"><span class="dot slate"></span><span data-accent-name="slate"></span></label>
+        <label><input type="radio" name="accent" value="forest" data-p="accent"><span class="dot forest"></span><span data-accent-name="forest"></span></label>
+      </fieldset>
+      <div class="seg small" role="group" data-t-label="paper" id="papers"><button type="button" data-paper="a4">A4</button><button type="button" data-paper="letter">Letter</button></div>
+      <div class="seg small" role="group" data-t-label="view" id="views"><button type="button" data-view="width" data-t="fitWidth"></button><button type="button" data-view="page" data-t="fitPage"></button><button type="button" data-view="full">100%</button></div>
+    </div>
+    <div class="stage" id="stage" tabindex="0" data-t-label="preview">
+      <div class="scaler" id="scaler"><div class="sheets" id="sheets"></div></div>
+    </div>
+  </section>
+</main>
+
+<nav class="dock">
+  <p class="dock-total"><span id="dock-label"></span><b id="dock-value"></b></p>
+  <div class="seg panes" role="group" data-t-label="panes"><button type="button" data-pane="edit" data-t="edit"></button><button type="button" data-pane="preview" data-t="preview"></button></div>
+</nav>
+
+<div class="measure" id="measure" aria-hidden="true"></div>
+
+<dialog class="lib" id="lib" aria-labelledby="lib-title">
+  <div class="lib-head"><h2 id="lib-title" data-t="library"></h2><button type="button" class="icon" id="lib-close" data-t-label="close"><svg class="i"><use href="#i-close"/></svg></button></div>
+  <div class="lib-body">
+    <div class="lib-new">
+      <h3 data-t="libNew"></h3>
+      <ul id="lib-presets"></ul>
+      <h3 data-t="libCopy"></h3>
+      <div class="lib-copy" id="lib-copy"></div>
+    </div>
+    <div class="lib-saved">
+      <h3 data-t="libSaved"></h3>
+      <label class="f" id="lib-search-row"><span class="vh" data-t="libSearch"></span><input type="search" id="lib-search" data-t-ph="libSearch"></label>
+      <ul id="lib-list"></ul>
+      <p class="empty" id="lib-empty" hidden></p>
+      <button type="button" class="btn" id="lib-clear" data-t="libClear" hidden></button>
+      <p class="err" id="lib-err" role="alert" hidden></p>
+    </div>
+  </div>
+  <div class="lib-foot">
+    <button type="button" class="btn" id="lib-export"><svg class="i"><use href="#i-save"/></svg><span data-t="libExport"></span></button>
+    <button type="button" class="btn" id="lib-import" data-t="libImport"></button>
+  </div>
+</dialog>
+
+<input type="file" id="file-json" accept="application/json,.json" hidden>
+<input type="file" id="file-img" accept="image/png,image/jpeg,image/webp" hidden>
+
+<div class="toast" id="toast" role="status" hidden><span id="toast-text"></span><button type="button" id="toast-undo" data-t="undo" hidden></button></div>
+
+<noscript><p class="notice">Hikae needs JavaScript. JavaScriptを有効にしてください。</p></noscript>
+<script src="./calc.js"></script>
+<script src="./strings.js"></script>
+<script src="./presets.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
