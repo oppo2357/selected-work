@@ -28,7 +28,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:var(--a
 .flag-note + .kind{padding-top:var(--s4)}
 .flagships h3{margin:0 0 var(--s3);font:600 20px/1.4 var(--hub)}
 .row{display:grid;gap:var(--s4)}
-.row + .row,.work + .row{margin-top:var(--s5)}
+.row + .row,.work + .row,.row + .work{margin-top:var(--s5)}
 .sites{grid-template-columns:repeat(2,minmax(0,1fr))}
 .web-lead{grid-template-columns:7fr 5fr}
 .web-lead.flip{grid-template-columns:5fr 7fr}
@@ -53,6 +53,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:var(--a
 /* PC画面とスマホ画面：列比を縦横比と同じにして、高さをそろえる */
 .pair{display:grid;grid-template-columns:1.6fr .4621fr;gap:var(--s2)}
 .pair .shot{aspect-ratio:16/10}.pair .shot + .shot{aspect-ratio:390/844}
+/* 冒頭と操作画面：列比を縦横比と同じにして、高さをそろえる */
+.duo{display:grid;grid-template-columns:1.626fr 1.3986fr;gap:var(--s2)}
+.duo .shot{aspect-ratio:1600/984}.duo .shot + .shot{aspect-ratio:1400/1001}
 /* 複数ページのサイト：トップの下に下層を2画面 */
 .pages{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
 .pages .shot{aspect-ratio:3/2}
@@ -92,10 +95,13 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:var(--a
   .kind{padding-top:64px}
   .row,.web-more,.web-lead.flip{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
   .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .row + .row,.work + .row{margin-top:var(--s4)}
+  .row + .row,.work + .row,.row + .work{margin-top:var(--s4)}
   /* スマホ版の画面は、見出しから客室までを正方形で見せる */
   .pair{grid-template-columns:minmax(0,1fr)}
   .pair .shot + .shot{aspect-ratio:1}.pair .shot + .shot img{object-position:0 29.3%}
+  /* 試用画面は縮めると読めないため、所要時間の図に差し替える（picture） */
+  .duo{grid-template-columns:minmax(0,1fr)}
+  .duo .shot + .shot{aspect-ratio:1080/836}
   .web-lead .shot{height:auto;aspect-ratio:16/10}
   .three-d .lead .shot{height:auto;aspect-ratio:2/1}
   .web-lead .shot.sq{aspect-ratio:1.13}
