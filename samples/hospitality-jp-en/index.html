@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>実潮 Mishio 瀬戸内海、橙島の四室の宿</title>
+<meta name="description" content="潮が引くと小島へ石の道があらわれる、瀬戸内海の橙島。蜜柑倉と網小屋を直した四室だけの宿です。"
+      data-ja="潮が引くと小島へ石の道があらわれる、瀬戸内海の橙島。蜜柑倉と網小屋を直した四室だけの宿です。"
+      data-en="A four-room inn on Daidai Island in Japan’s Seto Inland Sea, in an old citrus store and net shed. Twice a day the tide uncovers a stone path to the islet.">
+<meta property="og:title" content="実潮 Mishio">
+<meta property="og:description" content="瀬戸内海、橙島の四室の宿 / A four-room inn on the Seto Inland Sea">
+<meta property="og:image" content="./assets/photos/share.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1D2021">
+<script>
+/* 表示前に言語を決めて、ちらつきを防ぐ / Set the language before first paint */
+(function (d) {
+  var q = /[?&]lang=(ja|en)/.exec(location.search), s = null;
+  try { s = localStorage.getItem("site-lang"); } catch (e) {}
+  d.lang = q ? q[1] : (s === "ja" || s === "en" ? s : "ja");
+  d.classList.add("js");
+})(document.documentElement);
+</script>
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/fonts/fonts.css">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#main"><span lang="ja">本文へ</span><span lang="en">Skip to content</span></a>
+
+<header class="head" id="top">
+  <a class="logo" href="#top"><b>実潮</b><i>Mishio</i></a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="#rooms"><span lang="ja">客室</span><span lang="en">Rooms</span></a>
+    <a href="#dining"><span lang="ja">食事</span><span lang="en">Dining</span></a>
+    <a href="#island"><span lang="ja">湯と島</span><span lang="en">Baths and island</span></a>
+    <a href="#access"><span lang="ja">行き方</span><span lang="en">Getting here</span></a>
+    <a href="#faq"><span lang="ja">質問</span><span lang="en">Questions</span></a>
+  </nav>
+  <div class="langs" role="group" aria-label="言語 / Language">
+    <button type="button" data-lang="ja" aria-label="日本語">JP</button>
+    <button type="button" data-lang="en" aria-label="English">EN</button>
+  </div>
+  <a class="btn btn-main head-cta" href="#estimate"><span lang="ja">料金を見積もる</span><span lang="en">Price your stay</span></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">
+    <span class="menu-open"><span lang="ja">メニュー</span><span lang="en">Menu</span></span>
+    <span class="menu-close"><span lang="ja">閉じる</span><span lang="en">Close</span></span>
+  </button>
+</header>
+
+<main id="main">
+
+<!-- 1 ヒーロー / Hero -->
+<section class="hero">
+  <picture>
+    <source media="(max-width: 760px)" srcset="./assets/photos/hero-mobile.webp" width="1170" height="975">
+    <img src="./assets/photos/hero.webp" width="2560" height="1436" fetchpriority="high"
+         alt="潮の引いた朝の海。黒い焼杉の宿と蜜柑の木、松の小島へ続く石の道"
+         data-alt-en="The sea on a still morning at low tide: the inn in charred black cedar, a citrus tree, and a stone path leading to a pine islet">
+  </picture>
+  <div class="hero-copy">
+    <h1><span lang="ja">潮が引くと、<br>道があらわれる。</span><span lang="en">When the tide goes out, a&nbsp;path appears.</span></h1>
+    <p><span lang="ja">瀬戸内海の橙島で、<br>蜜柑倉と網小屋を直した<br>四室だけの宿です。</span><span lang="en">Four rooms in an old citrus store and net shed, on Daidai Island in the Seto Inland Sea.</span></p>
+  </div>
+</section>
+
+<!-- 2 今日の潮 / Today's tide -->
+<section class="tide" id="tide" aria-labelledby="tide-h">
+  <div class="tide-text">
+    <h2 id="tide-h"><span lang="ja">今日、石の道を渡れる時間</span><span lang="en">The stone path today</span></h2>
+    <p class="tide-times" id="tideTimes"></p>
+  </div>
+  <div class="tide-chart">
+    <p class="tide-key"><span class="k-open"><span lang="ja">渡れる時間</span><span lang="en">Open to cross</span></span><span class="k-night"><span lang="ja">夜</span><span lang="en">Night</span></span></p>
+    <div id="tideChart"></div>
+    <input type="range" id="tideRange" min="0" max="1439" step="5">
+    <p class="tide-now" id="tideNow" aria-live="off"></p>
+  </div>
+</section>
+
+<!-- 3 宿の話 / Story -->
+<section class="story" id="story">
+  <div class="story-text">
+    <h2><span lang="ja"><span class="nb">蜜柑を寝かせた倉で、</span><span class="nb">人が眠ります。</span></span><span lang="en">People now sleep where the fruit was laid to sweeten.</span></h2>
+    <div class="prose">
+      <p><span lang="ja">橙島は、歩いて一周一時間あまりの島です。昭和のはじめ、冬に採った夏蜜柑はこの倉で春まで寝かせ、甘くなってから船で運びました。</span><span lang="en">Daidai Island takes a little over an hour to walk around. In the 1930s, bitter natsumikan picked in winter rested in this store until spring, then left by boat once they had turned sweet.</span></p>
+      <p><span lang="ja">畑を継いだ私たちは、使われなくなった倉、網小屋、塩炊き小屋、浜の離れを一棟ずつ直しました。壁は焼杉を張り替え、棚も梁も残しています。</span><span lang="en">We took over the grove, then repaired the empty buildings one at a time: the store, the net shed, the salt house and the house on the shore. The charred cedar outside is new. The racks and beams are not.</span></p>
+      <p><span lang="ja">一日に二度、潮が引くと、東の小島まで石の道がつながります。時刻は毎日変わります。それに合わせて散歩に出て、湯に入り、夕食にします。</span><span lang="en">Twice a day the sea draws back and a stone path joins us to the islet in the east. The hour changes daily, and so do our days: a walk, a bath, then dinner.</span></p>
+    </div>
+  </div>
+  <img class="story-img" src="./assets/photos/entrance.webp" width="1200" height="1800" loading="lazy"
+       alt="宿の土間。開いた黒い引き戸の先に海が見え、手前に夏蜜柑の木箱が積まれている"
+       data-alt-en="The earthen-floored entrance hall, crates of natsumikan by the wall and the sea beyond the open black door">
+</section>
+
+<!-- 4 客室 / Rooms -->
+<section class="rooms" id="rooms" aria-labelledby="rooms-h">
+  <div class="rooms-side">
+    <h2 id="rooms-h"><span lang="ja">四つの部屋</span><span lang="en">Four rooms</span></h2>
+    <div class="room-tabs" id="roomTabs" role="tablist" aria-labelledby="rooms-h"></div>
+  </div>
+  <div class="room-panel" id="roomPanel" role="tabpanel" tabindex="-1">
+    <div class="room-view" id="roomView"></div>
+    <div class="room-switch" id="roomSwitch" role="group"></div>
+    <div class="room-info">
+      <div class="room-lead">
+        <p id="roomText"></p>
+        <button type="button" class="btn btn-main" id="roomPick"></button>
+      </div>
+      <dl class="specs" id="roomSpecs"></dl>
+    </div>
+  </div>
+</section>
+
+<!-- 5 食事 / Dining -->
+<section class="dining" id="dining" aria-labelledby="dining-h">
+  <div class="dining-photo"><img id="dishImg" width="1500" height="1000" loading="lazy" src="./assets/photos/winter.webp" alt=""></div>
+  <div class="dining-body">
+    <h2 id="dining-h"><span lang="ja"><span class="nb">朝、島の港に</span><span class="nb">揚がったもので。</span></span><span lang="en">From this morning’s catch.</span></h2>
+    <div class="season-tabs" id="seasonTabs" role="tablist" aria-labelledby="dining-h"></div>
+    <div class="menu" id="seasonPanel" role="tabpanel" tabindex="0"></div>
+    <p class="dining-note" id="diningNote"></p>
+  </div>
+</section>
+
+<!-- 6 湯と島 / Baths and island -->
+<section class="island" id="island" aria-labelledby="island-h">
+  <div class="wrap">
+    <div class="island-head">
+      <h2 id="island-h"><span lang="ja">夕食までの過ごし方</span><span lang="en">Before dinner</span></h2>
+      <div class="group-tabs" id="groupTabs" role="tablist" aria-labelledby="island-h"></div>
+    </div>
+    <div class="island-body" id="groupPanel" role="tabpanel" tabindex="-1">
+      <ul class="acts" id="actList"></ul>
+      <div class="island-photo"><img id="actImg" width="1500" height="1000" loading="lazy" src="./assets/photos/walk.webp" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 見積もり / Estimate -->
+<section class="estimate" id="estimate" aria-labelledby="est-h">
+  <div class="wrap est-grid">
+    <div class="est-main">
+      <!-- 手順1 条件 / Step 1 -->
+      <form class="step" id="step1" novalidate>
+        <h2 id="est-h" tabindex="-1"><span lang="ja">泊まる日と部屋から、総額を出す</span><span lang="en">Choose dates and a room to see the full price</span></h2>
+        <fieldset class="f-room">
+          <legend><span lang="ja">部屋</span><span lang="en">Room</span></legend>
+          <div class="room-radios" id="estRooms"></div>
+        </fieldset>
+        <div class="est-two">
+          <fieldset class="f-cal">
+            <legend><span lang="ja">到着日</span><span lang="en">Arrival</span></legend>
+            <div class="cal" id="cal"></div>
+          </fieldset>
+          <div class="est-side">
+            <div class="stepper" id="nightsStep">
+              <span class="stepper-label" id="nights-l"><span lang="ja">泊数</span><span lang="en">Nights</span></span>
+              <button type="button" data-d="-1">−</button><output aria-labelledby="nights-l"></output><button type="button" data-d="1">＋</button>
+            </div>
+            <div class="stepper" id="guestsStep">
+              <span class="stepper-label" id="guests-l"><span lang="ja">人数</span><span lang="en">Guests</span></span>
+              <button type="button" data-d="-1">−</button><output aria-labelledby="guests-l"></output><button type="button" data-d="1">＋</button>
+            </div>
+            <p class="est-msg" id="estMsg" aria-live="polite"></p>
+            <fieldset class="f-meals">
+              <legend><span lang="ja">食事</span><span lang="en">Meals</span></legend>
+              <div id="estMeals"></div>
+            </fieldset>
+          </div>
+        </div>
+        <fieldset class="f-acts">
+          <legend><span lang="ja">湯と島</span><span lang="en">Baths and island</span></legend>
+          <div class="act-checks" id="estActs"></div>
+        </fieldset>
+        <a class="est-bar" href="#slip"><span><span lang="ja">合計</span><span lang="en">Total</span> <b id="barTotal"></b></span><u><span lang="ja">明細を見る</span><span lang="en">See details</span></u></a>
+      </form>
+
+      <!-- 手順2 連絡先 / Step 2 -->
+      <form class="step" id="step2" novalidate hidden>
+        <h2 tabindex="-1"><span lang="ja">ご連絡先</span><span lang="en">Your details</span></h2>
+        <div class="field">
+          <label for="fName"><span lang="ja">お名前</span><span lang="en">Name</span></label>
+          <input id="fName" name="name" autocomplete="name" required aria-describedby="eName">
+          <p class="err" id="eName"></p>
+        </div>
+        <div class="field">
+          <label for="fMail"><span lang="ja">メールアドレス</span><span lang="en">Email</span></label>
+          <input id="fMail" name="email" type="email" inputmode="email" autocomplete="email" required aria-describedby="eMail">
+          <p class="err" id="eMail"></p>
+        </div>
+        <div class="field">
+          <label for="fBoat"><span lang="ja">到着の船</span><span lang="en">Boat you plan to take</span></label>
+          <select id="fBoat" name="boat"></select>
+        </div>
+        <div class="field">
+          <label for="fNote"><span lang="ja">食物アレルギー、ご希望（任意）</span><span lang="en">Allergies or requests (optional)</span></label>
+          <textarea id="fNote" name="note" rows="4" maxlength="600"></textarea>
+        </div>
+        <div class="step-nav">
+          <button class="btn btn-ink" type="submit"><span lang="ja">内容を確認する</span><span lang="en">Review your inquiry</span></button>
+          <button class="btn btn-line" type="button" data-step="1"><span lang="ja">日程と部屋に戻る</span><span lang="en">Back to dates and room</span></button>
+        </div>
+      </form>
+
+      <!-- 手順3 確認 / Step 3 -->
+      <div class="step" id="step3" hidden>
+        <h2 tabindex="-1"><span lang="ja">この内容で問い合わせます</span><span lang="en">Check your inquiry</span></h2>
+        <dl class="review" id="review"></dl>
+        <p class="err" id="sendErr" role="alert"></p>
+        <div class="step-nav">
+          <button class="btn btn-ink" type="button" id="sendBtn"><span lang="ja">問い合わせを送る</span><span lang="en">Send inquiry</span></button>
+          <button class="btn btn-line" type="button" data-step="2"><span lang="ja">連絡先を直す</span><span lang="en">Edit details</span></button>
+        </div>
+      </div>
+
+      <!-- 手順4 完了 / Step 4 -->
+      <div class="step" id="step4" hidden>
+        <h2 tabindex="-1" id="doneH"></h2>
+        <p class="done-text" id="doneText"></p>
+        <pre class="letter" id="letter" tabindex="0"></pre>
+        <div class="step-nav">
+          <button class="btn btn-ink" type="button" id="copyBtn"></button>
+          <button class="btn btn-line" type="button" data-step="1"><span lang="ja">別の日程で見積もる</span><span lang="en">Price another stay</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 明細 / Itemised slip -->
+    <aside class="slip" id="slip" aria-labelledby="slip-h">
+      <div class="slip-head">
+        <h3 id="slip-h"></h3>
+        <div class="cur" role="group" aria-label="通貨 / Currency">
+          <button type="button" data-cur="JPY">JPY</button><button type="button" data-cur="USD">USD</button>
+        </div>
+      </div>
+      <p class="slip-dates" id="slipDates"></p>
+      <ul class="lines" id="slipLines"></ul>
+      <div class="total" aria-live="polite" aria-atomic="true">
+        <span><span lang="ja">合計</span><span lang="en">Total</span></span>
+        <strong id="slipTotal"></strong>
+        <small id="slipAlt"></small>
+      </div>
+      <p class="slip-note" id="slipNote"></p>
+      <button class="btn btn-main slip-cta" type="button" id="toInquiry"><span lang="ja">この内容で問い合わせる</span><span lang="en">Ask about this stay</span></button>
+      <div class="slip-tide" id="slipTide"></div>
+    </aside>
+  </div>
+</section>
+
+<!-- 8 行き方 / Getting here -->
+<section class="access" id="access" aria-labelledby="access-h">
+  <div class="wrap">
+    <h2 id="access-h"><span lang="ja"><span class="nb">岡山駅から車で港へ、</span><span class="nb">そこから船で二十五分。</span></span><span lang="en">A car from Okayama Station, then 25 minutes by boat.</span></h2>
+    <div class="route" id="route"></div>
+    <div class="access-grid">
+      <img src="./assets/photos/boat.webp" width="1500" height="1000" loading="lazy"
+           alt="夕方の静かな海と、石の船着き場につながれた木の小舟"
+           data-alt-en="A small wooden boat tied to a stone jetty on still water at evening">
+      <div class="boats">
+        <table id="boatsIn"></table>
+        <table id="boatsOut"></table>
+      </div>
+      <dl class="practical">
+        <div><dt><span lang="ja">到着</span><span lang="en">Check-in</span></dt><dd><span lang="ja">15時から18時。早い船で着いた日は、荷物を預かります。</span><span lang="en">15:00 to 18:00. If you take an earlier boat, we keep your bags.</span></dd></div>
+        <div><dt><span lang="ja">出発</span><span lang="en">Check-out</span></dt><dd><span lang="ja">10時30分まで。11時の船に間に合います。</span><span lang="en">By 10:30, in time for the 11:00 boat.</span></dd></div>
+        <div><dt><span lang="ja">送迎</span><span lang="en">Transfers</span></dt><dd><span lang="ja">岡山駅からの車も船も、宿泊料に含みます。前日までにお申し込みください。</span><span lang="en">The car from Okayama Station and the boat are included. Please book them by the day before.</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 9 質問 / FAQ -->
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap faq-grid">
+    <h2 id="faq-h"><span lang="ja">よくある質問</span><span lang="en">Questions</span></h2>
+    <div class="qa">
+      <details open><summary><span lang="ja">石の道は、泊まる日に必ず渡れますか。</span><span lang="en">Will we be able to cross the stone path?</span></summary><p><span lang="ja">潮は毎日二度引くので、道は毎日あらわれます。ただし夜中と早朝にあたる日があります。見積もりで日を選ぶと、日中に渡れる時間が出ます。日が沈んだ後と、風の強い日は渡れません。</span><span lang="en">The tide goes out twice every day, so the path always appears, but on some days one of those times is at night. Pick your dates in the estimate to see the daylight hours. We do not cross after sunset or in strong wind.</span></p></details>
+      <details><summary><span lang="ja">船が欠航したらどうなりますか。</span><span lang="en">What if the boat is cancelled?</span></summary><p><span lang="ja">当日の正午までにこちらからご連絡します。来られない日の宿泊料はいただきません。帰りの船が出ない場合、延泊の室料は半額です。</span><span lang="en">We contact you by noon that day. You pay nothing for nights you cannot reach us. If you cannot leave, extra nights are half the room rate.</span></p></details>
+      <details><summary><span lang="ja">キャンセル料はいつからかかりますか。</span><span lang="en">What is the cancellation policy?</span></summary><p><span lang="ja">到着日の14日前まで無料です。13日前から4日前は合計の30%、3日前から前日は50%、当日は100%です。</span><span lang="en">Free up to 14 days before arrival. 30% of the total from 13 to 4 days before, 50% from 3 days to the day before, and 100% on the day.</span></p></details>
+      <details><summary><span lang="ja">食物アレルギーや菜食に対応できますか。</span><span lang="en">Can you cook for allergies or vegetarians?</span></summary><p><span lang="ja">5日前までにお知らせください。魚を使わない献立も作ります。調理場はひとつなので、微量の混入を避ける必要がある方はご相談ください。</span><span lang="en">Yes, with five days’ notice, including a menu without fish. We have one kitchen, so please talk to us if you react to traces.</span></p></details>
+      <details><summary><span lang="ja">子どもも泊まれますか。</span><span lang="en">Do you take children?</span></summary><p><span lang="ja">12歳から承ります。料金は大人と同じです。</span><span lang="en">From age 12, at the adult rate.</span></p></details>
+      <details><summary><span lang="ja">支払いの方法を教えてください。</span><span lang="en">How do we pay?</span></summary><p><span lang="ja">出発の朝に、クレジットカードか現金でお支払いください。請求は日本円です。</span><span lang="en">By card or cash on the morning you leave. You are charged in Japanese yen.</span></p></details>
+      <details><summary><span lang="ja">部屋でインターネットは使えますか。</span><span lang="en">Is there Wi-Fi?</span></summary><p><span lang="ja">全室で使えます。テレビは置いていません。</span><span lang="en">Yes, in every room. There are no televisions.</span></p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- 10 フッター / Footer -->
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <p class="foot-name"><b>実潮</b><i>Mishio</i></p>
+    <address><span lang="ja">瀬戸内海 橙島 東浜 1番地<br>帆待港から船で25分</span><span lang="en">1 Higashihama, Daidai Island<br>Seto Inland Sea, Japan</span></address>
+    <nav aria-label="Footer">
+      <a href="#rooms"><span lang="ja">客室</span><span lang="en">Rooms</span></a>
+      <a href="#dining"><span lang="ja">食事</span><span lang="en">Dining</span></a>
+      <a href="#island"><span lang="ja">湯と島</span><span lang="en">Baths and island</span></a>
+      <a href="#estimate"><span lang="ja">料金の見積もり</span><span lang="en">Price your stay</span></a>
+      <a href="#access"><span lang="ja">行き方</span><span lang="en">Getting here</span></a>
+    </nav>
+    <p class="foot-note"><span lang="ja">この宿と島は架空のもので、サイトはデザインの見本です。</span><span lang="en">This inn and island are fictional. The site is a design sample.</span></p>
+  </div>
+</footer>
+
+<noscript><p class="noscript">見積もりと客室の切替には JavaScript が必要です。 / JavaScript is needed for the estimate and room views.</p></noscript>
+<script src="./config.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
