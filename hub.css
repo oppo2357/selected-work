@@ -60,9 +60,17 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:var(--a
 .pages{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
 .pages .shot{aspect-ratio:3/2}
 .pages .shot:first-child{grid-column:1/-1;aspect-ratio:16/10}
+/* 通販：箱と送料の計算を積み、右に表紙を置く（スマホは表紙が先）。左列は、2枚の高さの合計（間隔8px）が16:10の表紙と一致する幅 */
+.shop{display:grid;grid-template-columns:calc((100% - 20.8px)/3.94) minmax(0,1fr);gap:var(--s2)}
+.shop .shot{aspect-ratio:1}
+.shop .shot:first-child{grid-area:1/2/span 2;aspect-ratio:16/10}
+.shop .shot:last-child{aspect-ratio:800/670}
 /* 10枚の資料：表紙＋本文2枚。右列は、16:9を2枚積んだ高さ（間隔8px）が表紙と一致する幅 */
 .spread{display:grid;grid-template-columns:minmax(0,1fr) calc((100% - 22.2px)/3);gap:var(--s2)}
 .spread .shot:first-child{grid-row:span 2}
+/* 12枚の資料：下の4枚と同じ4列に、表紙を2列×2段、本文を4枚 */
+.deck12{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
+.deck12 .shot:first-child{grid-area:span 2/span 2;aspect-ratio:auto}
 /* 4枚の資料：全部を横一列に並べる */
 .strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s2)}
 .work h4{margin:var(--s3) 0 var(--s1);font:600 17px/1.4 var(--hub)}
@@ -73,7 +81,7 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:var(--a
 .work:hover h4 a{color:var(--accent);text-decoration-thickness:2px}
 .work h4 a:focus-visible{outline:0}
 .work:focus-within .text{outline:3px solid var(--accent);outline-offset:4px}
-.work p{font-size:14px;line-height:1.65;text-wrap:pretty;word-break:auto-phrase}
+.work p{max-width:64em;font-size:14px;line-height:1.65;text-wrap:pretty;word-break:auto-phrase}
 .work p[lang=en]{color:var(--soft);line-height:1.5;margin-top:var(--s1)}
 
 /* 以前からの作例 */
@@ -94,7 +102,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:var(--a
   .flag-note span{display:block}
   .kind{padding-top:64px}
   .row,.web-more,.web-lead.flip{grid-template-columns:minmax(0,1fr);gap:var(--s4)}
-  .strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip,.deck12{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .deck12 .shot:first-child{grid-row:auto;aspect-ratio:16/9}
+  /* 表紙の下に、箱と送料の計算を同じ高さで並べる。さらに狭い画面では1列にして、金額を読ませる */
+  .shop{grid-template-columns:minmax(0,1fr) minmax(0,1.194fr)}.shop .shot:first-child{grid-area:auto/span 2}
   .row + .row,.work + .row,.row + .work{margin-top:var(--s4)}
   /* スマホ版の画面は、見出しから客室までを正方形で見せる */
   .pair{grid-template-columns:minmax(0,1fr)}
@@ -109,5 +120,8 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline-color:var(--a
   .side{display:grid;grid-template-columns:132px minmax(0,1fr);gap:var(--s3);align-items:start}
   .side h4{margin-top:0}
   .three-d .side .shot{height:auto;aspect-ratio:.64}
+}
+@media(max-width:520px){
+  .shop{grid-template-columns:minmax(0,1fr)}.shop .shot:first-child{grid-area:auto}
 }
 @media(prefers-reduced-motion:reduce){.shot video{display:none}}
