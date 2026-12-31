@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>お問い合わせ｜千引機工株式会社</title>
+  <meta name="description" content="機械の移設、据付、保全のご相談と、採用や現場見学のお申し込みはこちらから。">
+  <!-- 公開するURLが決まったら、下の3行のURLを書き替えて、このコメントの囲みを外してください
+  <link rel="canonical" href="https://www.example.co.jp/contact.html">
+  <meta property="og:url" content="https://www.example.co.jp/contact.html">
+  <meta property="og:image" content="https://www.example.co.jp/assets/img/shift-sat.webp">
+  -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="お問い合わせ｜千引機工株式会社">
+  <meta property="og:description" content="機械の移設、据付、保全のご相談と、採用や現場見学のお申し込みはこちらから。">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+
+  <!-- ヘッダー（全ページ共通） -->
+  <header class="header">
+    <div class="header__in">
+      <a class="logo" href="./index.html" aria-label="千引機工 トップページ">
+        <svg viewBox="0 0 44 36" aria-hidden="true"><g fill="currentColor"><path d="M4 0h36v22H4z"/><g class="mark-roller"><circle cx="9" cy="29" r="6"/><circle fill="#fff" cx="9" cy="26" r="1.6"/></g><g class="mark-roller"><circle cx="22" cy="29" r="6"/><circle fill="#fff" cx="22" cy="26" r="1.6"/></g><g class="mark-roller"><circle cx="35" cy="29" r="6"/><circle fill="#fff" cx="35" cy="26" r="1.6"/></g></g></svg>
+        千引機工
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="menu-btn__text">メニュー</span><span class="menu-btn__bars" aria-hidden="true"></span></button>
+      <nav class="nav" id="nav" aria-label="メインメニュー">
+        <ul>
+          <li><a href="./company.html">会社案内</a></li>
+          <li><a href="./service.html">事業と実績</a></li>
+          <li><a href="./recruit.html">採用情報</a></li>
+        </ul>
+        <a class="btn" href="./contact.html" aria-current="page">お問い合わせ</a>
+        <p class="nav__tel"><a class="num" href="tel:0532000000">0532-00-0000</a><br>平日 8:00–17:30</p>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap inq">
+      <div class="inq__side">
+        <h1>お問い合わせ</h1>
+        <p>翌営業日までに、現場を知る社員が返信します。「任意」と書いていない項目は、必ずご記入ください。</p>
+        <div>
+          <h2>急ぎのとき</h2>
+          <p><a class="num" href="tel:0532000000">0532-00-0000</a><br>平日 8:00–17:30</p>
+        </div>
+        <div>
+          <h2>写真や図面があるとき</h2>
+          <p>返信のメールに添付してください。銘板の写真が1枚あると、質量と寸法を調べられます。</p>
+        </div>
+      </div>
+
+      <div>
+        <ol class="steps" aria-label="入力の進み具合">
+          <li aria-current="step">入力</li>
+          <li>確認</li>
+          <li>完了</li>
+        </ol>
+
+        <!-- 入力 -->
+        <div id="step-input" class="panel">
+          <form id="inquiry" novalidate>
+            <div class="form__sum" role="alert" hidden><strong></strong><ul></ul></div>
+            <fieldset class="field">
+              <legend>ご用件</legend>
+              <div class="kinds">
+                <label><input type="radio" name="kind" value="machine" checked>移設、据付</label>
+                <label><input type="radio" name="kind" value="keep">点検、修理</label>
+                <label><input type="radio" name="kind" value="recruit">採用、見学</label>
+                <label><input type="radio" name="kind" value="other">その他</label>
+              </div>
+            </fieldset>
+
+            <div data-for="machine keep other">
+              <div class="field">
+                <label for="company">会社名</label>
+                <input class="input" id="company" name="company" type="text" autocomplete="organization" aria-required="true" aria-describedby="company-msg">
+                <p class="msg" id="company-msg" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="pair">
+              <div class="field">
+                <label for="name">お名前</label>
+                <input class="input" id="name" name="name" type="text" autocomplete="name" aria-required="true" aria-describedby="name-msg">
+                <p class="msg" id="name-msg" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="kana">ふりがな</label>
+                <input class="input" id="kana" name="kana" type="text" aria-required="true" aria-describedby="kana-msg">
+                <p class="msg" id="kana-msg" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="pair">
+              <div class="field">
+                <label for="email">メールアドレス</label>
+                <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" aria-required="true" aria-describedby="email-msg">
+                <p class="msg" id="email-msg" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="tel">電話番号<span class="opt">任意</span></label>
+                <input class="input" id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="tel-msg">
+                <p class="msg" id="tel-msg" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <!-- ご用件が「移設、据付」「点検、修理」のときだけ表示 -->
+            <div class="extra" data-for="machine keep" hidden>
+              <div class="pair">
+                <div class="field">
+                  <label for="machine">機械の種類<span class="opt">任意</span></label>
+                  <input class="input" id="machine" name="machine" type="text">
+                </div>
+                <div class="field">
+                  <label for="mass">おおよその質量<span class="opt">任意</span></label>
+                  <select class="input" id="mass" name="mass">
+                    <option value="">選んでください</option>
+                    <option>5トン未満</option>
+                    <option>5〜20トン</option>
+                    <option>20〜60トン</option>
+                    <option>60〜120トン</option>
+                    <option>120トンを超える</option>
+                    <option>分からない</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="when">止められる時期<span class="opt">任意</span></label>
+                <input class="input" id="when" name="when" type="text">
+              </div>
+            </div>
+
+            <!-- ご用件が「採用、見学」のときだけ表示 -->
+            <div class="extra" data-for="recruit" hidden>
+              <div class="field">
+                <label for="job">希望の仕事<span class="opt">任意</span></label>
+                <select class="input" id="job" name="job">
+                  <option value="">選んでください</option>
+                  <option data-key="rigger">施工スタッフ</option>
+                  <option data-key="manager">施工管理</option>
+                  <option data-key="keeper">機械保全</option>
+                  <option data-key="visit">見学だけ申し込む</option>
+                </select>
+              </div>
+            </div>
+
+              <div class="field">
+                <label for="message">内容</label>
+                <textarea class="input" id="message" name="message" rows="6" aria-required="true" aria-describedby="message-msg"></textarea>
+                <p class="msg" id="message-msg" aria-live="polite"></p>
+              </div>
+            <div class="field">
+              <div class="agree">
+                <input type="checkbox" id="agree" name="agree" aria-required="true" aria-describedby="agree-msg">
+                <label for="agree"><a href="#privacy">個人情報の扱い</a>に同意する</label>
+              </div>
+              <p class="msg" id="agree-msg" aria-live="polite"></p>
+            </div>
+            <!-- 自動投稿よけ。人には見えません -->
+            <p class="hp" aria-hidden="true"><label>この欄は空のままにしてください<input name="website" tabindex="-1" autocomplete="off"></label></p>
+            <div class="form__act"><button class="btn" type="submit">入力内容を確認する<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></button></div>
+          </form>
+        </div>
+
+        <!-- 確認 -->
+        <div id="step-confirm" class="panel" hidden>
+          <h2 tabindex="-1">この内容で<wbr>よろしいですか</h2>
+          <table class="spec"><tbody></tbody></table>
+          <p class="notice" role="alert" data-fail hidden>送信できませんでした。通信の状態を確かめて、もう一度押してください。続くときは 0532-00-0000 へお電話ください。</p>
+          <div class="form__act">
+            <button class="btn btn--line" type="button" data-back>入力に戻って直す</button>
+            <button class="btn" type="button" data-send>この内容で送信する</button>
+          </div>
+        </div>
+
+        <!-- 完了 -->
+        <div id="step-done" class="panel" hidden>
+          <h2 tabindex="-1">お問い合わせを<wbr>受け付けました</h2>
+          <p>翌営業日までに、ご記入のメールアドレスへ返信します。3日たっても届かないときは、迷惑メールの振り分けをご確認のうえ、お電話ください。</p>
+          <!-- app.js の formEndpoint を設定すると、次の案内は表示されなくなります -->
+          <p class="notice" data-demo>制作見本のため、入力した内容はどこにも送信も保存もされていません。</p>
+          <div class="form__act"><a class="btn btn--line" href="./index.html">トップページへ戻る</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section on-field" id="privacy">
+      <div class="wrap privacy">
+        <div>
+          <h2>個人情報の扱い</h2>
+          <p>お問い合わせでお預かりする情報について、要点をまとめています。</p>
+        </div>
+        <!-- 公開する前に、自社の運用に合わせて書き直し、必要に応じて専門家の確認を受けてください -->
+        <table class="spec"><tbody>
+          <tr><th scope="row">お預かりするもの</th><td>会社名、お名前、ふりがな、メールアドレス、電話番号、機械や希望の仕事についての項目、ご相談の内容</td></tr>
+          <tr><th scope="row">使いみち</th><td>ご相談への回答、見積もり、採用の選考と連絡。ほかの目的には使いません</td></tr>
+          <tr><th scope="row">第三者への提供</th><td>法令に基づく場合を除き、ご本人の同意なく第三者へ渡しません</td></tr>
+          <tr><th scope="row">委託</th><td>メールの配信と保管を外部の事業者に委託し、当社が監督します</td></tr>
+          <tr><th scope="row">保管する期間</th><td>最後のやり取りから3年。採用に至らなかった方の情報は、選考の終了から6か月で消去します</td></tr>
+          <tr><th scope="row">開示、訂正、削除</th><td>ご本人からの求めには、確認のうえ2週間以内に対応します</td></tr>
+          <tr><th scope="row">窓口</th><td>千引機工株式会社 総務部 個人情報担当<br>愛知県豊橋市千引町1番地 電話 0532-00-0000</td></tr>
+        </tbody></table>
+      </div>
+    </section>
+  </main>
+
+  <!-- フッター（全ページ共通） -->
+  <footer class="footer on-ink">
+    <div class="wrap">
+      <div class="footer__top">
+        <div>
+          <a class="logo" href="./index.html" aria-label="千引機工 トップページ">
+            <svg viewBox="0 0 44 36" aria-hidden="true"><g fill="currentColor"><path d="M4 0h36v22H4z"/><g class="mark-roller"><circle cx="9" cy="29" r="6"/><circle class="mark-cut" cx="9" cy="26" r="1.6"/></g><g class="mark-roller"><circle cx="22" cy="29" r="6"/><circle class="mark-cut" cx="22" cy="26" r="1.6"/></g><g class="mark-roller"><circle cx="35" cy="29" r="6"/><circle class="mark-cut" cx="35" cy="26" r="1.6"/></g></g></svg>
+            千引機工
+          </a>
+          <address class="small">千引機工株式会社<br>愛知県豊橋市千引町1番地<br>電話 <a href="tel:0532000000">0532-00-0000</a>（平日 8:00–17:30）</address>
+        </div>
+        <ul class="footer__nav">
+          <li><a href="./company.html">会社案内</a></li>
+          <li><a href="./company.html#access">拠点とアクセス</a></li>
+          <li><a href="./service.html">事業と実績</a></li>
+          <li><a href="./recruit.html#jobs">募集要項</a></li>
+          <li><a href="./recruit.html">採用情報</a></li>
+          <li><a href="./contact.html#privacy">個人情報の扱い</a></li>
+          <li><a href="./contact.html">お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div class="footer__end small muted">
+        <!-- 自社サイトとして公開するときは、次の1行を削除してください -->
+        <p>このサイトは制作見本です。会社、人物、実績はすべて架空のものです。</p>
+        <p>© 2027 千引機工株式会社</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

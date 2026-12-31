@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>事業と実績｜千引機工株式会社</title>
+  <meta name="description" content="産業機械の移設、据付、搬出、保全。止めた時間の予定と実績、相談から引き渡しまでの流れをご覧いただけます。">
+  <!-- 公開するURLが決まったら、下の3行のURLを書き替えて、このコメントの囲みを外してください
+  <link rel="canonical" href="https://www.example.co.jp/service.html">
+  <meta property="og:url" content="https://www.example.co.jp/service.html">
+  <meta property="og:image" content="https://www.example.co.jp/assets/img/shift-sat.webp">
+  -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="事業と実績｜千引機工株式会社">
+  <meta property="og:description" content="産業機械の移設、据付、搬出、保全。止めた時間の予定と実績、相談から引き渡しまでの流れをご覧いただけます。">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+
+  <!-- ヘッダー（全ページ共通） -->
+  <header class="header">
+    <div class="header__in">
+      <a class="logo" href="./index.html" aria-label="千引機工 トップページ">
+        <svg viewBox="0 0 44 36" aria-hidden="true"><g fill="currentColor"><path d="M4 0h36v22H4z"/><g class="mark-roller"><circle cx="9" cy="29" r="6"/><circle fill="#fff" cx="9" cy="26" r="1.6"/></g><g class="mark-roller"><circle cx="22" cy="29" r="6"/><circle fill="#fff" cx="22" cy="26" r="1.6"/></g><g class="mark-roller"><circle cx="35" cy="29" r="6"/><circle fill="#fff" cx="35" cy="26" r="1.6"/></g></g></svg>
+        千引機工
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="menu-btn__text">メニュー</span><span class="menu-btn__bars" aria-hidden="true"></span></button>
+      <nav class="nav" id="nav" aria-label="メインメニュー">
+        <ul>
+          <li><a href="./company.html">会社案内</a></li>
+          <li><a href="./service.html" aria-current="page">事業と実績</a></li>
+          <li><a href="./recruit.html">採用情報</a></li>
+        </ul>
+        <a class="btn" href="./contact.html">お問い合わせ</a>
+        <p class="nav__tel"><a class="num" href="tel:0532000000">0532-00-0000</a><br>平日 8:00–17:30</p>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="svc-head on-field">
+      <div class="svc-head__text">
+        <h1>動かす。据える。<br>運び出す。保つ。</h1>
+        <p class="lead">重い機械にまつわる4つの仕事を、自社の社員と機材で請けています。気になる仕事を選ぶと、説明と実績を絞り込めます。</p>
+      </div>
+      <img src="./assets/img/level.webp" width="1800" height="1200" alt="プレス機のベッドに置いた精密水準器。気泡が中央で止まっている">
+    </section>
+
+    <!-- 絞り込み。ボタンの data-filter と、下の項目の data-kind が対応します -->
+    <div class="tabs">
+      <div class="wrap tabs__in" role="group" aria-label="仕事の種類で絞り込む">
+        <button type="button" data-filter="all" aria-pressed="true">すべて<span class="num" aria-hidden="true"></span></button>
+        <button type="button" data-filter="move" aria-pressed="false">移設<span class="num" aria-hidden="true"></span></button>
+        <button type="button" data-filter="set" aria-pressed="false">据付<span class="num" aria-hidden="true"></span></button>
+        <button type="button" data-filter="out" aria-pressed="false">搬出<span class="num" aria-hidden="true"></span></button>
+        <button type="button" data-filter="keep" aria-pressed="false">保全<span class="num" aria-hidden="true"></span></button>
+      </div>
+    </div>
+
+    <section class="section" aria-label="事業の内容">
+      <ul class="wrap svc">
+        <li data-kind="move">
+          <h2>移設</h2>
+          <div>
+            <p class="lead">同じ敷地の別の棟へ、または別の工場へ、動いている機械を移します。切り離しから試運転までを1社で請けるので、業者どうしの待ち時間が出ません。</p>
+            <dl class="svc__facts">
+              <div><dt>止める時間のめやす</dt><dd>週末の62時間</dd></div>
+              <div><dt>対応できる質量</dt><dd>120トンまで</dd></div>
+              <div><dt>請ける範囲</dt><dd>切り離し、輸送、基礎、据付、配管と電気の接続、試運転</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li data-kind="set">
+          <h2>据付</h2>
+          <div>
+            <p class="lead">メーカーから届いた機械を開口から運び込み、水平と位置を合わせます。基礎の設計から相談いただけます。</p>
+            <dl class="svc__facts">
+              <div><dt>止める時間のめやす</dt><dd>24〜48時間</dd></div>
+              <div><dt>対応できる質量</dt><dd>90トンまで</dd></div>
+              <div><dt>請ける範囲</dt><dd>搬入経路の計画、開口と養生、基礎工事、芯出し、固定</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li data-kind="out">
+          <h2>搬出</h2>
+          <div>
+            <p class="lead">使わなくなった機械を解体して運び出し、床を平らに戻します。中古として売る場合は、組み直せる形で外します。</p>
+            <dl class="svc__facts">
+              <div><dt>止める時間のめやす</dt><dd>36〜60時間</dd></div>
+              <div><dt>対応できる質量</dt><dd>120トンまで</dd></div>
+              <div><dt>請ける範囲</dt><dd>アスベストの事前調査、解体、搬出、基礎の撤去、床の補修</dd></div>
+            </dl>
+          </div>
+        </li>
+        <li data-kind="keep">
+          <h2>保全</h2>
+          <div>
+            <p class="lead">年に一度の停止に合わせて、消耗部品の交換と水平の測定をまとめて行います。他社が据えた機械も見ます。</p>
+            <dl class="svc__facts">
+              <div><dt>止める時間のめやす</dt><dd>12〜44時間</dd></div>
+              <div><dt>対応できる質量</dt><dd>制限なし</dd></div>
+              <div><dt>請ける範囲</dt><dd>分解点検、部品交換、水平測定、点検記録の作成</dd></div>
+            </dl>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 実績。--from は金曜18時からの経過時間、--plan は予定、--real は実績（いずれも時間） -->
+    <section class="section on-ink log" id="cases">
+      <div class="wrap">
+        <div class="log__head">
+          <h2>約束した時間と、<wbr>かかった時間</h2>
+          <div>
+            <p>週末に行った最近の仕事です。遅れたものも載せています。開くと、難しかった点とやり方を読めます。</p>
+            <ul class="key"><li><i></i>予定した時間</li><li><i class="key__real"></i>かかった時間</li></ul>
+            <p class="sr" role="status">実績を<span data-count></span>表示しています</p>
+          </div>
+        </div>
+        <div class="log__scale"><div class="axis band-axis num" aria-hidden="true"><span style="--at:0">金<i> 18:00</i></span><span style="--at:6">土</span><span style="--at:30">日</span><span style="--at:54">月</span><span>8:00</span></div></div>
+        <details class="fold" data-kind="move" data-grow>
+          <summary>
+            <div class="log__name"><strong>800トンプレスを隣の棟へ移設</strong><span class="small muted">移設、自動車部品、96トン</span></div>
+            <div class="log__chart">
+              <div class="band" aria-hidden="true"><span class="band__plan" style="--from:0;--plan:62"></span><span class="band__real" style="--from:0;--real:59"></span></div>
+              <div class="log__time"><span>停止 金曜 18:00</span><span>予定 <span class="num">62</span>時間</span><span>実績 <span class="num">59</span>時間</span><span>引き渡し 月曜 5:00</span></div>
+            </div>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+          </summary>
+          <dl class="log__more">
+            <div><dt>難しかった点</dt><dd>建屋の間に高さ3.8メートルの配管橋があり、立てたままでは通れない。</dd></div>
+            <div><dt>やり方</dt><dd>上部のクラウンを外して2分割にし、配管橋の下を抜けてから組み直した。</dd></div>
+            <div><dt>結果</dt><dd>月曜の朝礼までに試し打ちを終え、1便目の出荷に間に合った。</dd></div>
+          </dl>
+        </details>
+        <details class="fold" data-kind="move" data-grow>
+          <summary>
+            <div class="log__name"><strong>充填ライン14台をまとめて移設</strong><span class="small muted">移設、食品、22トン</span></div>
+            <div class="log__chart">
+              <div class="band" aria-hidden="true"><span class="band__plan" style="--from:2;--plan:48"></span><span class="band__real" style="--from:2;--real:46"></span></div>
+              <div class="log__time"><span>停止 金曜 20:00</span><span>予定 <span class="num">48</span>時間</span><span>実績 <span class="num">46</span>時間</span><span>引き渡し 日曜 18:00</span></div>
+            </div>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+          </summary>
+          <dl class="log__more">
+            <div><dt>難しかった点</dt><dd>止められるのは土日だけ。洗浄と殺菌に、最後の10時間が必要。</dd></div>
+            <div><dt>やり方</dt><dd>14台を4つの組に分け、床の印に合わせて順に並べた。配管は事前に新しい側へ作り付けた。</dd></div>
+            <div><dt>結果</dt><dd>日曜18時に洗浄の担当へ引き渡し、月曜の製造は予定どおり。</dd></div>
+          </dl>
+        </details>
+        <details class="fold" data-kind="set" data-grow>
+          <summary>
+            <div class="log__name"><strong>門形マシニングセンタを新棟に据付</strong><span class="small muted">据付、工作機械、64トン</span></div>
+            <div class="log__chart">
+              <div class="band" aria-hidden="true"><span class="band__plan" style="--from:12;--plan:46"></span><span class="band__real" style="--from:12;--real:43"></span></div>
+              <div class="log__time"><span>停止 土曜 6:00</span><span>予定 <span class="num">46</span>時間</span><span>実績 <span class="num">43</span>時間</span><span>引き渡し 月曜 1:00</span></div>
+            </div>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+          </summary>
+          <dl class="log__more">
+            <div><dt>難しかった点</dt><dd>長さ14メートルのベッドを、0.02mm/m以内の水平に収める。</dd></div>
+            <div><dt>やり方</dt><dd>28か所のくさびを4人で同時に調整し、床が冷える夜に最後の測定をした。</dd></div>
+            <div><dt>結果</dt><dd>全長での水平は0.014mm/m。3か月後の再測定でも範囲内だった。</dd></div>
+          </dl>
+        </details>
+        <details class="fold" data-kind="set" data-grow>
+          <summary>
+            <div class="log__name"><strong>凍結乾燥機をクリーンルームへ搬入</strong><span class="small muted">据付、医薬品、18トン</span></div>
+            <div class="log__chart">
+              <div class="band" aria-hidden="true"><span class="band__plan" style="--from:14;--plan:34"></span><span class="band__real" style="--from:14;--real:33"></span></div>
+              <div class="log__time"><span>停止 土曜 8:00</span><span>予定 <span class="num">34</span>時間</span><span>実績 <span class="num">33</span>時間</span><span>引き渡し 日曜 17:00</span></div>
+            </div>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+          </summary>
+          <dl class="log__more">
+            <div><dt>難しかった点</dt><dd>天井をはがさずに、高さ2.9メートルの開口から入れる。</dd></div>
+            <div><dt>やり方</dt><dd>機体を寝かせて通し、室内で起こす専用の架台を作った。</dd></div>
+            <div><dt>結果</dt><dd>清浄度の再検査は1回で合格。壁と床の補修は不要だった。</dd></div>
+          </dl>
+        </details>
+        <details class="fold" data-kind="out" data-grow>
+          <summary>
+            <div class="log__name"><strong>圧延機を解体して搬出</strong><span class="small muted">搬出、鉄鋼、120トン</span></div>
+            <div class="log__chart">
+              <div class="band" aria-hidden="true"><span class="band__plan" style="--from:0;--plan:60"></span><span class="band__real" style="--from:0;--real:60"></span></div>
+              <div class="log__time"><span>停止 金曜 18:00</span><span>予定 <span class="num">60</span>時間</span><span>実績 <span class="num">60</span>時間</span><span>引き渡し 月曜 6:00</span></div>
+            </div>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+          </summary>
+          <dl class="log__more">
+            <div><dt>難しかった点</dt><dd>隣のラインは動いたまま。火花も粉じんも出せない。</dd></div>
+            <div><dt>やり方</dt><dd>溶断を使わず、ボルトの加熱と油圧で外して18個に分けた。</dd></div>
+            <div><dt>結果</dt><dd>隣のラインを一度も止めずに、更地の状態で引き渡した。</dd></div>
+          </dl>
+        </details>
+        <details class="fold is-late" data-kind="out" data-grow>
+          <summary>
+            <div class="log__name"><strong>蒸気ボイラの撤去</strong><span class="small muted">搬出、製紙、38トン</span></div>
+            <div class="log__chart">
+              <div class="band" aria-hidden="true"><span class="band__plan" style="--from:6;--plan:36"></span><span class="band__real" style="--from:6;--real:40"></span></div>
+              <div class="log__time"><span>停止 土曜 0:00</span><span>予定 <span class="num">36</span>時間</span><span>実績 <span class="num">40</span>時間</span><span>引き渡し 日曜 16:00</span></div>
+            </div>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+          </summary>
+          <dl class="log__more">
+            <div><dt>難しかった点</dt><dd>50年前の図面しかなく、床下の様子が分からない。</dd></div>
+            <div><dt>やり方</dt><dd>床を開けたところ、図面にない配管が見つかった。調べて切り回すあいだ、作業を止めた。</dd></div>
+            <div><dt>結果</dt><dd>予定より4時間遅れて引き渡し。以後、築30年を超える建屋では床下の探査を先に行う。</dd></div>
+          </dl>
+        </details>
+        <details class="fold" data-kind="keep" data-grow>
+          <summary>
+            <div class="log__name"><strong>循環ポンプ12台の一斉分解点検</strong><span class="small muted">保全、化学、29トン</span></div>
+            <div class="log__chart">
+              <div class="band" aria-hidden="true"><span class="band__plan" style="--from:3;--plan:44"></span><span class="band__real" style="--from:3;--real:41"></span></div>
+              <div class="log__time"><span>停止 金曜 21:00</span><span>予定 <span class="num">44</span>時間</span><span>実績 <span class="num">41</span>時間</span><span>引き渡し 日曜 14:00</span></div>
+            </div>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+          </summary>
+          <dl class="log__more">
+            <div><dt>難しかった点</dt><dd>年に一度の停止に、12台分の軸受とシールの交換を収める。</dd></div>
+            <div><dt>やり方</dt><dd>予備機を3台用意し、外した順に工場で組み直して戻した。</dd></div>
+            <div><dt>結果</dt><dd>翌年の停止まで、漏れによる緊急停止はなかった。</dd></div>
+          </dl>
+        </details>
+        <details class="fold" data-kind="keep" data-grow>
+          <summary>
+            <div class="log__name"><strong>輪転機の水平の取り直し</strong><span class="small muted">保全、印刷、52トン</span></div>
+            <div class="log__chart">
+              <div class="band" aria-hidden="true"><span class="band__plan" style="--from:15;--plan:22"></span><span class="band__real" style="--from:15;--real:19"></span></div>
+              <div class="log__time"><span>停止 土曜 9:00</span><span>予定 <span class="num">22</span>時間</span><span>実績 <span class="num">19</span>時間</span><span>引き渡し 日曜 4:00</span></div>
+            </div>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>
+          </summary>
+          <dl class="log__more">
+            <div><dt>難しかった点</dt><dd>地震のあと、色ずれが直らない。</dd></div>
+            <div><dt>やり方</dt><dd>基礎の沈みを測り、6メートル間で1.8ミリの傾きを直した。</dd></div>
+            <div><dt>結果</dt><dd>色ずれによる刷り直しが止まった。</dd></div>
+          </dl>
+        </details>
+      </div>
+    </section>
+
+    <section class="section plan">
+      <div class="wrap">
+        <h2>62時間のために、<wbr>12週間かけて<wbr>支度します。</h2>
+        <ol class="plan__grid">
+          <li>
+            <p class="plan__when num">12<small>週前</small></p>
+            <h3>相談</h3>
+            <p class="small">機械の種類、質量、止められる日を伺います。</p>
+            <p class="small plan__you"><strong>お客様へのお願い</strong><br>写真と、あれば図面をお送りください。</p>
+          </li>
+          <li>
+            <p class="plan__when num">10<small>週前</small></p>
+            <h3>現地調査</h3>
+            <p class="small">経路、床の強さ、天井の高さを測ります。</p>
+            <p class="small plan__you"><strong>お客様へのお願い</strong><br>半日ほど、案内の方をお願いします。</p>
+          </li>
+          <li>
+            <p class="plan__when num">8<small>週前</small></p>
+            <h3>計画と見積もり</h3>
+            <p class="small">1時間きざみの工程表と金額を出します。</p>
+            <p class="small plan__you"><strong>お客様へのお願い</strong><br>引き渡しの時刻を一緒に決めます。</p>
+          </li>
+          <li>
+            <p class="plan__when num">4<small>週前</small></p>
+            <h3>事前の工事</h3>
+            <p class="small">新しい基礎と配管を、稼働中に作ります。</p>
+            <p class="small plan__you"><strong>お客様へのお願い</strong><br>通路の一部を仕切らせてください。</p>
+          </li>
+          <li class="is-day">
+            <p class="plan__when num">62<small>時間</small></p>
+            <h3>移設の当日</h3>
+            <p class="small">金曜の夜から月曜の朝まで、2班で進めます。</p>
+            <p class="small plan__you"><strong>お客様へのお願い</strong><br>電話に出られる方を1名決めてください。</p>
+          </li>
+          <li>
+            <p class="plan__when num">1<small>か月後</small></p>
+            <h3>水平の再測定</h3>
+            <p class="small">基礎になじんだあとの水平を測り直します。</p>
+            <p class="small plan__you"><strong>お客様へのお願い</strong><br>30分ほど機械を止めてください。</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section on-field">
+      <div class="wrap ask">
+        <h2>動かせるかどうかの<wbr>確認だけでも、<wbr>どうぞ。</h2>
+        <div>
+          <p class="lead">現地調査と見積もりは無料です。他社で断られた機械や、図面が残っていない機械も一度見せてください。</p>
+          <div class="ask__act"><a class="btn" href="./contact.html?type=machine">移設の相談をする<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- フッター（全ページ共通） -->
+  <footer class="footer on-ink">
+    <div class="wrap">
+      <div class="footer__top">
+        <div>
+          <a class="logo" href="./index.html" aria-label="千引機工 トップページ">
+            <svg viewBox="0 0 44 36" aria-hidden="true"><g fill="currentColor"><path d="M4 0h36v22H4z"/><g class="mark-roller"><circle cx="9" cy="29" r="6"/><circle class="mark-cut" cx="9" cy="26" r="1.6"/></g><g class="mark-roller"><circle cx="22" cy="29" r="6"/><circle class="mark-cut" cx="22" cy="26" r="1.6"/></g><g class="mark-roller"><circle cx="35" cy="29" r="6"/><circle class="mark-cut" cx="35" cy="26" r="1.6"/></g></g></svg>
+            千引機工
+          </a>
+          <address class="small">千引機工株式会社<br>愛知県豊橋市千引町1番地<br>電話 <a href="tel:0532000000">0532-00-0000</a>（平日 8:00–17:30）</address>
+        </div>
+        <ul class="footer__nav">
+          <li><a href="./company.html">会社案内</a></li>
+          <li><a href="./company.html#access">拠点とアクセス</a></li>
+          <li><a href="./service.html">事業と実績</a></li>
+          <li><a href="./recruit.html#jobs">募集要項</a></li>
+          <li><a href="./recruit.html">採用情報</a></li>
+          <li><a href="./contact.html#privacy">個人情報の扱い</a></li>
+          <li><a href="./contact.html">お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div class="footer__end small muted">
+        <!-- 自社サイトとして公開するときは、次の1行を削除してください -->
+        <p>このサイトは制作見本です。会社、人物、実績はすべて架空のものです。</p>
+        <p>© 2027 千引機工株式会社</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

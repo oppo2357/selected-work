@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>千引機工株式会社｜工場の機械の移設と据付</title>
+  <meta name="description" content="工場の重い機械を、週末の62時間で動かします。移設、据付、搬出、保全。愛知県豊橋市の千引機工です。">
+  <!-- 公開するURLが決まったら、下の3行のURLを書き替えて、このコメントの囲みを外してください
+  <link rel="canonical" href="https://www.example.co.jp/index.html">
+  <meta property="og:url" content="https://www.example.co.jp/index.html">
+  <meta property="og:image" content="https://www.example.co.jp/assets/img/shift-sat.webp">
+  -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="千引機工株式会社｜工場の機械の移設と据付">
+  <meta property="og:description" content="工場の重い機械を、週末の62時間で動かします。移設、据付、搬出、保全。愛知県豊橋市の千引機工です。">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+
+  <!-- ヘッダー（全ページ共通） -->
+  <header class="header">
+    <div class="header__in">
+      <a class="logo" href="./index.html" aria-label="千引機工 トップページ">
+        <svg viewBox="0 0 44 36" aria-hidden="true"><g fill="currentColor"><path d="M4 0h36v22H4z"/><g class="mark-roller"><circle cx="9" cy="29" r="6"/><circle fill="#fff" cx="9" cy="26" r="1.6"/></g><g class="mark-roller"><circle cx="22" cy="29" r="6"/><circle fill="#fff" cx="22" cy="26" r="1.6"/></g><g class="mark-roller"><circle cx="35" cy="29" r="6"/><circle fill="#fff" cx="35" cy="26" r="1.6"/></g></g></svg>
+        千引機工
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav"><span class="menu-btn__text">メニュー</span><span class="menu-btn__bars" aria-hidden="true"></span></button>
+      <nav class="nav" id="nav" aria-label="メインメニュー">
+        <ul>
+          <li><a href="./company.html">会社案内</a></li>
+          <li><a href="./service.html">事業と実績</a></li>
+          <li><a href="./recruit.html">採用情報</a></li>
+        </ul>
+        <a class="btn" href="./contact.html">お問い合わせ</a>
+        <p class="nav__tel"><a class="num" href="tel:0532000000">0532-00-0000</a><br>平日 8:00–17:30</p>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 導入。写真は同じ場所から撮った3枚で、帯のつまみと連動します -->
+    <section class="hero">
+      <div class="wrap hero__head">
+        <h1>金曜の夜に止めて、<br>月曜の朝に動かす。</h1>
+        <div class="hero__side">
+          <p>工場の重い機械を、週末の62時間で移します。最大120トン、全国の工場へ伺います。</p>
+          <a class="btn" href="./contact.html?type=machine">移設の相談をする<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="shift" data-shift>
+        <div class="wrap">
+          <div class="shift__now">
+            <p class="shift__clock"><b data-day>金曜</b><span class="num" data-time>18:00</span></p>
+            <p class="shift__task" data-task>ラインを止め、電源と油圧を切り離す</p>
+            <button class="shift__play" type="button"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1l11 6-11 6z"/></svg><span>はじめから見る</span></button>
+          </div>
+          <div class="track">
+            <input type="range" min="0" max="62" step="0.1" value="0" aria-label="金曜18時から月曜8時までの作業をたどる">
+            <div class="track__band" aria-hidden="true"></div>
+            <div class="track__block"><svg viewBox="0 0 44 36" aria-hidden="true"><g fill="currentColor"><path d="M4 0h36v22H4z"/><g class="mark-roller"><circle cx="9" cy="29" r="6"/><circle fill="#fff" cx="9" cy="26" r="1.6"/></g><g class="mark-roller"><circle cx="22" cy="29" r="6"/><circle fill="#fff" cx="22" cy="26" r="1.6"/></g><g class="mark-roller"><circle cx="35" cy="29" r="6"/><circle fill="#fff" cx="35" cy="26" r="1.6"/></g></g></svg></div>
+            <div class="axis num" aria-hidden="true"><span style="--at:0">金 18:00</span><span style="--at:18">土</span><span style="--at:42">日</span><span>月 8:00</span></div>
+          </div>
+        </div>
+        <div class="shift__stage">
+          <img class="is-on" data-photo="1" fetchpriority="high" src="./assets/img/shift-fri.webp" srcset="./assets/img/shift-fri-sp.webp 1600w, ./assets/img/shift-fri.webp 2560w" sizes="(max-width: 640px) 224vw, 100vw" width="2560" height="1280" alt="夕方の工場。左に高さ5メートルのプレス機、右に新しい基礎">
+          <img data-photo="2" src="./assets/img/shift-sat.webp" srcset="./assets/img/shift-sat-sp.webp 1600w, ./assets/img/shift-sat.webp 2560w" sizes="(max-width: 640px) 224vw, 100vw" width="2560" height="1280" alt="夜の工場。レールに載ったプレス機を、5人の作業員が横に引いている">
+          <img data-photo="3" src="./assets/img/shift-mon.webp" srcset="./assets/img/shift-mon-sp.webp 1600w, ./assets/img/shift-mon.webp 2560w" sizes="(max-width: 640px) 224vw, 100vw" width="2560" height="1280" alt="朝の工場。右の基礎に据え付けられたプレス機の前で、担当者が操作盤に触れている">
+        </div>
+      </div>
+    </section>
+
+    <!-- 考え方と数字 -->
+    <section class="section">
+      <div class="wrap creed">
+        <h2>止まっている時間を、<wbr>いちばん<wbr>重い荷物だと<wbr>考えています。</h2>
+        <div class="creed__text">
+          <p>2025年度は<span class="num">94</span>件の作業を請け、<span class="num">93</span>件を約束の時刻までに引き渡しました。遅れた1件は、図面にない配管が床下から見つかり、4時間延びたものです。</p>
+          <p>いちばん重かったのは<span class="num">120</span>トンの圧延機。いちばん短かったのは、輪転機の水平を取り直した<span class="num">19</span>時間でした。</p>
+          <a class="more" href="./company.html">会社案内を見る<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 事業 -->
+    <section class="section on-field fields">
+      <div class="wrap">
+        <h2>4つの仕事</h2>
+        <ul>
+          <li><a href="./service.html#move">
+            <strong>移設</strong>
+            <span>動いているラインの機械を、別の場所へ動かします。</span>
+            <span class="fields__spec"><span class="num">120</span><small>トンまで</small></span>
+            <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg>
+          </a></li>
+          <li><a href="./service.html#set">
+            <strong>据付</strong>
+            <span>新しい機械を運び込み、水平を合わせて動かせる状態にします。</span>
+            <span class="fields__spec"><span class="num">0.02</span><small>mm/mの水平</small></span>
+            <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg>
+          </a></li>
+          <li><a href="./service.html#out">
+            <strong>搬出</strong>
+            <span>役目を終えた機械を解体し、床を元に戻します。</span>
+            <span class="fields__spec"><span class="num">2.9</span><small>mの開口から</small></span>
+            <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg>
+          </a></li>
+          <li><a href="./service.html#keep">
+            <strong>保全</strong>
+            <span>据えた機械を年に一度止めて、部品と水平を点検します。</span>
+            <span class="fields__spec"><span class="num">340</span><small>台を担当</small></span>
+            <svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 実績 -->
+    <section class="section pick">
+      <div class="wrap">
+        <h2>約束した時間と、<wbr>かかった時間</h2>
+        <div class="pick__main">
+          <img src="./assets/img/shift-sat.webp" width="2560" height="1280" loading="lazy" alt="夜の工場で、レールに載せたプレス機を横に引く作業">
+          <div>
+            <h3>800トンプレスを隣の棟へ移設</h3>
+            <p>建屋の間に高さ3.8メートルの配管橋があり、立てたままでは通れない。上部のクラウンを外して2分割にし、配管橋の下を抜けてから組み直した。</p>
+            <dl class="pick__facts">
+              <div><dt>質量</dt><dd class="num">96<small>トン</small></dd></div>
+              <div><dt>予定</dt><dd class="num">62<small>時間</small></dd></div>
+              <div><dt>実績</dt><dd class="num">59<small>時間</small></dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="pick__rows">
+          <div class="pick__axis"><div class="axis band-axis num" aria-hidden="true"><span style="--at:0">金<i> 18:00</i></span><span style="--at:6">土</span><span style="--at:30">日</span><span style="--at:54">月</span><span>8:00</span></div></div>
+          <ul>
+            <li class="pick__row" data-grow>
+              <div><h3>充填ライン14台をまとめて移設</h3><p class="small muted">食品、質量22トン、予定48時間に対して46時間</p></div>
+              <div class="band" aria-hidden="true"><span class="band__plan" style="--from:2;--plan:48"></span><span class="band__real" style="--from:2;--real:46"></span></div>
+            </li>
+            <li class="pick__row" data-grow>
+              <div><h3>凍結乾燥機をクリーンルームへ搬入</h3><p class="small muted">医薬品、質量18トン、予定34時間に対して33時間</p></div>
+              <div class="band" aria-hidden="true"><span class="band__plan" style="--from:14;--plan:34"></span><span class="band__real" style="--from:14;--real:33"></span></div>
+            </li>
+            <li class="pick__row" data-grow>
+              <div><h3>蒸気ボイラの撤去</h3><p class="small muted">製紙、質量38トン、予定36時間に対して40時間</p></div>
+              <div class="band" aria-hidden="true"><span class="band__plan" style="--from:6;--plan:36"></span><span class="band__real" style="--from:6;--real:40"></span></div>
+            </li>
+          </ul>
+          <div class="pick__foot">
+            <ul class="key"><li><i></i>予定した時間</li><li><i class="key__real"></i>かかった時間</li></ul>
+            <a class="more" href="./service.html#cases">8件の実績を見る<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- お知らせ。details を1つ増やすと1件増えます -->
+    <section class="section on-pale">
+      <div class="wrap news">
+        <h2>お知らせ</h2>
+        <div>
+          <details class="fold">
+            <summary><time class="num" datetime="2026-12-18">2026.12.18</time><strong>年末年始の受付について</strong><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <div><p>12月30日（水）から1月4日（月）まで、電話の受付を休みます。この期間に作業中のお客様は、お渡ししている当直の番号へご連絡ください。</p></div>
+          </details>
+          <details class="fold">
+            <summary><time class="num" datetime="2026-11-30">2026.11.30</time><strong>北九州営業所の機材置き場を広げました</strong><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <div><p>200トン級の油圧ジャッキ一式を北九州にも置きました。九州と山口県の現場は、豊橋からの輸送を待たずに着工できます。</p></div>
+          </details>
+          <details class="fold">
+            <summary><time class="num" datetime="2026-10-05">2026.10.05</time><strong>床下探査を標準の調査に加えました</strong><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <div><p>築30年を超える建屋では、現地調査の際に床下の配管と空洞を調べます。追加の費用はいただきません。</p></div>
+          </details>
+          <details class="fold">
+            <summary><time class="num" datetime="2026-09-01">2026.09.01</time><strong>現場見学会を毎月開いています</strong><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary>
+            <div><p>入社を考えている方に、機材センターと実際の現場をご案内しています。申し込みは、お問い合わせのページで「採用、見学」を選んでください。</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 採用 -->
+    <section class="join on-ink">
+      <img src="./assets/img/crew.webp" srcset="./assets/img/crew-sp.webp 1400w, ./assets/img/crew.webp 2304w" sizes="(max-width: 640px) 140vw, 100vw" width="2304" height="1296" loading="lazy" alt="緑の作業着を着た3人の社員。左から施工スタッフ、施工管理、機械保全の担当">
+      <div class="wrap join__in">
+        <h2>この3人と<wbr>同じ現場に立つ人を<wbr>探しています。</h2>
+        <div>
+          <p>前の仕事は、カフェの店員、とび職、家電の修理でした。資格は入社してから、会社の費用で取ります。</p>
+          <a class="btn btn--line" href="./recruit.html">採用情報を見る<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 相談 -->
+    <section class="section on-field">
+      <div class="wrap ask">
+        <div>
+          <h2>相談のときに、<wbr>教えてほしいこと</h2>
+          <div class="ask__act">
+            <a class="btn" href="./contact.html?type=machine">移設の相談をする<svg class="arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a>
+            <p class="ask__tel"><a class="num" href="tel:0532000000">0532-00-0000</a><br>平日 8:00–17:30</p>
+          </div>
+        </div>
+        <dl>
+          <div><dt>機械の種類</dt><dd>型式が分からなければ、銘板の写真で十分です。</dd></div>
+          <div><dt>おおよその質量</dt><dd>不明なら、縦、横、高さから見積もります。</dd></div>
+          <div><dt>止められる日</dt><dd>連休や定期点検の予定が決まっていれば、それに合わせて計画します。</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <!-- フッター（全ページ共通） -->
+  <footer class="footer on-ink">
+    <div class="wrap">
+      <div class="footer__top">
+        <div>
+          <a class="logo" href="./index.html" aria-label="千引機工 トップページ">
+            <svg viewBox="0 0 44 36" aria-hidden="true"><g fill="currentColor"><path d="M4 0h36v22H4z"/><g class="mark-roller"><circle cx="9" cy="29" r="6"/><circle class="mark-cut" cx="9" cy="26" r="1.6"/></g><g class="mark-roller"><circle cx="22" cy="29" r="6"/><circle class="mark-cut" cx="22" cy="26" r="1.6"/></g><g class="mark-roller"><circle cx="35" cy="29" r="6"/><circle class="mark-cut" cx="35" cy="26" r="1.6"/></g></g></svg>
+            千引機工
+          </a>
+          <address class="small">千引機工株式会社<br>愛知県豊橋市千引町1番地<br>電話 <a href="tel:0532000000">0532-00-0000</a>（平日 8:00–17:30）</address>
+        </div>
+        <ul class="footer__nav">
+          <li><a href="./company.html">会社案内</a></li>
+          <li><a href="./company.html#access">拠点とアクセス</a></li>
+          <li><a href="./service.html">事業と実績</a></li>
+          <li><a href="./recruit.html#jobs">募集要項</a></li>
+          <li><a href="./recruit.html">採用情報</a></li>
+          <li><a href="./contact.html#privacy">個人情報の扱い</a></li>
+          <li><a href="./contact.html">お問い合わせ</a></li>
+        </ul>
+      </div>
+      <div class="footer__end small muted">
+        <!-- 自社サイトとして公開するときは、次の1行を削除してください -->
+        <p>このサイトは制作見本です。会社、人物、実績はすべて架空のものです。</p>
+        <p>© 2027 千引機工株式会社</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
