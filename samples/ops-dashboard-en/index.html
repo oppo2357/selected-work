@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-density="standard">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tarewell</title>
+  <meta name="description" content="Freight invoice review workspace: see what is on hold, compare each charge with the contract and decide what to pay.">
+  <meta name="theme-color" content="#E3E8E7">
+  <meta property="og:title" content="Tarewell: freight invoice review workspace">
+  <meta property="og:description" content="See what is on hold, compare each charge with the contract and decide what to pay.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="./assets/og.png">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    // Apply the saved theme before the first paint.
+    try {
+      var p = JSON.parse(localStorage.getItem("tarewell.prefs") || "{}");
+      var t = new URLSearchParams(location.search).get("theme") || p.theme;
+      if (/^(light|slate|paper)$/.test(t)) document.documentElement.dataset.theme = t;
+      document.documentElement.dataset.density = p.density || (t === "paper" ? "compact" : "standard");
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main" data-skip>Skip to content</a>
+
+  <header class="bar">
+    <button class="icon-btn" type="button" data-act="nav-open" aria-label="Open menu" aria-expanded="false" aria-controls="side"><svg><use href="#i-menu"/></svg></button>
+    <a class="logo" href="#/overview"><svg class="mark" viewBox="0 0 20 16"><use href="#i-mark"/></svg><span data-brand></span></a>
+    <button class="icon-btn" type="button" data-act="palette" aria-label="Search and commands"><svg><use href="#i-search"/></svg></button>
+  </header>
+
+  <div class="app">
+    <nav class="side" id="side" aria-label="Main">
+      <div class="side-head">
+        <a class="logo" href="#/overview"><svg class="mark" viewBox="0 0 20 16"><use href="#i-mark"/></svg><span data-brand></span></a>
+        <button class="icon-btn side-close" type="button" data-act="nav-close" aria-label="Close menu"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <button class="find" type="button" data-act="palette"><svg><use href="#i-search"/></svg><span>Search</span><kbd data-mod>Ctrl K</kbd></button>
+      <div id="nav"></div>
+      <div class="side-foot">
+        <button class="nav-item" type="button" data-act="display" aria-haspopup="true" aria-expanded="false"><svg><use href="#i-display"/></svg><span>Display</span></button>
+        <div class="who"><strong data-user></strong><span data-workspace></span></div>
+      </div>
+    </nav>
+    <main class="sheet" id="main" tabindex="-1"></main>
+  </div>
+
+  <aside class="drawer" id="drawer" role="dialog" aria-labelledby="drawer-title" hidden></aside>
+  <div class="scrim" id="scrim" data-act="scrim" hidden></div>
+  <div class="menu" id="menu" hidden></div>
+  <div class="tip" id="tip" role="status" hidden></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <dialog class="palette" id="palette" aria-label="Search and commands">
+    <div class="palette-field">
+      <svg><use href="#i-search"/></svg>
+      <input id="palette-input" type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-label="Search and commands" placeholder="Invoice, carrier, city or command" autocomplete="off" spellcheck="false">
+      <button class="icon-btn" type="button" data-act="palette-close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div class="palette-list" id="palette-list" role="listbox" aria-label="Results"></div>
+  </dialog>
+
+  <noscript><p class="noscript">This workspace needs JavaScript.</p></noscript>
+
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <defs>
+      <symbol id="i-mark" viewBox="0 0 20 16"><path d="M0 9h9.4v7H0zM10.6 9H20v7h-9.4z" fill="currentColor"/><path d="M5.3 0h9.4v7.8H5.3z" fill="var(--sev-2)"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2 5h12M2 11h12"/></symbol>
+      <symbol id="i-close" viewBox="0 0 16 16"><path d="m3.5 3.5 9 9m0-9-9 9"/></symbol>
+      <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></symbol>
+      <symbol id="i-overview" viewBox="0 0 16 16"><path d="M2 14h12M3 11.5h2.5v-4H3zM6.75 11.5h2.5v-9h-2.5zM10.5 11.5H13V6h-2.5z"/></symbol>
+      <symbol id="i-invoices" viewBox="0 0 16 16"><path d="M3.5 1.75h9v12.5l-2.25-1.5L8 14.25l-2.25-1.5-2.25 1.5zM6 5.5h4M6 8.5h4"/></symbol>
+      <symbol id="i-carriers" viewBox="0 0 16 16"><path d="M1.5 3.5h8v7.5h-8zM9.5 6h2.75l2.25 2.5V11h-5z"/><circle cx="4.5" cy="12" r="1.5"/><circle cx="11.75" cy="12" r="1.5"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 16 16"><path d="M2 4.5h6.5M12 4.5h2M2 11.5h2M7.5 11.5H14"/><circle cx="10.25" cy="4.5" r="1.75"/><circle cx="5.75" cy="11.5" r="1.75"/></symbol>
+      <symbol id="i-display" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></symbol>
+      <symbol id="i-down" viewBox="0 0 16 16"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></symbol>
+      <symbol id="i-prev" viewBox="0 0 16 16"><path d="m4 10 4-4 4 4"/></symbol>
+      <symbol id="i-next" viewBox="0 0 16 16"><path d="m4 6 4 4 4-4"/></symbol>
+      <symbol id="i-check" viewBox="0 0 16 16"><path d="m3 8.5 3.25 3.25L13 4.75"/></symbol>
+      <symbol id="i-export" viewBox="0 0 16 16"><path d="M8 2v8M5 7l3 3 3-3M2.5 13.5h11"/></symbol>
+      <symbol id="i-go" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></symbol>
+      <symbol id="i-table" viewBox="0 0 16 16"><path d="M2 3h12v10H2zM2 6.5h12M6.5 6.5V13"/></symbol>
+      <symbol id="s-review" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.25"/></symbol>
+      <symbol id="s-carrier" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.25"/><path d="M6 1.75a4.25 4.25 0 0 1 0 8.5z" fill="currentColor"/></symbol>
+      <symbol id="s-escalated" viewBox="0 0 12 12"><path d="M6 1.5 11 10.5H1z" fill="currentColor"/></symbol>
+      <symbol id="s-approved" viewBox="0 0 12 12"><path d="m2 6.5 2.75 2.75L10 3.5"/></symbol>
+    </defs>
+  </svg>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
