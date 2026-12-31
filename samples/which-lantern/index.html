@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which Lantern? · Agent trace replay</title>
+<link rel="stylesheet" href="style.css">
+<header>
+  <div class="wrap">
+    <div class="mast">
+      <svg width="29" height="32" viewBox="0 0 29 32" aria-hidden="true" fill="currentColor">
+        <rect x="2" y="1" width="25" height="24" rx="6"/>
+        <path fill="#103634" d="M5 7h19v9H5zM10 3h9v2h-9z"/>
+        <circle cx="8" cy="20" r="2" fill="#103634"/><circle cx="21" cy="20" r="2" fill="#103634"/>
+        <path d="M8 24l-5 7h4l5-7m5 0 5 7h4l-5-7M7 27h15v2H7"/>
+      </svg>
+      <strong>Agent trace replay</strong><span>Recorded runs</span>
+    </div>
+    <div class="hero">
+      <div><h1>Which Lantern?</h1>
+      <p>Two towns share a station name. See what a rail assistant tells a passenger when the lookup returns only the first match.</p></div>
+      <svg class="map" viewBox="0 0 400 155" role="img" aria-label="Fictional timetable. Lantern in Mosswick has running service. Lantern in Emberford has suspended service.">
+        <g fill="none" stroke-width="9" stroke-linecap="round">
+          <path stroke="#ffae78" d="M86 82h35c43 0 41 48 84 48h24"/>
+          <path stroke="#a9edb1" d="M11 82h110c43 0 41-49 84-49h24"/>
+        </g>
+        <g stroke="#103634" stroke-width="4" fill="#fff9ea">
+          <circle cx="46" cy="82" r="12"/><circle cx="225" cy="33" r="12"/><circle cx="225" cy="130" r="12"/>
+        </g>
+        <g fill="#fff9ea" font-size="20" font-weight="700">
+          <text x="9" y="54">Lantern</text><text x="248" y="31">Mosswick</text><text x="248" y="128">Emberford</text>
+        </g>
+        <g font-size="16"><text x="248" y="52" fill="#a9edb1">Running</text><text x="248" y="149" fill="#ffae78">Suspended</text></g>
+      </svg>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <p id="status" role="status">Loading recorded runs…</p>
+  <noscript>Enable JavaScript to compare these runs or open the <a href="results.json">recorded JSON</a>.</noscript>
+  <div id="viewer" hidden>
+    <nav aria-label="Choose a station"></nav>
+    <section aria-live="polite" aria-atomic="true"><h2 id="question"></h2><p id="expect"></p></section>
+    <div id="runs"></div>
+    <div class="totals"><strong id="delta"></strong><span>After minus before, counting input and output across all model calls.</span></div>
+    <details><summary>Inspect model calls and trace IDs</summary><p class="method">Both runs used the same prompt and local Qwen3-4B-Instruct-2507 model. The first call requested a lookup. The second used its result to answer. Only the lookup policy changed. The answer checks use simple text rules.</p><div id="meta"></div></details>
+    <footer><span>Fictional stations · Recorded local inference · No live requests to a model</span><a href="results.json">All runs (JSON) ↗</a></footer>
+  </div>
+</main>
+<script src="app.js"></script>
+</html>
+

@@ -1,0 +1,62 @@
+<!doctype html><html lang="ja"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>潮凪 | SHIONAGI FIELD</title><link rel=icon href="data:,">
+<style>
+body{margin:0;background:#102038;color:white;font:14px system-ui;overflow:hidden}header,footer,nav{position:absolute;left:20px;right:20px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{top:16px;justify-content:space-between}b,button,output,small{background:#081d30ed;border:1px solid #91bfdb55;padding:12px;border-radius:5px}button{cursor:pointer;color:white;font:inherit}button:hover,.on{background:#70e8dc;color:#092238}nav{bottom:80px}footer{bottom:16px;justify-content:space-between}small,output{font:13px/1.6 monospace;color:#acf5ee}@media(max-width:900px){header,footer,nav{left:8px;right:8px;gap:4px}button,b,output,small{font-size:11px;padding:6px}nav{bottom:100px}footer{bottom:7px}small{font-size:10px}}
+</style>
+<header><b>潮凪　/　SHIONAGI FIELD</b><div><button id="wire">ワイヤー</button> <button id="cut">断面</button></div></header>
+<nav></nav><footer><output>読み込み中…</output><small></small></footer>
+<script type=importmap>{"imports":{"three":"./build/three.module.min.js"}}</script>
+<script type=module>
+import * as T from 'three'
+import {GLTFLoader} from './examples/jsm/loaders/GLTFLoader.js'
+import {OrbitControls} from './examples/jsm/controls/OrbitControls.js'
+const $=s=>document.querySelector(s),V=T.Vector3,S=new T.Scene,c=new T.PerspectiveCamera(50,1,.12,1500),r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
+document.body.append(r.domElement)
+r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.08;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.shadowMap.autoUpdate=false;r.shadowMap.needsUpdate=true
+const o=new OrbitControls(c,r.domElement)
+o.maxDistance=410;o.maxPolarAngle=2.2
+const grad=document.createElement('canvas');grad.width=2;grad.height=512
+const ctx=grad.getContext('2d'),g=ctx.createLinearGradient(0,0,0,512)
+g.addColorStop(0,'#1769a4');g.addColorStop(.45,'#acd7ec');g.addColorStop(.59,'#ffdfba');g.addColorStop(1,'#fff')
+ctx.fillStyle=g;ctx.fillRect(0,0,2,512);S.background=new T.CanvasTexture(grad);S.background.colorSpace=T.SRGBColorSpace;S.add(new T.HemisphereLight(0xd6eaff,0x99a6be,2))
+const sun=new T.DirectionalLight(0xffe2bd,3.25)
+sun.position.set(85,115,49);sun.castShadow=true
+Object.assign(sun.shadow.camera,{left:-130,right:130,top:130,bottom:-130,near:1,far:350});sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(1536,1536);sun.shadow.normalBias=.045;sun.shadow.bias=-.00016;S.add(sun)
+const sea=new T.Mesh(new T.PlaneGeometry(1450,1450),new T.MeshStandardMaterial({color:0x235976}))
+sea.rotation.x=-Math.PI/2;sea.position.y=-1;S.add(sea)
+S.fog=new T.FogExp2(0xc6deeb,.00155)
+const data=await (await fetch('./stadium.glb')).arrayBuffer(),views=await (await fetch('./views.json')).json()
+const model=(await new GLTFLoader().parseAsync(data,'./')).scene
+S.add(model)
+let tri=0,raw=0,names=[],anim=null,dirty=true
+model.traverse(m=>{if(!m.isMesh)return
+names.push(m.name);const t=(m.geometry.index||m.geometry.attributes.position).count/3;raw+=t;tri+=t*(m.count||1)
+m.castShadow=!['Skylight','Pitch','Paving'].includes(m.name);if(['Board','Wayfinding','Ribbon'].includes(m.name)){m.material.emissiveMap=m.material.map;m.material.emissive.setScalar(.55)}m.receiveShadow=!['Home','Aqua','Away','VIP'].includes(m.name);if(!m.receiveShadow)m.castShadow=false})
+const presets=[[[127,168,161],[0,6,0],43],...[39,15,27,0].map((id,i)=>{const [,p,q]=views.find(x=>x[0]==id);return [p,q||[0,0,0],[73,64,68,70][i]]})]
+presets.push([[46,17,-49],[-5,11,-71],46])
+function go(i,instant=false){
+ instant=instant||location.search.includes('capture')
+ if(i<5&&r.clippingPlanes.length){r.clippingPlanes=[];$('#cut').classList.remove('on');r.shadowMap.needsUpdate=true}
+ const [p,q,f]=presets[i]
+ anim={p:c.position.clone(),q:o.target.clone(),f:c.fov,end:new V(...p),look:new V(...q),fov:f,start:performance.now()-(instant?1500:0)}
+ document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('on',i===j))
+ dirty=true
+}
+;['俯瞰（外観・屋根構造）','メインスタンド最前列｜1階 A-03','バックスタンド2階中央｜2階 C-14','ゴール裏スタンド｜北側 N-08','コンコース・階段動線'].forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.onclick=()=>go(i);$('nav').append(b)})
+$('#wire').onclick=e=>{const on=e.target.classList.toggle('on');model.traverse(m=>{if(m.isMesh&&m.name!='Paving')m.material.wireframe=on});dirty=true}
+$('#cut').onclick=e=>{const active=e.target.classList.toggle('on');go(active?5:0);r.clippingPlanes=active?[new T.Plane(new V(-1,0,0),0)]:[];dirty=true;r.shadowMap.needsUpdate=true}
+o.addEventListener('start',()=>anim=null);o.addEventListener('change',()=>dirty=true)
+function resize(){r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(innerWidth,innerHeight);c.aspect=innerWidth/innerHeight;c.updateProjectionMatrix();dirty=true}
+onresize=resize;resize()
+function frame(){
+ if(anim){
+ const a=anim,t=T.MathUtils.smootherstep(performance.now()-a.start,0,1050)
+ c.position.lerpVectors(a.p,a.end,t);o.target.lerpVectors(a.q,a.look,t);c.fov=T.MathUtils.lerp(a.f,a.fov,t);c.updateProjectionMatrix();o.update();if(t===1)anim=null;dirty=true}
+ if(!dirty)return
+ dirty=false;r.render(S,c)
+ const p=c.position,dist=p.length()
+ $('output').textContent='視点高 '+p.y.toFixed(2)+' m　中心距離 '+dist.toFixed(1)+' m　中心俯角 '+(Math.atan2(p.y,Math.hypot(p.x,p.z))*180/Math.PI).toFixed(1)+'°'
+ $('small').textContent='WebGL最適化済  /  '+names.length+' meshes  '+tri.toLocaleString()+' tris  '+r.info.render.calls+' calls  '+(data.byteLength/1e6).toFixed(3)+' MB'
+ window.stats={names,tri,raw,bytes:data.byteLength,calls:r.info.render.calls,error:r.getContext().getError(),position:p.toArray(),moving:!!anim}
+}
+window.show=i=>{go(i,true);frame()};window.show(0);r.setAnimationLoop(frame)
+</script></html>

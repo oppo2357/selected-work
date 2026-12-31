@@ -1,0 +1,219 @@
+/* Scoped to an individual shortcode. The grid responds to the content column. */
+.prr-estimator {
+	--prr-paper: #f9f4e8;
+	--prr-ink: #123657;
+	--prr-muted: #445c6c;
+	--prr-accent: #1648a6;
+	container: pressroom / inline-size;
+	text-align: start;
+	color: var(--prr-ink);
+	background: var(--prr-paper);
+	font: 400 1rem/1.45 Arial, Helvetica, sans-serif;
+	letter-spacing: normal;
+	overflow-wrap: anywhere;
+}
+.prr-estimator *, .prr-estimator *::before, .prr-estimator *::after {
+	box-sizing: border-box;
+}
+.prr-estimator :is(fieldset, p, h2, dl, dt, dd, label, img) {
+	min-inline-size: 0;
+	margin: 0;
+	padding: 0;
+	color: inherit;
+	border: 0;
+	background: none;
+	font: inherit;
+	letter-spacing: normal;
+	text-transform: none;
+}
+.prr-estimator .prr-hidden {
+	position: absolute;
+	clip: rect(0, 0, 0, 0);
+	clip-path: inset(50%);
+	inline-size: 1px;
+	block-size: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	white-space: nowrap;
+}
+.prr-estimator .prr-desk {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	column-gap: 0.6rem;
+	padding: clamp(1rem, 5cqi, 3.25rem);
+	border: 1px solid #ddd6c6;
+}
+.prr-estimator :is(.prr-heading, .prr-prompt, .prr-note, .prr-bill) {
+	grid-column: 1 / -1;
+}
+.prr-estimator .prr-heading {
+	display: flex;
+	gap: 0.4rem;
+	align-items: center;
+	justify-content: space-between;
+	padding-block-end: 1.2rem;
+}
+.prr-estimator .prr-heading img {
+	display: block;
+	width: min(30%, 9rem);
+	height: auto;
+}
+.prr-estimator .prr-name, .prr-estimator .prr-receipt {
+	font: 700 0.8125rem/1.35 'Courier New', Courier, monospace;
+	letter-spacing: 0.095em;
+	text-transform: uppercase;
+}
+.prr-estimator .prr-name { color: #a53417; }
+.prr-estimator h2 {
+	margin-block: 0.35rem;
+	font: 700 clamp(1.95rem, 5.15cqi, 3.1rem)/1.05 Georgia, 'Times New Roman', serif;
+	letter-spacing: -0.048em;
+}
+.prr-estimator .prr-rate { font-size: 1.06rem; }
+.prr-estimator .prr-prompt {
+	font-weight: 700;
+	margin-block-end: 0.65rem;
+}
+.prr-estimator .prr-option {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.45rem;
+	min-block-size: 3rem;
+	padding: 0.6rem 0.25rem;
+	margin-block-end: 0.6rem;
+	font-size: 0.95rem;
+	font-weight: 700;
+	color: var(--prr-ink);
+	border: 1px solid #7b8892;
+	cursor: pointer;
+}
+.prr-estimator .prr-option::before {
+	content: "";
+	flex: none;
+	inline-size: 0.9rem;
+	block-size: 0.9rem;
+	border: 1.5px solid currentColor;
+	border-radius: 50%;
+}
+.prr-estimator .prr-option:hover {
+	border-color: var(--prr-accent);
+	background: #e7edf6;
+}
+.prr-estimator .prr-radio:checked + .prr-option {
+	color: #fff;
+	background: var(--prr-accent);
+	border-color: var(--prr-accent);
+}
+.prr-estimator .prr-radio:checked + .prr-option::before {
+	background: radial-gradient(circle, currentColor 42%, transparent 45%);
+}
+.prr-estimator .prr-radio:focus-visible + .prr-option {
+	outline: 3px solid #ad3616;
+	outline-offset: 2px;
+}
+.prr-estimator .prr-radio:not(:checked) + .prr-option + .prr-bill { display: none; }
+.prr-estimator .prr-note, .prr-estimator .prr-refund {
+	color: var(--prr-muted);
+	font-size: 0.89rem;
+	line-height: 1.45;
+}
+.prr-estimator .prr-note {
+	order: 2;
+	padding-block-start: 0.6rem;
+}
+.prr-estimator .prr-bill {
+	container-type: inline-size;
+	order: 1;
+	min-width: 0;
+	align-self: stretch;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	background: #fffdfa;
+	padding: clamp(1.2rem, 4cqi, 2.3rem);
+	margin-block: 0.9rem 0.4rem;
+	position: relative;
+	font-variant-numeric: tabular-nums;
+}
+.prr-estimator .prr-bill::before, .prr-estimator .prr-bill::after {
+	content: "";
+	position: absolute;
+	inset-inline: 0;
+	top: -1px;
+	height: 0.55rem;
+	background: radial-gradient(circle at center top, var(--prr-paper) 43%, transparent 47%) center top / 1.05rem 100% repeat-x;
+}
+.prr-estimator .prr-bill::after { top: auto; bottom: -1px; transform: rotate(180deg); }
+.prr-estimator .prr-receipt {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	border-block-end: 2px solid var(--prr-ink);
+	padding-block-end: 0.85rem;
+}
+.prr-estimator .prr-receipt::after {
+	content: "";
+	width: 2rem;
+	height: 0.85rem;
+	background: radial-gradient(circle closest-side, #1648a6 96%, transparent) left / 46% 100% no-repeat,
+		radial-gradient(circle closest-side, #e75833 96%, transparent) center / 46% 100% no-repeat,
+		radial-gradient(circle closest-side, #f3be39 96%, transparent) right / 46% 100% no-repeat;
+	background-blend-mode: multiply;
+}
+.prr-estimator .prr-line {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.3rem 0.75rem;
+	margin-block: 1.1rem;
+}
+.prr-estimator .prr-line dt span {
+	display: block;
+	margin-block-start: 0.2rem;
+	font-size: 0.9em;
+	color: var(--prr-muted);
+}
+.prr-estimator .prr-line dd { font-weight: 700; }
+.prr-estimator .prr-total {
+	border-block-start: 1px dashed #7b8892;
+	padding-block-start: 1rem;
+	font-weight: 700;
+}
+.prr-estimator .prr-total dd {
+	margin-block: 0.1rem 0.65rem;
+	font: 700 clamp(1.5rem, 18cqi, 3.35rem)/1.05 Arial, Helvetica, sans-serif;
+	letter-spacing: -0.055em;
+}
+@container pressroom (min-width: 21rem) {
+	.prr-estimator .prr-desk { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container pressroom (max-width: 20rem) {
+	.prr-estimator .prr-heading img { width: 23%; }
+	.prr-estimator .prr-name { font-size: 0.72rem; letter-spacing: 0.04em; }
+	.prr-estimator h2 { font-size: clamp(1.5rem, 9.7cqi, 1.95rem); }
+	.prr-estimator .prr-line { font-size: 0.94rem; }
+	.prr-estimator .prr-bill { padding-inline: 0.85rem; }
+}
+@container pressroom (min-width: 49rem) {
+	.prr-estimator .prr-desk {
+		grid-template-columns: repeat(3, minmax(0, 1fr)) [receipt] 45%;
+		align-content: center;
+	}
+	.prr-estimator :is(.prr-heading, .prr-prompt, .prr-note) { grid-column: 1 / receipt; }
+	.prr-estimator .prr-heading { padding-block-end: 2rem; }
+	.prr-estimator .prr-bill {
+		grid-column: receipt / -1;
+		grid-row: 1 / span 6;
+		margin: 0;
+		margin-inline-start: clamp(1rem, 4cqi, 3rem);
+	}
+	.prr-estimator .prr-note { padding-block-start: 1rem; }
+}
+@media (forced-colors: active) {
+	.prr-estimator .prr-radio:checked + .prr-option { outline: 2px solid Highlight; }
+	.prr-estimator .prr-radio:checked + .prr-option::before { border-width: 0.4rem; }
+	.prr-estimator .prr-radio:focus-visible + .prr-option { outline: 3px dashed CanvasText; }
+}
+

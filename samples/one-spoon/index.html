@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff9e9">
+<meta name="description" content="架空のジャムのためのCM音楽『ひとさじの朝』。15秒と6秒、ふたつのアレンジを試聴・ダウンロードできます。">
+<title>ひとさじの朝 — offcanon studio</title>
+<style>
+:root{color-scheme:light;background:#fff9e9;color:#183f2c;--accent:#be3913;--line:#183f2c50}
+*{box-sizing:border-box}
+body{font:500 16px/1.7 "Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic",Meiryo,sans-serif;margin:0}
+.wrap{width:min(1140px,88%);min-height:100svh;display:flex;flex-direction:column;margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:clamp(19px,4.2vh,48px) 0 18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font:bold 23px Georgia,"Times New Roman",serif;letter-spacing:-.04em}
+.brand svg{height:29px;width:33px}
+.eyebrow{font-size:12px;letter-spacing:.14em;font-weight:700}
+main{display:grid;flex:1;grid-template-columns:49% 51%;align-items:center;padding:clamp(40px,7vh,100px) 0;grid-template-areas:'copy pic' 'music pic';align-content:center}
+.copy{grid-area:copy;align-self:end}
+.picture{grid-area:pic;align-self:center;margin:0 -2% 0 6%;pointer-events:none}
+.scene{width:100%;display:block;overflow:visible}
+.scene .spoon{transform-origin:444px 25px}
+.playing .spoon{animation:dip 1.2s ease-in-out infinite}
+@keyframes dip{50%{transform:rotate(-3deg) translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.playing .spoon{animation:none}}
+.kicker{font-size:14px;letter-spacing:.12em;font-weight:700;color:var(--accent);margin:0 0 16px}
+h1{font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP","MS PMincho",serif;font-size:clamp(44px,6.3vw,83px);font-weight:600;letter-spacing:.045em;line-height:1.24;margin:0}
+.desc{font-size:clamp(14px,1.27vw,17px);margin:22px 0 0;line-height:1.96;letter-spacing:.04em}
+.deck{grid-area:music;align-self:start;margin-top:clamp(26px,4.7vh,65px)}
+.track{border-top:1px solid var(--line);display:flex;align-items:center;gap:clamp(10px,1.3vw,22px);padding:17px 0}
+.track+.track{border-bottom:1px solid var(--line)}
+.track strong{display:flex;min-width:52px;align-items:baseline;justify-content:flex-end;gap:4px;font:700 15px/1 "Yu Mincho",serif}
+.track b{font:400 32px/1 Georgia,serif;font-variant-numeric:tabular-nums}
+button,a{color:inherit;touch-action:manipulation;cursor:pointer;display:flex;align-items:center;justify-content:center}
+button{width:54px;height:54px;flex:none;border:0;border-radius:50%;background:#18432e;color:#fff9e9}
+button svg{width:22px;height:22px}
+button[aria-pressed=true],button:hover{background:var(--accent)}
+button[aria-pressed=false] .stop,button[aria-pressed=true] .start{display:none}
+a{gap:4px;min-height:46px;text-underline-offset:5px;font:bold 13px Arial,sans-serif;text-decoration:none;border:0}
+a svg{width:17px}
+a:hover{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.wave{align-items:center;display:flex;flex:1;min-width:12px;height:44px;gap:1px;position:relative;color:#9b9b72}
+.wave i{flex:1;height:var(--h);background:currentColor;border-radius:6px}
+.wave i.p{color:var(--accent)}
+.notice{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;margin-top:16px}
+.notice p,footer{font-size:12px;letter-spacing:.04em;line-height:1.7;margin:0}
+#status{color:var(--accent);font-weight:700}
+footer{padding:17px 0 26px;border-top:1px solid var(--line)}
+footer span:last-child{font:italic 17px Georgia,serif;letter-spacing:.01em}
+@media(max-width:1000px){.wrap{width:90%}main{grid-template-columns:51% 49%}.picture{margin:0 -3% 0 4%}.track{gap:11px}.track strong{min-width:45px}.track b{font-size:29px}.wave{gap:.8px}button{width:49px;height:49px}}
+@media(max-width:740px){
+ .wrap{max-width:495px;width:89%}header{padding:18px 0 14px}.brand{font-size:20px;gap:6px}.brand svg{width:28px;height:26px}.eyebrow{font-size:11px}
+ main{grid-template-areas:'copy' 'pic' 'music';grid-template-columns:100%;padding:26px 0 20px}
+ .copy{text-align:center}.kicker{font-size:12px;margin:0 0 6px}h1{font-size:clamp(38px,10.7vw,55px)}
+ .desc{font-size:14px;line-height:1.7;letter-spacing:0;margin:12px 0 0}
+ .picture{width:min(67vw,33svh,308px);margin:10px auto 16px}.deck{margin:0}.track{padding:11px 0;gap:12px}
+ .notice{margin-top:10px}.notice p{font-size:11px}footer{padding:14px 0 18px;font-size:11px}
+}
+@media(max-width:359px){.brand{font-size:18px}.desc{font-size:12px}.picture{margin:4px auto 9px}.track{gap:8px;padding:7px 0}button{height:44px;width:44px}.wave{gap:.55px}.track strong{min-width:41px}.track b{font-size:24px}main{padding:20px 0 14px}}
+footer span{white-space:nowrap}
+@media(max-width:370px){footer{letter-spacing:0;gap:4px;font-size:10px}footer span:last-child{font-size:14px}}
+@media(min-width:1001px) and (max-height:810px){
+ header{padding-top:21px}
+ main{padding:28px 0}
+ .scene{max-height:max(485px,calc(100svh - 190px))}
+ footer{padding-bottom:17px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="brand" lang="en"><svg viewBox="0 0 40 32" aria-hidden="true"><g fill="currentColor" transform="rotate(-14 20 16)"><circle cx="9" cy="20" r="8"/><circle cx="28" cy="22" r="7"/><path d="M16 20h-4V4h23v18h-4V11H16Z"/></g><circle cx="4" cy="6" r="3" fill="#de541c"/></svg>offcanon studio</div>
+<span class="eyebrow">CM音楽</span>
+</header>
+<main>
+<section class="copy" aria-label="作品紹介">
+<p class="kicker">架空のジャムのCM　／　自主制作</p>
+<h1>ひとさじの朝</h1>
+<p class="desc">ふたを開けたら、朝がはずむ。<br>「ポンッ」の音から始まる、15秒と6秒。</p>
+</section>
+<div class="picture"><svg viewBox="0 0 512 540" fill="none" xmlns="http://www.w3.org/2000/svg" class="scene" aria-hidden="true">
+<defs>
+ <clipPath id="sun"><circle cx="252" cy="264" r="204"/></clipPath>
+ <clipPath id="cloth"><path d="M3 393 277 329 515 398 482 504 91 520Z"/></clipPath>
+ <pattern id="checks" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .205 -.94 .32 0 0)">
+  <path d="M0 12h48 M12 0v48" stroke="#e76031" stroke-opacity=".36" stroke-width="22"/>
+  <path d="M0 5h48 M5 0v48" stroke="#fbede1" stroke-width="2"/>
+ </pattern>
+ <path id="glass" d="M134 204q5-12 30-18v-18h187v18q24 7 31 19c8 15 4 43 4 86l-3 108q-2 40-126 40T132 399l-3-162q0-22 5-33Z"/>
+ <clipPath id="jar"><use href="#glass"/></clipPath>
+ <path id="leaf" d="M0 0Q10-26 49-24Q33 5 0 0" fill="#254832"/>
+ <path id="bit" d="M0 0q12 6 20 5" stroke="#ffd46c" stroke-linecap="round" stroke-width="4"/>
+ <g id="drop"><path d="M0 0Q3 24 13 34Q27 52 11 61Q-8 69-12 51Q-16 42-9 27Z" fill="#ec6426"/><path d="M-7 46q-1 9 8 10" stroke="#ffb73e" stroke-width="4" stroke-linecap="round"/></g>
+</defs>
+<circle cx="252" cy="264" r="204" fill="#ffdb75"/>
+<g clip-path="url(#sun)"><path d="m0 39 228-54L14 391l-83-113Zm336-95L89 399l35 42L410-38Z" fill="#ffedb0" opacity=".67"/></g>
+<g clip-path="url(#cloth)"><path fill="url(#checks)" d="M0 310h512v214H0Z"/></g>
+<path d="M97 400c1-36 225-70 331-30q89 33-68 72C202 484 97 429 97 400Z" fill="#963d17" opacity=".18"/>
+<g transform="rotate(-6 260 300)">
+ <use href="#glass" fill="#fffde9" stroke="#273e31" stroke-width="4"/>
+ <g clip-path="url(#jar)">
+  <path fill="#f5631f" d="M134 220Q188 236 270 228q20-3 43 0 66 3 72-13l-4 185q-8 30-123 31-113 0-120-32Z"/>
+  <path fill="#ca3c1d" d="M346 222q40 0 40-10l-3 195q-7 12-93 27l-3-25q53-4 54-21Z"/>
+  <path d="M151 223v176q4 11 17 14l3-186" fill="#ffa229"/>
+  <path d="M223 231h6v183h-6Z" fill="#fc9230"/>
+  <use href="#bit" transform="translate(195 235) rotate(18)"/><use href="#bit" transform="translate(276 245) rotate(-27)"/><use href="#bit" transform="translate(177 388) rotate(40)"/>
+  <use href="#bit" transform="translate(325 403) rotate(-37)"/><use href="#bit" transform="translate(230 407) rotate(-4)"/>
+  <path d="M153 426q110 19 231-9" stroke="#f0bc77" stroke-width="9"/>
+  <path d="M125 237c24 34 241 39 266-3l-2 124q-12 32-132 32t-132-30Z" fill="#fff8db"/>
+  <path d="M346 254q31-6 41-16v121q-3 11-43 21Z" fill="#ead79d"/>
+  <path d="M129 249q51 32 166 21t96-26M129 347q37 37 167 30 66-3 96-31" stroke="#264c2e" stroke-width="2"/>
+  <g transform="translate(259 318) rotate(6)">
+   <path d="M-7-17c22-14 46 3 43 25S18 45-3 43-38 24-38 6s14-29 31-23" fill="#ff7321"/>
+   <path d="M-4-17q-2-18-15-21" stroke="#29472f" stroke-width="5" stroke-linecap="round"/>
+   <use href="#leaf" transform="translate(-2 -21) scale(.7)"/>
+   <path d="M-2-6c-10-5-21 0-23 11" stroke="#ffce65" stroke-width="5" stroke-linecap="round"/>
+   <path d="m23 10 3 2m-5 7 2 1m-6 5 2 1" stroke="#c04018" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g font-family="Georgia,serif" font-size="23" font-style="italic" font-weight="700" text-anchor="middle" fill="#244530">
+    <text x="184" y="322" transform="rotate(7 184 322)">One</text>
+    <text x="338" y="322" transform="rotate(-7 338 322)">Spoon</text>
+  </g>
+  <path d="M145 259q-1 54 1 82" stroke="white" stroke-width="6" stroke-linecap="round"/>
+ </g>
+ <path d="M163 171v22q94 27 189-2v-20" fill="#fbe5b8" stroke="#29472f" stroke-width="3"/>
+ <ellipse cx="258" cy="173" rx="100" ry="18" fill="#fffce0" stroke="#29472f" stroke-width="4"/>
+ <ellipse cx="258" cy="174" rx="86" ry="11" fill="#bd461a"/>
+ <path d="M178 178q36-15 84-10t62 9q-75 13-146 1Z" fill="#f5781c"/>
+ <path d="M160 183q54 14 102 12m-97-3q33 8 77 9m77-3 32-7" stroke="#29472f" stroke-width="2.5" stroke-linecap="round"/>
+ <path d="M147 219q1-12 13-12m-15 24v12M363 392q-1 8-10 9" stroke="#fffad6" stroke-width="6" stroke-linecap="round"/>
+ <path d="M189 178q12-10 38 0c12 10-1 17-2 27-1 28-25 28-24 10q3-21-12-37Z" fill="#f9781d"/>
+ <path d="M209 208v8" stroke="#ffce65" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g class="spoon">
+ <path d="M222 84c-5 26 23 36 54 31q28-4 43-20l137-52q23-11 13-27t-33 0L312 80q-87-15-90 4Z" stroke="#253f31" stroke-width="4" fill="#dfe6cd"/>
+ <path d="M227 85Q243 110 309 88L438 28q23-13 27-7" stroke="#fffced" stroke-width="7"/>
+ <path d="M222 83q3-17 22-16 17-25 32-5 23-1 32 20c-6 15-56 23-76 13l-3 24q-5 15-13 4-4-7 1-15Z" fill="#ef641c"/>
+ <path d="M226 89q1-15 18-14m12-7q12-11 17 2" stroke="#ffcc5c" stroke-width="6" stroke-linecap="round"/>
+ <use href="#drop" transform="translate(266 111) scale(.51)"/>
+</g>
+<g fill="#244530" transform="translate(77 123) rotate(-14)">
+ <path d="M15 36V-4L66-8v43h-5V8L20 11v26Z"/><ellipse cx="6" cy="36" rx="14" ry="10"/><ellipse cx="52" cy="35" rx="14" ry="10"/>
+</g>
+<path d="m385 111 4 14 14 4-14 4-4 15-4-15-14-4 14-4Zm-251-54 3 12 12 3-12 3-3 12-3-12-12-3 12-3Z" fill="#e55020"/>
+<g transform="translate(385 391) rotate(19)">
+ <use href="#leaf" transform="translate(-19 -24) rotate(-63)"/><use href="#leaf" transform="translate(-20 -24) rotate(-6) scale(1.15)"/>
+ <path d="M-75-20h148q-4 68-73 68T-75-20" fill="#ff7418" stroke="#283e2b" stroke-width="3"/>
+ <path d="M-66-16H64Q56 40 0 40T-66-16" fill="#fff7d7"/>
+ <path d="M-61-13h53l-40 32q-11-13-13-32Zm17 35 37-33-10 43q-16-2-27-10Zm32 12 10-46 15 45q-15 4-25 1Zm30-2L4-11l39 32Q31 30 18 32Zm29-14L9-13h50Q57 6 47 18Z" fill="#ffab21"/>
+</g>
+</svg></div>
+<section class="deck" aria-label="試聴とダウンロード">
+<div class="track" data-len="15">
+ <audio preload="none" src="one-spoon-15s.mp3"></audio>
+ <button type="button" aria-pressed="false" aria-label="15秒版を再生">
+ <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+ <path class="start" d="M6 2.5 22 12 6 21.5Z"/><rect class="stop" x="4" y="4" width="16" height="16" rx="2"/></svg></button>
+ <strong><b>15</b>秒</strong>
+ <div class="wave" aria-hidden="true"></div>
+ <a href="one-spoon-15s.mp3" download="one-spoon-15s.mp3" aria-label="15秒版をMP3でダウンロード" title="15秒版をダウンロード"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M3 13v5h14v-5"/></svg>MP3</a>
+</div>
+<div class="track" data-len="6">
+ <audio preload="none" src="one-spoon-6s.mp3"></audio>
+ <button type="button" aria-pressed="false" aria-label="6秒版を再生">
+ <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+ <path class="start" d="M6 2.5 22 12 6 21.5Z"/><rect class="stop" x="4" y="4" width="16" height="16" rx="2"/></svg></button>
+ <strong><b>6</b>秒</strong>
+ <div class="wave" aria-hidden="true"></div>
+ <a href="one-spoon-6s.mp3" download="one-spoon-6s.mp3" aria-label="6秒版をMP3でダウンロード" title="6秒版をダウンロード"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 1v12m-5-5 5 5 5-5M3 13v5h14v-5"/></svg>MP3</a>
+</div>
+<div class="notice"><p>歌・ナレーションなし　MP3 / 256 kbps</p><p role="status" id="status" aria-live="polite"></p></div>
+<noscript><p>MP3のリンクから音源をダウンロードできます。</p></noscript>
+</section>
+</main>
+<footer><span>作曲・編曲・効果音　offcanon studio</span><span lang="en">One Spoon</span></footer>
+</div>
+<script>
+const waves=[
+[8,18,30,18,17,18,18,22,22,24,26,24,18,18,9,18,14,22,18,13,11,16,6,14,19,14,11,15,17,16,12,14,26,19,14,11,14,9,13,20,15,11,15,16,16,12,11,10,30,19,15,18,21,20,21,21,22,24,18,19,11,15,13,21,17,12,10,13,6,14,19,14,12,15,7,17,13,12,26,25,18,26,27,29,27,18,7,4,32,29,25,21,16,5,2,0],
+[7,8,20,11,5,32,25,21,18,17,16,12,18,14,17,13,11,24,22,24,22,18,20,16,26,27,25,23,21,27,20,20,20,19,14,10,7,7,6,3,2,2,1,21,21,16,13,12,11,6,1,1,10,33,29,26,22,21,20,16,20,18,15,13,12,24,21,13,10,12,13,11,4,3,2,1,10,34,28,23,22,21,21,20,20,19,16,14,9,4,4,2,2,1,0,0]
+];
+const tracks=[...document.querySelectorAll('.track')], line=document.getElementById('status');
+let active=null, frame=0, version=0;
+tracks.forEach((row,i)=>{
+ const a=row.querySelector('audio'),b=row.querySelector('button'),w=row.querySelector('.wave'),d=row.dataset.len+'秒版';
+ const bars=waves[i].map(h=>{const bar=document.createElement('i');bar.style.setProperty('--h',Math.max(2,h)+'px');w.append(bar);return bar});
+ let n=0;
+ function show(v){
+   if(v<n)bars.slice(v,n).forEach(t=>t.classList.remove('p'));
+   else if(v>n)bars.slice(n,v).forEach(t=>t.classList.add('p'));
+   n=v;
+ }
+ function update(){
+   if(active!==row)return;
+   show(Math.min(bars.length,Math.ceil(bars.length*a.currentTime/(a.duration||Number(row.dataset.len)))));
+   frame=requestAnimationFrame(update);
+ }
+ row.clearTrack=()=>{
+   if(active!==row)return;
+   version++;active=null;cancelAnimationFrame(frame);
+   a.pause();if(a.readyState>0)a.currentTime=0;
+   show(0);b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',d+'を再生');
+   document.body.classList.remove('playing');
+ };
+ function finish(msg){if(active===row){row.clearTrack();line.textContent=d+msg}}
+ b.addEventListener('click',async()=>{
+   if(active===row){finish('を停止');return}
+   if(active)active.clearTrack();
+   const id=++version;active=row;
+   b.setAttribute('aria-label',d+'を停止');b.setAttribute('aria-pressed','true');line.textContent='読み込み中…';
+   try{
+    await a.play();
+    if(id!==version)return;
+    line.textContent=d+'を再生中';document.body.classList.add('playing');update();
+   }catch(e){if(id===version)finish('を再生できません。MP3をお試しください。')}
+ });
+ a.addEventListener('ended',()=>{if(a.ended)finish('を再生しました')});
+ a.addEventListener('pause',()=>{if(a.paused&&!a.ended)finish('を停止')});
+});
+window.addEventListener('pagehide',()=>{if(active){active.clearTrack();line.textContent=''}});
+</script>
+</body>
+</html>

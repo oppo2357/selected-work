@@ -1,0 +1,19 @@
+Where’s the remote?
+An independent editing study by Yofune Press
+
+The AMI project provided the recording and transcription of an English-language product design scenario in the AMI Meeting Corpus, ES2002a. The excerpt runs from 14:53.60 to 15:23.00 in the meeting. The participants discuss a missing remote and ask whether a whistle-activated locator should be included.
+
+Source and attribution
+https://groups.inf.ed.ac.uk/ami/download/
+https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/ES2002a/audio/
+https://groups.inf.ed.ac.uk/ami/corpus/license.shtml
+
+The original AMI audio and transcription are licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+
+Changes by Yofune Press
+The earlier edit combined four headsets using high-pass filtering and speaker-specific level adjustments. This version trims the opening, adjusts dynamics and speech levels, adds punctuation and on-screen word highlighting, and pairs the discussion with original 3D illustrations. The annotated WebVTT includes faint overlapping speech that is omitted from the main captions for readability.
+
+The two locator tones after the last question are an illustrative sound effect added for this edit. The remote, furniture and line drawings are visual interpretations. The feature remains a proposal. The recording contains no product demonstration or endorsement.
+
+No affiliation with or endorsement by the AMI project or the participants is implied.

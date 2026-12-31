@@ -1,0 +1,126 @@
+{
+  "hashes": {
+    "en\\index.html": "c4985c466e38accaacbdd13dd750f8080406387c5ea17b5007c2175464a220e8",
+    "en\\press.css": "4ff23e95b03db4587febbd4fbe8158d8424860bfd334e06262a431a87fb0a06b",
+    "en\\press.js": "41e92db84daeb322e28dfae9d3a48a354ab7f590e9b17a47b214398a8a783774",
+    "en\\plates.js": "be0513db13c2a89bbf1b3be426bf616d8e99f3cbd92fdcb122ea3117a960f1ce",
+    "ja\\index.html": "4d6092c867cd39fed0211cedac796fcb98a2a9086b1f45391815a2127aef5704",
+    "ja\\press.css": "c4af1e02ca15c78cab62a7acba7b1edded25afa9b2df8556a257c4ec33198a4a",
+    "ja\\press.js": "30dc7e587c80e06f62f04c3dd7a78a5bfa0200787256e69f245b23dd2472c147",
+    "ja\\plates.js": "a1367f6c61b46891c97b4e4c11ddbf157a7aa40c6295240497aac911999e0b9e"
+  },
+  "runs": [
+    {
+      "engine": "chromium",
+      "width": 390,
+      "language": "en",
+      "moves": [
+        3,
+        4,
+        4,
+        5,
+        7,
+        8
+      ],
+      "dialogOverflow": 0
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "language": "ja",
+      "moves": [
+        3,
+        4,
+        4,
+        5,
+        7,
+        8
+      ],
+      "dialogOverflow": 0
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "language": "en",
+      "moves": [
+        3,
+        4,
+        4,
+        5,
+        7,
+        8
+      ],
+      "dialogOverflow": 0
+    },
+    {
+      "engine": "chromium",
+      "width": 1280,
+      "language": "ja",
+      "moves": [
+        3,
+        4,
+        4,
+        5,
+        7,
+        8
+      ],
+      "dialogOverflow": 0
+    },
+    {
+      "engine": "firefox",
+      "width": 390,
+      "language": "en",
+      "moves": [
+        3,
+        4,
+        4,
+        5,
+        7,
+        8
+      ],
+      "dialogOverflow": 0
+    },
+    {
+      "engine": "firefox",
+      "width": 390,
+      "language": "ja",
+      "moves": [
+        3,
+        4,
+        4,
+        5,
+        7,
+        8
+      ],
+      "dialogOverflow": 0
+    },
+    {
+      "engine": "firefox",
+      "width": 1280,
+      "language": "en",
+      "moves": [
+        3,
+        4,
+        4,
+        5,
+        7,
+        8
+      ],
+      "dialogOverflow": 0
+    },
+    {
+      "engine": "firefox",
+      "width": 1280,
+      "language": "ja",
+      "moves": [
+        3,
+        4,
+        4,
+        5,
+        7,
+        8
+      ],
+      "dialogOverflow": 0
+    }
+  ]
+}

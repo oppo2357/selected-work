@@ -1,0 +1,76 @@
+fiscal_year_ending_june,borough,group,AMI_0_30,AMI_31_50,AMI_51_80,AMI_81_120,AMI_121_165,superintendents,all_counted_units
+2022,Bronx,New construction,996,212,498,93,1201,9,3009
+2022,Bronx,Other preservation,402,706,804,5,312,21,2250
+2022,Bronx,Agreement-only preservation,120,280,313,24,1,7,745
+2022,Brooklyn,New construction,954,903,1370,155,1299,13,4694
+2022,Brooklyn,Other preservation,368,183,234,254,5,7,1051
+2022,Brooklyn,Agreement-only preservation,0,0,0,0,0,0,0
+2022,Manhattan,New construction,131,200,474,124,531,3,1463
+2022,Manhattan,Other preservation,299,751,287,374,10,7,1728
+2022,Manhattan,Agreement-only preservation,227,24,12,4,0,5,272
+2022,Queens,New construction,243,56,647,9,611,3,1569
+2022,Queens,Other preservation,6,30,18,19,1,0,74
+2022,Queens,Agreement-only preservation,0,0,0,0,0,0,0
+2022,Staten Island,New construction,0,1,277,0,0,0,278
+2022,Staten Island,Other preservation,2,3,215,107,0,1,328
+2022,Staten Island,Agreement-only preservation,0,0,0,0,0,0,0
+2023,Bronx,New construction,910,413,937,46,2305,13,4624
+2023,Bronx,Other preservation,423,317,312,99,16,18,1185
+2023,Bronx,Agreement-only preservation,161,533,631,85,0,12,1422
+2023,Brooklyn,New construction,903,905,1448,158,2154,13,5581
+2023,Brooklyn,Other preservation,532,1565,1617,329,3,8,4054
+2023,Brooklyn,Agreement-only preservation,186,591,756,18,0,9,1560
+2023,Manhattan,New construction,206,352,491,279,126,3,1457
+2023,Manhattan,Other preservation,1186,484,596,49,87,8,2410
+2023,Manhattan,Agreement-only preservation,407,91,35,3,4,3,543
+2023,Queens,New construction,473,169,455,24,542,5,1668
+2023,Queens,Other preservation,176,24,17,17,5,2,241
+2023,Queens,Agreement-only preservation,39,48,318,266,7,0,678
+2023,Staten Island,New construction,0,1,14,0,9,0,24
+2023,Staten Island,Other preservation,3,1,0,2,0,0,6
+2023,Staten Island,Agreement-only preservation,0,0,0,0,0,0,0
+2024,Bronx,New construction,786,517,714,0,3679,12,5708
+2024,Bronx,Other preservation,137,1107,76,8,3,9,1340
+2024,Bronx,Agreement-only preservation,32,996,1498,79,0,22,2627
+2024,Brooklyn,New construction,1243,750,1769,328,1746,13,5849
+2024,Brooklyn,Other preservation,615,986,380,222,2,25,2230
+2024,Brooklyn,Agreement-only preservation,106,24,111,13,41,3,298
+2024,Manhattan,New construction,484,122,255,90,240,6,1197
+2024,Manhattan,Other preservation,525,433,563,148,77,14,1760
+2024,Manhattan,Agreement-only preservation,619,367,294,278,22,8,1588
+2024,Queens,New construction,648,414,718,490,703,7,2980
+2024,Queens,Other preservation,3,11,8,4,3,1,30
+2024,Queens,Agreement-only preservation,31,173,246,256,17,4,727
+2024,Staten Island,New construction,0,3,13,0,27,0,43
+2024,Staten Island,Other preservation,76,2,0,2,0,0,80
+2024,Staten Island,Agreement-only preservation,0,0,0,0,0,0,0
+2025,Bronx,New construction,477,518,581,101,2870,8,4555
+2025,Bronx,Other preservation,554,643,529,21,0,17,1764
+2025,Bronx,Agreement-only preservation,581,241,1282,324,2,9,2439
+2025,Brooklyn,New construction,948,738,1346,72,1861,11,4976
+2025,Brooklyn,Other preservation,475,888,1409,27,0,17,2816
+2025,Brooklyn,Agreement-only preservation,92,46,13,1,3,2,157
+2025,Manhattan,New construction,288,143,279,301,406,3,1420
+2025,Manhattan,Other preservation,710,1272,1184,99,80,20,3365
+2025,Manhattan,Agreement-only preservation,409,256,770,338,111,12,1896
+2025,Queens,New construction,243,168,484,38,1767,5,2705
+2025,Queens,Other preservation,275,111,515,237,202,5,1345
+2025,Queens,Agreement-only preservation,1,76,661,3,0,3,744
+2025,Staten Island,New construction,0,3,19,23,9,0,54
+2025,Staten Island,Other preservation,462,40,25,87,0,2,616
+2025,Staten Island,Agreement-only preservation,0,0,0,0,0,0,0
+2026,Bronx,New construction,1409,678,1886,54,647,13,4687
+2026,Bronx,Other preservation,584,1819,226,30,1,39,2699
+2026,Bronx,Agreement-only preservation,107,551,367,52,1,11,1089
+2026,Brooklyn,New construction,816,1015,1684,117,622,12,4266
+2026,Brooklyn,Other preservation,1657,801,147,278,0,13,2896
+2026,Brooklyn,Agreement-only preservation,222,41,155,25,9,3,455
+2026,Manhattan,New construction,307,303,528,207,279,5,1629
+2026,Manhattan,Other preservation,616,538,575,51,103,18,1901
+2026,Manhattan,Agreement-only preservation,530,468,412,211,11,30,1662
+2026,Queens,New construction,519,346,643,281,628,7,2424
+2026,Queens,Other preservation,7,3,16,4,0,0,30
+2026,Queens,Agreement-only preservation,24,226,505,179,0,6,940
+2026,Staten Island,New construction,12,43,42,17,0,1,115
+2026,Staten Island,Other preservation,954,442,693,18,1,5,2113
+2026,Staten Island,Agreement-only preservation,1,6,0,0,0,0,7

@@ -1,0 +1,869 @@
+{
+  "dateUTC": "2026-12-28",
+  "defaultFeed": [
+    {
+      "id": 1639,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1639"
+    },
+    {
+      "id": 1638,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1638"
+    },
+    {
+      "id": 1637,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1637"
+    },
+    {
+      "id": 1635,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1635"
+    },
+    {
+      "id": 1634,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1634"
+    },
+    {
+      "id": 1633,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1633"
+    },
+    {
+      "id": 1632,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1632"
+    },
+    {
+      "id": 1631,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1631"
+    },
+    {
+      "id": 1629,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1629"
+    },
+    {
+      "id": 1628,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1628"
+    },
+    {
+      "id": 351,
+      "chainId": 42161,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/arbitrum/bounty/351"
+    },
+    {
+      "id": 1627,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1627"
+    },
+    {
+      "id": 1625,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1625"
+    },
+    {
+      "id": 1621,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1621"
+    },
+    {
+      "id": 1618,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1618"
+    },
+    {
+      "id": 1617,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1617"
+    },
+    {
+      "id": 56,
+      "chainId": 1,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/mainnet/bounty/56"
+    },
+    {
+      "id": 1609,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1609"
+    },
+    {
+      "id": 1606,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1606"
+    },
+    {
+      "id": 1603,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1603"
+    }
+  ],
+  "expandedFeed": [
+    {
+      "id": 1639,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1639"
+    },
+    {
+      "id": 1638,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1638"
+    },
+    {
+      "id": 1637,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1637"
+    },
+    {
+      "id": 1635,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1635"
+    },
+    {
+      "id": 1634,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1634"
+    },
+    {
+      "id": 1633,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1633"
+    },
+    {
+      "id": 1632,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1632"
+    },
+    {
+      "id": 1631,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1631"
+    },
+    {
+      "id": 1629,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1629"
+    },
+    {
+      "id": 1628,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1628"
+    },
+    {
+      "id": 351,
+      "chainId": 42161,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/arbitrum/bounty/351"
+    },
+    {
+      "id": 1627,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1627"
+    },
+    {
+      "id": 1625,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1625"
+    },
+    {
+      "id": 1621,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1621"
+    },
+    {
+      "id": 1618,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1618"
+    },
+    {
+      "id": 1617,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1617"
+    },
+    {
+      "id": 56,
+      "chainId": 1,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/mainnet/bounty/56"
+    },
+    {
+      "id": 1609,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1609"
+    },
+    {
+      "id": 1606,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1606"
+    },
+    {
+      "id": 1603,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1603"
+    },
+    {
+      "id": 1600,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1600"
+    },
+    {
+      "id": 1597,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1597"
+    },
+    {
+      "id": 1598,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1598"
+    },
+    {
+      "id": 1587,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1587"
+    },
+    {
+      "id": 1579,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1579"
+    },
+    {
+      "id": 53,
+      "chainId": 1,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/mainnet/bounty/53"
+    },
+    {
+      "id": 51,
+      "chainId": 1,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/mainnet/bounty/51"
+    },
+    {
+      "id": 1574,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1574"
+    },
+    {
+      "id": 1570,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1570"
+    },
+    {
+      "id": 1561,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1561"
+    },
+    {
+      "id": 1560,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1560"
+    },
+    {
+      "id": 342,
+      "chainId": 42161,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/arbitrum/bounty/342"
+    },
+    {
+      "id": 47,
+      "chainId": 1,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/mainnet/bounty/47"
+    },
+    {
+      "id": 1536,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1536"
+    },
+    {
+      "id": 1531,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1531"
+    },
+    {
+      "id": 1527,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1527"
+    },
+    {
+      "id": 1511,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1511"
+    },
+    {
+      "id": 1501,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1501"
+    },
+    {
+      "id": 337,
+      "chainId": 42161,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/arbitrum/bounty/337"
+    },
+    {
+      "id": 40,
+      "chainId": 1,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/mainnet/bounty/40"
+    },
+    {
+      "id": 1492,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1492"
+    },
+    {
+      "id": 1488,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1488"
+    },
+    {
+      "id": 1487,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1487"
+    },
+    {
+      "id": 1479,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1479"
+    },
+    {
+      "id": 1475,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1475"
+    },
+    {
+      "id": 1455,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1455"
+    },
+    {
+      "id": 1445,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1445"
+    },
+    {
+      "id": 1444,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1444"
+    },
+    {
+      "id": 1443,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1443"
+    },
+    {
+      "id": 1442,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1442"
+    },
+    {
+      "id": 1441,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1441"
+    },
+    {
+      "id": 1440,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1440"
+    },
+    {
+      "id": 1439,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1439"
+    },
+    {
+      "id": 1438,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1438"
+    },
+    {
+      "id": 1437,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1437"
+    },
+    {
+      "id": 1436,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1436"
+    },
+    {
+      "id": 1435,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1435"
+    },
+    {
+      "id": 1434,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1434"
+    },
+    {
+      "id": 1433,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1433"
+    },
+    {
+      "id": 1432,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1432"
+    },
+    {
+      "id": 1431,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1431"
+    },
+    {
+      "id": 1430,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1430"
+    },
+    {
+      "id": 1429,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1429"
+    },
+    {
+      "id": 1428,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1428"
+    },
+    {
+      "id": 1427,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1427"
+    },
+    {
+      "id": 1426,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1426"
+    },
+    {
+      "id": 1425,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1425"
+    },
+    {
+      "id": 1424,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1424"
+    },
+    {
+      "id": 1422,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1422"
+    },
+    {
+      "id": 1407,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1407"
+    },
+    {
+      "id": 1405,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1405"
+    },
+    {
+      "id": 1352,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1352"
+    },
+    {
+      "id": 1324,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1324"
+    },
+    {
+      "id": 1237,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1237"
+    },
+    {
+      "id": 1236,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1236"
+    },
+    {
+      "id": 1235,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1235"
+    },
+    {
+      "id": 1233,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1233"
+    },
+    {
+      "id": 1232,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1232"
+    },
+    {
+      "id": 1231,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1231"
+    },
+    {
+      "id": 1223,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1223"
+    },
+    {
+      "id": 1222,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1222"
+    },
+    {
+      "id": 1219,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1219"
+    },
+    {
+      "id": 1216,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1216"
+    },
+    {
+      "id": 1215,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1215"
+    },
+    {
+      "id": 1209,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1209"
+    },
+    {
+      "id": 1192,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1192"
+    },
+    {
+      "id": 1190,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1190"
+    },
+    {
+      "id": 305,
+      "chainId": 42161,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/arbitrum/bounty/305"
+    },
+    {
+      "id": 296,
+      "chainId": 42161,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/arbitrum/bounty/296"
+    },
+    {
+      "id": 1145,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1145"
+    },
+    {
+      "id": 287,
+      "chainId": 42161,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/arbitrum/bounty/287"
+    },
+    {
+      "id": 1116,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1116"
+    },
+    {
+      "id": 1114,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1114"
+    },
+    {
+      "id": 1113,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1113"
+    },
+    {
+      "id": 1108,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1108"
+    },
+    {
+      "id": 1106,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1106"
+    },
+    {
+      "id": 1097,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1097"
+    },
+    {
+      "id": 1096,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1096"
+    },
+    {
+      "id": 1093,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1093"
+    },
+    {
+      "id": 235,
+      "chainId": 42161,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/arbitrum/bounty/235"
+    }
+  ],
+  "details": [
+    {
+      "id": 351,
+      "chainId": 42161,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/arbitrum/bounty/351",
+      "acceptingClaims": true,
+      "onChainId": 171,
+      "excerpt": "**Submission deadline:** Monday, December 28th, 2026 at 11:59pm PST."
+    },
+    {
+      "id": 1492,
+      "chainId": 8453,
+      "deadline": null,
+      "inProgress": true,
+      "url": "https://poidh.xyz/base/bounty/1492",
+      "acceptingClaims": true,
+      "onChainId": 506,
+      "excerpt": "DEADLINE: 5:00pm Eastern, Friday October 30, 2026 (21:00 UTC). Claims after that do not count."
+    }
+  ]
+}

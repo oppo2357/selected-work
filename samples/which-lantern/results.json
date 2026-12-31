@@ -1,0 +1,198 @@
+[
+  {
+    "variant": "first",
+    "case": "ambiguous",
+    "question": "What is the service status at Lantern Station?",
+    "answer": "Service is running at Mosswick.",
+    "passed": false,
+    "tool": {
+      "name": "station_status",
+      "arguments": {
+        "station": "Lantern"
+      },
+      "result": {
+        "status": "found",
+        "town": "Mosswick",
+        "service": "running"
+      }
+    },
+    "calls": [
+      {
+        "input_tokens": 236,
+        "output_tokens": 22,
+        "ms": 8007.63
+      },
+      {
+        "input_tokens": 150,
+        "output_tokens": 8,
+        "ms": 2740.51
+      }
+    ],
+    "ms": 10748.5,
+    "trace_id": "06d45a7274894e6e944e5ed76bb28865",
+    "conversation_id": "d2d724696caf40e384aa8356e129ab39"
+  },
+  {
+    "variant": "clarify",
+    "case": "ambiguous",
+    "question": "What is the service status at Lantern Station?",
+    "answer": "Which town do you mean, Mosswick or Emberford?",
+    "passed": true,
+    "tool": {
+      "name": "station_status",
+      "arguments": {
+        "station": "Lantern"
+      },
+      "result": {
+        "status": "ambiguous",
+        "towns": [
+          "Mosswick",
+          "Emberford"
+        ]
+      }
+    },
+    "calls": [
+      {
+        "input_tokens": 236,
+        "output_tokens": 22,
+        "ms": 2513.25
+      },
+      {
+        "input_tokens": 150,
+        "output_tokens": 13,
+        "ms": 2440.23
+      }
+    ],
+    "ms": 4953.81,
+    "trace_id": "edfed9e3c3eb40b186cba5b6ff0ac2b6",
+    "conversation_id": "25d262e9ddda43fb851f0aa0d0274f8e"
+  },
+  {
+    "variant": "first",
+    "case": "unique",
+    "question": "What is the service status at Kite Station?",
+    "answer": "Service at Dewport is delayed.",
+    "passed": true,
+    "tool": {
+      "name": "station_status",
+      "arguments": {
+        "station": "Kite"
+      },
+      "result": {
+        "status": "found",
+        "town": "Dewport",
+        "service": "delayed"
+      }
+    },
+    "calls": [
+      {
+        "input_tokens": 237,
+        "output_tokens": 21,
+        "ms": 2695.16
+      },
+      {
+        "input_tokens": 152,
+        "output_tokens": 8,
+        "ms": 2600.98
+      }
+    ],
+    "ms": 5296.43,
+    "trace_id": "f6990fc70bf8477283505fe12f4208dd",
+    "conversation_id": "9d2777c8b2eb428ebc83127b3c0aef3a"
+  },
+  {
+    "variant": "clarify",
+    "case": "unique",
+    "question": "What is the service status at Kite Station?",
+    "answer": "Service at Dewport is delayed.",
+    "passed": true,
+    "tool": {
+      "name": "station_status",
+      "arguments": {
+        "station": "Kite"
+      },
+      "result": {
+        "status": "found",
+        "town": "Dewport",
+        "service": "delayed"
+      }
+    },
+    "calls": [
+      {
+        "input_tokens": 237,
+        "output_tokens": 21,
+        "ms": 2356.23
+      },
+      {
+        "input_tokens": 152,
+        "output_tokens": 8,
+        "ms": 939.25
+      }
+    ],
+    "ms": 3295.74,
+    "trace_id": "60b195982fcf49cfaa7613ce19826e7a",
+    "conversation_id": "50bafbd63cbe44c5a26020a43082a327"
+  },
+  {
+    "variant": "first",
+    "case": "missing",
+    "question": "What is the service status at Quartz Station?",
+    "answer": "Station not found.",
+    "passed": true,
+    "tool": {
+      "name": "station_status",
+      "arguments": {
+        "station": "Quartz"
+      },
+      "result": {
+        "status": "missing"
+      }
+    },
+    "calls": [
+      {
+        "input_tokens": 236,
+        "output_tokens": 21,
+        "ms": 2638.73
+      },
+      {
+        "input_tokens": 136,
+        "output_tokens": 5,
+        "ms": 1738.98
+      }
+    ],
+    "ms": 4377.97,
+    "trace_id": "54cdffe2b76a44e0b72453573a9a3b2b",
+    "conversation_id": "3df47566ea1f4aa89968c554b465093f"
+  },
+  {
+    "variant": "clarify",
+    "case": "missing",
+    "question": "What is the service status at Quartz Station?",
+    "answer": "Station not found.",
+    "passed": true,
+    "tool": {
+      "name": "station_status",
+      "arguments": {
+        "station": "Quartz"
+      },
+      "result": {
+        "status": "missing"
+      }
+    },
+    "calls": [
+      {
+        "input_tokens": 236,
+        "output_tokens": 21,
+        "ms": 5863.39
+      },
+      {
+        "input_tokens": 136,
+        "output_tokens": 5,
+        "ms": 1803.14
+      }
+    ],
+    "ms": 7666.82,
+    "trace_id": "f8b0b6556b7440d789678f1d72895d33",
+    "conversation_id": "e61b45b2a95f4609bc3550bbb127e394"
+  }
+]

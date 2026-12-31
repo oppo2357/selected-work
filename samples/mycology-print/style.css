@@ -1,0 +1,51 @@
+@font-face{font-family:Alegreya;src:url(./fonts/alegreya.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Alegreya;font-style:italic;src:url(./fonts/alegreya-italic.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(./fonts/alegreya-sans.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Alegreya Sans";src:url(./fonts/alegreya-sans-bold.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--booth:#D8DBD4;--spruce:#16211C;--chant:#E3A02B;--bone:#EFE9DA;--rust:#B4472A;--photo:#73756D;--g:clamp(24px,4.5vw,64px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--booth);color:var(--spruce);font:400 20px/1.42 "Alegreya Sans",sans-serif;overflow-x:hidden}
+img,svg{display:block;max-width:100%;height:auto}a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--chant);outline-offset:3px}
+h1,h2,h3,h4{font-family:Alegreya,serif;letter-spacing:-.015em;text-wrap:balance}
+h1{font-weight:800;font-size:clamp(42px,6.6vw,96px);line-height:1.06;letter-spacing:-.025em}
+h2{font-weight:800;font-size:clamp(40px,4.6vw,64px);line-height:1}h3{font-weight:700;font-size:26px;line-height:1.15}h4{font-weight:700;font-size:20px;line-height:1.1}
+.lead{font:400 clamp(20px,1.7vw,23px)/1.38 Alegreya,serif;margin-top:16px;max-width:34em;text-wrap:pretty}
+dl{margin-top:24px;font-size:18px}dl div{display:grid;grid-template-columns:136px 1fr;gap:16px;padding:4px 0}dt{font-weight:700}dd{margin:0}
+.check{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:16px;cursor:pointer}.check input{width:20px;height:20px;accent-color:var(--spruce)}
+.hero{background:var(--spruce);color:var(--bone);min-height:min(100svh,1000px);display:flex;flex-direction:column;overflow:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px var(--g);font-size:18px}nav div{display:flex;gap:8px 28px}nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}.home{font:800 24px/1 Alegreya,serif}
+.intro{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:40px;align-items:end;padding:clamp(24px,5vh,56px) var(--g) 24px}.intro p{font:400 21px/1.4 Alegreya,serif;padding-bottom:8px;text-wrap:pretty}
+.hero picture{margin-top:auto}.tableau{width:100%}
+.poster{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;padding:104px var(--g)}
+.sheet{align-self:start;position:sticky;top:24px;font-size:17px}.sheet img{width:auto;max-height:calc(100vh - 88px);aspect-ratio:3/4}.sheet span{display:block;margin-top:8px}
+.spec{font-size:18px;margin-top:8px}
+.tabs{display:none;grid-template-columns:1fr 1fr;column-gap:24px;margin:24px 0 16px}.js .tabs{display:grid}
+.tabs button{appearance:none;background:none;border:0;border-radius:0;padding:10px 0;min-height:44px;text-align:left;font:400 19px/1.2 "Alegreya Sans",sans-serif;color:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:4px;text-underline-offset:6px;text-decoration-skip-ink:none}
+.tabs button:hover{text-decoration-color:rgb(22 33 28/.3)}.tabs button[aria-selected=true]{text-decoration-color:var(--chant)}
+.panel{background:var(--spruce);color:var(--bone);padding:24px;margin-top:16px}.js .panel{margin-top:0}.js .panel:not(.on){display:none}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}.duo figcaption{padding:8px 8px 0}.bi{font:italic 500 18px/1.25 Alegreya,serif}.st{font-weight:700;font-size:17px;color:#F0B23E}.st.bad{color:#F0866A}
+.mk{font-size:17px;line-height:1.28;padding-left:18px;text-indent:-18px;margin-top:2px}.st+.mk{margin-top:8px}.mk i{font:italic 700 18px/1 Alegreya,serif;display:inline-block;width:14px;text-indent:0}
+.spore{display:flex;align-items:center;gap:8px;font-size:17px;margin-top:8px;line-height:1.15}.spore svg{flex:none}
+.tell{font:400 20px/1.35 Alegreya,serif;padding:16px 8px 0;text-wrap:pretty}.tell b{font-weight:700}.note{text-wrap:pretty;font-size:17px;margin-top:16px}
+.jtop{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:64px;align-items:end;padding:40px var(--g) 64px}.front{width:min(100%,440px);justify-self:end}
+.wrap{position:relative;background:#DB9126}.wrap img{width:100%}
+.g{position:absolute;pointer-events:none;opacity:0}.on>.g{opacity:1}
+.trim{inset:1.4286% 1.0549%;border:1.5px solid var(--bone)}.spine{left:47.468%;width:5.063%;top:0;bottom:0;border:solid var(--bone);border-width:0 1.5px}
+.repeat{background:var(--photo);color:#fff;padding-top:104px}.rhead{padding:0 var(--g);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);column-gap:64px;align-items:end}.rhead h2{grid-column:1}.rhead .lead{grid-column:1}.rhead fieldset{grid-column:2;grid-row:1/3;border:0;padding:0;justify-self:end;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+legend{font-weight:700;float:left;margin-right:0;padding:0}fieldset label{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;gap:8px}fieldset input{width:20px;height:20px;accent-color:var(--spruce)}
+.garments{width:100%}
+.proof{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:64px;align-items:end;padding:24px var(--g) 104px}.proof figure{position:relative}.corner{width:100%}.cap{font-size:17px;margin:8px 0 40px}.proof h3+p{margin-top:8px}.proof dl{margin-bottom:16px}
+.tile{inset:0;background:linear-gradient(#fff,#fff) 50% 0/2px 100% no-repeat,linear-gradient(#fff,#fff) 0 50%/100% 2px no-repeat;outline:2px solid #fff;outline-offset:-2px}
+.mark{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}.stitch{width:100%;height:100%;object-fit:cover;min-height:100%}.mk2{padding:104px var(--g) 104px 64px;align-self:center}
+.mk2 p a{margin-right:24px;display:inline-block;padding:6px 0}.vec{display:flex;align-items:center;gap:40px;margin-top:24px}.vec>svg{width:200px;height:200px;background:var(--spruce);flex:none}.sizes{display:flex;align-items:center;gap:24px}.sizes svg:nth-child(1){width:96px}.sizes svg:nth-child(2){width:56px}.sizes svg:nth-child(3){width:32px}
+.threads{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:24px}.threads li{display:flex;align-items:center;gap:8px}.threads i{width:28px;height:28px}
+footer{background:var(--spruce);color:var(--bone);padding:104px var(--g) 64px}table{border-collapse:collapse;margin:24px 0;width:100%;max-width:960px}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}tbody th{text-align:left;font:700 22px/1.3 Alegreya,serif;padding:10px 40px 10px 0;width:260px;vertical-align:baseline}td{padding:10px 0;vertical-align:baseline}.end{margin-top:64px;font-size:17px}
+@media(max-width:1000px){.poster{grid-template-columns:1fr;gap:40px;padding:64px var(--g)}.sheet{position:static}.sheet img{max-height:none;width:100%}.jtop{gap:40px}.mark{grid-template-columns:1fr}.stitch{aspect-ratio:1}.mk2{padding:64px var(--g)}.proof{grid-template-columns:1fr;gap:24px;padding-bottom:64px}.rhead{grid-template-columns:1fr}.rhead fieldset{grid-column:1;grid-row:auto;justify-self:start;margin-top:16px}.repeat{padding-top:64px}.intro{grid-template-columns:1fr;gap:16px}}
+@media(max-width:700px){nav{padding:8px var(--g)}nav{flex-wrap:wrap}nav div{gap:0 12px;font-size:16px}.home{font-size:22px}.hero{min-height:0}.intro{padding-top:32px}.intro p{font-size:20px}
+.tabs{grid-template-columns:1fr}.panel{margin-left:calc(var(--g)*-1);margin-right:calc(var(--g)*-1);padding:16px 12px 24px}.js .panel{margin-top:8px}.duo{gap:8px}.duo h4{font-size:19px}.mk,.st,.spore,.bi{font-size:16.5px}
+.jtop{grid-template-columns:1fr;padding:24px var(--g) 40px}.front{width:78%;justify-self:start}.wrap{overflow:hidden}
+dl div{grid-template-columns:112px 1fr}.garments{width:100%}.vec{flex-direction:row;gap:20px}.vec>svg{width:148px;height:148px}.sizes{gap:12px}.sizes svg:nth-child(1){width:72px}.sizes svg:nth-child(2){width:44px}.sizes svg:nth-child(3){width:28px}
+fieldset legend{width:100%}.rhead fieldset{width:100%;justify-content:space-between;gap:0 8px}tbody th,td{display:block;padding:0;width:auto}tbody th{padding-top:16px}footer{padding:64px var(--g) 40px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.nb{white-space:nowrap}

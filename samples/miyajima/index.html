@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f4eb">
+<link rel="icon" href="data:,">
+<title>Miyajima · An interactive coastal atlas</title>
+<meta name="description" content="Explore Miyajima’s Great Torii, shrine and five-storey pagoda in five views. Includes downloadable Blender and glTF models of the gate.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Miyajima · An interactive coastal atlas">
+<meta property="og:description" content="Explore Miyajima’s Great Torii, shrine and five-storey pagoda in five views. Includes downloadable Blender and glTF models of the gate.">
+<meta property="og:url" content="https://oppo2357.github.io/selected-work/samples/miyajima/">
+<meta property="og:image" content="https://oppo2357.github.io/selected-work/samples/miyajima/torii-preview.jpg">
+<meta property="og:image:alt" content="The vermilion Great Torii as rendered in the interactive Miyajima study.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#f7f4eb;color:#183a39;font-family:system-ui, sans-serif}
+main{max-width:1500px;margin:auto;padding:0 clamp(16px,4vw,64px)}
+header{display:flex;align-items:end;justify-content:space-between;gap:18px;padding:24px 0 15px;border-bottom:1px solid #b1b9aa}
+h1{font:normal clamp(40px,6vw,80px)/.98 Georgia,serif;letter-spacing:-.055em;margin:0}
+header p,.detail,.note{margin:0;max-width:34em;font-size:14px;line-height:1.5}
+header p{text-align:right}header h1 small{display:inline-block;vertical-align:middle;font:400 .26em/1.1 Georgia,serif;letter-spacing:.09em;color:#826941;margin:.2em 0 0 .35em}#view{overflow:hidden;position:relative;background:#d0d8d3;height:clamp(375px,65svh,780px);margin-top:14px;border:1px solid #c5c8b7}
+canvas{width:100%;height:100%;display:block;touch-action:none;outline-offset:-4px}
+#status{position:absolute;inset:44% 12% auto;text-align:center;font-size:14px;color:#244341;background:#f7f4ebed;padding:12px}
+.toolbar{display:flex;justify-content:space-between;align-items:start;flex-wrap:wrap;gap:12px;padding:14px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px}button{background:transparent;border:1px solid #9ca99b;color:#183a39;padding:8px 14px;border-radius:22px;font:inherit;font-size:14px;cursor:pointer}
+button[aria-pressed=true]{background:#23453f;color:#fff;border-color:#23453f}button:focus-visible,a:focus-visible{outline:3px solid #bf552e;outline-offset:2px}
+.detail{max-width:37em}footer{border-top:1px solid #c3c8b9;color:#455d54;padding:10px 0 16px;font-size:12px;line-height:1.55}a{color:inherit}
+@media(max-width:700px){header{padding-top:18px}#view{height:57svh;min-height:325px}header p{font-size:12px}button{padding:8px 10px}.toolbar{gap:9px}.detail{font-size:13px}}
+#poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#d0d8d3}
+#view:has(canvas[data-settled]) #poster{display:none}
+#view:not(:has(canvas[data-settled])) + .toolbar{display:none}
+#view:not(:has(canvas[data-settled])) canvas{visibility:hidden}
+#status{inset:auto 0 0;margin:0}
+#status:empty{display:none}
+#orbit-help{display:none}
+#view:has(canvas[data-settled]) ~ footer #orbit-help{display:inline}
+</style>
+<main>
+<header><h1>Miyajima <small lang="ja">宮島</small></h1><p>Seto Inland Sea<br>Hiroshima, Japan</p></header>
+<section id="view" aria-label="Interactive three-dimensional coastal landscape">
+<img id="poster" src="./torii-preview.jpg" alt="The vermilion Great Torii reflected in the water, with the shrine and wooded mountains behind it.">
+<canvas aria-label="Drag to orbit the terrain. Use the buttons below to explore specific landmarks." tabindex="0"></canvas>
+<div id="status" role="status"></div></section>
+<div class="toolbar"><nav aria-label="Landmark views">
+<button type="button" data-view="gate" aria-pressed="true">Great Torii</button>
+<button type="button" data-view="tablet" aria-pressed="false">Inscription</button>
+<button type="button" data-view="coast" aria-pressed="false">Coastline</button>
+<button type="button" data-view="shrine" aria-pressed="false">Itsukushima Shrine</button>
+<button type="button" data-view="pagoda" aria-pressed="false">Five-storied Pagoda</button>
+</nav><p id="detail" class="detail" aria-live="polite">Drag to orbit, scroll or pinch to zoom.</p></div>
+<footer><span id="orbit-help">Drag or use the arrow keys to orbit. Scroll or pinch to zoom.</span> Download the Great Torii as <a href="./gate.blend" download>editable Blender source</a> or <a href="./gate.glb" download>GLB</a>.<br>
+Terrain and aerial imagery adapted from the <a href="https://maps.gsi.go.jp/development/ichiran.html">Geospatial Information Authority of Japan</a>. Map data <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>.
+<details><summary>Map data and architectural references</summary>
+<p>Terrain adapted from <a href="https://maps.gsi.go.jp/development/demtile.html">Geospatial Information Authority of Japan elevation tiles</a>. Building and street locations derived from <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>. The <a href="./inlet.json" download>derived layout</a> is available under <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Architectural studies reference the Miyajima Tourist Association’s descriptions of the <a href="https://www.miyajima.or.jp/sightseeing/ss_ootorii.html">Great Torii</a>, <a href="https://www.miyajima.or.jp/sightseeing/ss_itsukushima.html">shrine buildings</a> and <a href="https://www.miyajima.or.jp/sightseeing/ss_goju.html">pagoda</a>. The tower’s three-bay frame, galleries and eaves follow the <a href="https://www.itsukushimajinja.jp/jp/images/040_page/construction/kouji_25032501.pdf">shrine’s pre-repair elevation and timber details</a>. Timber details, seasonal light, trees and tide are artistic interpretations.</p></details></footer>
+</main>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+<script type="module" src="./scene.js"></script>
+</html>

@@ -1,0 +1,19 @@
+engine,version,viewport_css_px,outside_before,outside_after,controls_outside_before
+chromium,149.0.7827.55,320x568,6,0,left down right undo reset hint
+chromium,149.0.7827.55,360x640,0,0,
+chromium,149.0.7827.55,375x667,0,0,
+chromium,149.0.7827.55,390x844,0,0,
+chromium,149.0.7827.55,640x360,10,0,print blue red up left down right undo reset hint
+chromium,149.0.7827.55,844x390,10,0,print blue red up left down right undo reset hint
+firefox,151.0,320x568,6,0,left down right undo reset hint
+firefox,151.0,360x640,0,0,
+firefox,151.0,375x667,0,0,
+firefox,151.0,390x844,0,0,
+firefox,151.0,640x360,10,0,print blue red up left down right undo reset hint
+firefox,151.0,844x390,10,0,print blue red up left down right undo reset hint
+webkit,26.5,320x568,6,0,left down right undo reset hint
+webkit,26.5,360x640,0,0,
+webkit,26.5,375x667,0,0,
+webkit,26.5,390x844,0,0,
+webkit,26.5,640x360,10,0,print blue red up left down right undo reset hint
+webkit,26.5,844x390,10,0,print blue red up left down right undo reset hint
