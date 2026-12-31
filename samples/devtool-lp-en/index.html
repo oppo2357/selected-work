@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" data-palette="pad">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fishplate: webhook delivery that survives your customers' downtime</title>
+<meta name="description" content="Fishplate stores and signs every webhook, then retries delivery in order for up to 72 hours. Try the API and price your own volume on this page.">
+<meta property="og:title" content="Webhooks that survive your customers' downtime">
+<meta property="og:description" content="Stored, signed and retried in order for up to 72 hours.">
+<meta property="og:type" content="website">
+<!-- Use a full https:// address here after you publish. -->
+<meta property="og:image" content="./assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#D9EAD9">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+<script>
+  /* Applies ?palette= or the last choice before the page is drawn. */
+  (function () {
+    var p = null;
+    try { p = new URLSearchParams(location.search).get("palette") || localStorage.getItem("palette"); } catch (e) {}
+    if (p === "pad" || p === "night" || p === "timetable") document.documentElement.dataset.palette = p;
+    document.documentElement.classList.add("js");
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap top-row">
+    <a class="logo" href="#top" aria-label="Fishplate, back to top">
+      <svg viewBox="0 0 44 20" width="44" height="20" aria-hidden="true"><path d="M0 3h21v3H0zM23 3h21v3H23z"/><path fill-rule="evenodd" d="M5 8h34v10H5zM11 11.2a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zm7.5 0a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zm7 0a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zm7.5 0a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6z"/></svg>
+      <span>Fishplate</span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#api">Try the API</a>
+      <a href="#path">How it works</a>
+      <a href="#compare">Comparison</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#security">Security</a>
+      <fieldset class="swatches" id="swatches" hidden>
+        <legend class="sr">Page colours</legend>
+        <label title="Pad"><input type="radio" name="palette" value="pad"><span class="sw sw-pad"></span><span class="sr">Pad</span></label>
+        <label title="Night"><input type="radio" name="palette" value="night"><span class="sw sw-night"></span><span class="sr">Night</span></label>
+        <label title="Timetable"><input type="radio" name="palette" value="timetable"><span class="sw sw-timetable"></span><span class="sr">Timetable</span></label>
+      </fieldset>
+      <a class="nav-cta" href="#sandbox">Request a sandbox</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. Headline and live delivery chart -->
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-head">
+    <h1 id="h1">Webhooks that survive your customers’ downtime</h1>
+    <p>Send each event once. Fishplate stores it, signs it and retries delivery in order for up to 72 hours.</p>
+    <div class="actions">
+      <a class="btn" href="#sandbox">Request a sandbox</a>
+      <a class="link" href="#api">Try the API here</a>
+    </div>
+  </div>
+
+  <div class="chart" id="chart">
+    <canvas id="line" tabindex="0" role="img" aria-label="Live delivery chart. Each line is one webhook travelling from your app, through Fishplate, to a customer’s server. Use the left and right arrow keys to read single events." aria-describedby="readout"></canvas>
+    <ol class="stations" aria-hidden="true">
+      <li>Your app</li>
+      <li>Accepted</li>
+      <li>Queue</li>
+      <li>Customer’s server</li>
+    </ol>
+  </div>
+
+  <div class="wrap hero-foot">
+    <button class="btn btn-switch" id="toggle" type="button">Take their server down</button>
+    <p class="readout" id="readout">Each line is one webhook. A flat line is one waiting.</p>
+    <dl class="counts">
+      <div><dt>Waiting</dt><dd id="n-wait">0</dd></div>
+      <div><dt>Delivered</dt><dd id="n-done">0</dd></div>
+      <div><dt>Lost</dt><dd>0</dd></div>
+    </dl>
+    <button class="link pause" id="pause" type="button">Pause</button>
+  </div>
+  <p class="sr" id="live" role="status"></p>
+</section>
+
+<!-- 2. Why the chart looks like that -->
+<section class="story" aria-labelledby="h-story">
+  <div class="story-text">
+    <h2 id="h-story">Railways have drawn delays this way since the 1840s</h2>
+    <p>Put the stations down the side and the time across the top, and every train becomes a slanted line. When a train is held, its line goes flat. Anyone can see where the delay began and which trains are stuck behind it.</p>
+    <p>Your dashboard draws every customer’s webhooks the same way, so you can spot a stuck endpoint before they write in about it.</p>
+  </div>
+  <img src="./assets/threads.webp" width="1536" height="1024" loading="lazy" alt="Green threads pinned across graph paper as steep parallel lines. A bundle runs flat for a stretch before turning down together, beside three red zigzags.">
+</section>
+
+<!-- 3. Playground -->
+<section class="play" id="api" aria-labelledby="h-play">
+  <div class="wrap">
+    <div class="play-head">
+      <h2 id="h-play">Try the API</h2>
+      <p>Runs in your browser with sample data. No account needed.</p>
+    </div>
+    <div class="play-grid">
+      <form class="play-ctl" id="play-form">
+        <fieldset class="scen">
+          <legend>What happens</legend>
+          <div id="scen-list"></div>
+        </fieldset>
+        <div id="params"></div>
+        <button class="btn btn-run" type="submit" id="run">Run request</button>
+      </form>
+
+      <div class="pane pane-code">
+        <div class="pane-bar">
+          <div class="tabs" role="tablist" aria-label="Language" id="langs"></div>
+          <button class="copy" type="button" id="copy-code"><span>Copy</span></button>
+        </div>
+        <pre id="code" role="tabpanel" tabindex="0" aria-label="Request code"><code></code></pre>
+      </div>
+
+      <div class="pane pane-res" id="res">
+        <div class="pane-bar">
+          <p id="res-title">Response</p>
+          <button class="copy" type="button" id="copy-res"><span>Copy</span></button>
+        </div>
+        <pre id="json" tabindex="0" aria-label="Response body"><code></code></pre>
+      </div>
+
+      <div class="trace" id="trace">
+        <div class="trace-head"><h3 id="trace-title">Trace</h3><p id="trace-sum"></p></div>
+        <ol id="trace-rows"></ol>
+      </div>
+    </div>
+    <p class="sr" id="play-live" role="status"></p>
+  </div>
+</section>
+
+<!-- 4. Path of one event -->
+<section class="path wrap" id="path" aria-labelledby="h-path">
+  <h2 id="h-path"><span id="path-total">68</span> ms from your API call to their server</h2>
+  <div class="ruler" id="ruler" aria-hidden="true"></div>
+  <div class="path-grid">
+    <div class="stops" role="tablist" aria-label="Steps" aria-orientation="vertical" id="stops"></div>
+    <div class="stop-detail" role="tabpanel" id="stop-detail" tabindex="0">
+      <p class="lead" id="stop-text"></p>
+      <h3>If this step fails</h3>
+      <p id="stop-fail"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Comparison -->
+<section class="cmp wrap" id="compare" aria-labelledby="h-cmp">
+  <div class="cmp-head">
+    <h2 id="h-cmp">Compared with running it yourself</h2>
+    <div class="cmp-ctl">
+      <div class="tabs" role="tablist" aria-label="Measure" id="cmp-tabs"></div>
+      <div class="seg" id="cmp-cond"></div>
+    </div>
+  </div>
+  <div role="tabpanel" id="cmp-panel" tabindex="0" aria-live="polite">
+    <div id="cmp-body"></div>
+    <p class="cmp-note" id="cmp-note"></p>
+  </div>
+</section>
+
+<!-- 6. Pricing -->
+<section class="price" id="pricing" aria-labelledby="h-price">
+  <div class="wrap price-grid">
+    <form class="price-ctl" id="price-form" onsubmit="return false">
+      <h2 id="h-price">Price your own volume</h2>
+      <div id="sliders"></div>
+      <fieldset class="needs"><legend>We also need</legend><div id="needs"></div></fieldset>
+    </form>
+    <div class="bill" id="bill" aria-labelledby="bill-plan">
+      <div class="bill-top">
+        <h3 id="bill-plan"></h3>
+        <div class="seg" id="cycle"></div>
+      </div>
+      <p class="bill-total"><strong id="bill-total"></strong> <span>a month</span></p>
+      <p class="bill-why" id="bill-why"></p>
+      <table class="bill-lines"><caption class="sr">Monthly cost, line by line</caption><tbody id="bill-lines"></tbody></table>
+      <dl class="quote" id="quote" hidden></dl>
+      <div class="actions">
+        <a class="btn" href="#sandbox" id="bill-cta"></a>
+        <button class="link" type="button" id="copy-bill"><span>Copy estimate</span></button>
+      </div>
+      <h4>The same usage on each plan</h4>
+      <table class="bill-alt"><tbody id="bill-alt"></tbody></table>
+    </div>
+  </div>
+  <p class="sr" id="price-live" role="status"></p>
+</section>
+
+<!-- 7. Security. Every row marked data-replace is a sample claim: put your own facts here. -->
+<section class="sec wrap" id="security" aria-labelledby="h-sec">
+  <h2 id="h-sec">Security and support by plan</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-labelledby="h-sec">
+    <table id="matrix">
+      <thead><tr><td></td><th scope="col" data-plan="starter">Starter</th><th scope="col" data-plan="pro">Pro</th><th scope="col" data-plan="enterprise">Enterprise</th></tr></thead>
+      <tbody>
+        <tr data-replace="sla"><th scope="row">Uptime commitment</th><td>99.9%</td><td>99.95%</td><td>99.99%, with service credits</td></tr>
+        <tr data-replace="support"><th scope="row">First reply from an engineer</th><td>1 business day</td><td>4 hours, weekdays</td><td>30 minutes, day and night</td></tr>
+        <tr data-replace="residency"><th scope="row">Where payloads are stored</th><td>United States</td><td>United States or EU</td><td>US, EU, Singapore, or a region reserved for you</td></tr>
+        <tr data-replace="retention"><th scope="row">Payloads kept for replay</th><td>7 days</td><td>30 days</td><td>Up to 400 days, or deleted on delivery</td></tr>
+        <tr data-replace="soc2"><th scope="row">SOC 2 Type II report</th><td class="no">Not included</td><td>On request, under NDA</td><td>On request, under NDA</td></tr>
+        <tr data-replace="dpa"><th scope="row">Data processing agreement</th><td>Standard terms</td><td>Standard terms</td><td>Yours or ours</td></tr>
+        <tr data-replace="access"><th scope="row">Sign-in</th><td>Password and passkey</td><td>Google and GitHub</td><td>SAML and SCIM</td></tr>
+        <tr data-replace="audit"><th scope="row">Audit log</th><td class="no">Not included</td><td>90 days</td><td>400 days, with export</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 8. Questions -->
+<section class="faq wrap" aria-labelledby="h-faq">
+  <h2 id="h-faq">Questions engineers ask first</h2>
+  <div class="faq-list">
+    <details open><summary>What happens if Fishplate itself is down?</summary><p>The client libraries keep unsent events on disk and send them, with the same idempotency keys, once we answer again. Events we have already accepted are held in three zones and carry on from where they stopped.</p></details>
+    <details><summary>How long do you keep retrying?</summary><p>72 hours. The first retry is after 5 seconds and the wait doubles each time, up to one hour. You can change the schedule for each endpoint. If the server still has not returned a 2xx after 72 hours, we stop, keep the event for replay and move on to the next one.</p></details>
+    <details><summary>Do my customers have to change anything?</summary><p>No, if they already verify an HMAC signature. You can keep your current header names and signing format, and move one endpoint at a time.</p></details>
+    <details><summary>Is a retry billed as another event?</summary><p>No. You pay once for each event you send, however many attempts it takes. Replays you start yourself count as new events.</p></details>
+    <details><summary>Can I turn ordering off?</summary><p>Yes, for each endpoint. Without ordering, one failing event no longer holds back the ones behind it.</p></details>
+    <details><summary>How do I leave?</summary><p>Export endpoints, secrets and event history as JSON from the dashboard or the API. Your customers’ URLs and signatures stay the same, so they will not notice the change.</p></details>
+  </div>
+</section>
+
+<!-- 9. Request form -->
+<section class="ask" id="sandbox" aria-labelledby="h-ask">
+  <img src="./assets/joint.webp" width="1536" height="1024" loading="lazy" alt="Two steel rails joined by a bolted fishplate with flaking green paint.">
+  <div class="ask-body">
+    <div id="ask-form-wrap">
+      <h2 id="h-ask">Request a sandbox</h2>
+      <p>You get test keys, a dashboard and a customer server you can break on purpose.</p>
+      <form id="ask-form" novalidate>
+        <div class="field"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
+        <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" type="text" autocomplete="organization" required aria-describedby="e-company"><p class="err" id="e-company"></p></div>
+        <div class="field"><label for="f-how">How do you send webhooks today?</label>
+          <select id="f-how" name="current" required aria-describedby="e-how"><option value="">Choose one</option><option>Directly from our app</option><option>A cron job and a table</option><option>Our own queue and workers</option><option>Another provider</option><option>We don’t yet</option></select><p class="err" id="e-how"></p></div>
+        <label class="attach"><input type="checkbox" id="f-attach" checked><span>Include my estimate: <span id="ask-est"></span></span></label>
+        <div class="actions"><button class="btn" type="submit" id="ask-send">Request sandbox</button><a class="link" href="#pricing">Change estimate</a></div>
+        <p class="err" id="ask-err" role="alert"></p>
+      </form>
+    </div>
+    <div id="ask-done" tabindex="-1" hidden>
+      <h2 id="done-title"></h2>
+      <p id="done-text"></p>
+      <dl id="done-list"></dl>
+      <button class="link" type="button" id="ask-edit">Edit request</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p class="foot-name">Fishplate</p>
+    <nav aria-label="Footer"><a href="#api">Try the API</a><a href="#path">How it works</a><a href="#compare">Comparison</a><a href="#pricing">Pricing</a><a href="#security">Security</a><a href="#sandbox">Request a sandbox</a></nav>
+    <!-- Delete this line when you publish your own product. -->
+    <p class="foot-note">Fishplate is a fictional product. Its measurements, prices and compliance details are samples.</p>
+  </div>
+</footer>
+
+<noscript><p class="noscript">The chart, playground and price calculator need JavaScript.</p></noscript>
+<script src="./config.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
