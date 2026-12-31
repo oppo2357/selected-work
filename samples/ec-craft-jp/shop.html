@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>飴を選ぶ、箱を詰める｜飴 ななふん</title>
+<meta name="description" content="九つの手引き飴と、焙じ茶、飴の小瓶。入れ物の大きさを選んでかごへ。好きな味を詰める箱には、のしと名入れを付けられます。">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="飴を選ぶ、箱を詰める｜飴 ななふん">
+<meta property="og:description" content="九つの手引き飴と、焙じ茶、飴の小瓶。入れ物の大きさを選んでかごへ。好きな味を詰める箱には、のしと名入れを付けられます。">
+<!-- 公開するときに、自分のURLへ替えて有効にしてください
+<link rel="canonical" href="https://example.com/shop.html">
+<meta property="og:url" content="https://example.com/shop.html">
+<meta property="og:image" content="https://example.com/assets/img/share.jpg">
+-->
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/fonts/fonts.css">
+<link rel="stylesheet" href="./styles.css">
+<script>try{var t=localStorage.getItem("ec-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body data-page="shop">
+<!-- ここから共通の先頭 -->
+<a class="skip" href="#main">本文へ移動</a>
+<header class="header">
+  <a class="logo" href="./index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="currentColor"/><path d="M16 16V3.5A12.5 12.5 0 0 1 24.36 6.71Z" fill="var(--c-ground)"/></svg><span>ななふん</span></a>
+  <nav class="nav" aria-label="メインメニュー">
+    <a href="./shop.html" aria-current="page">飴を選ぶ</a>
+    <a href="./shop.html#gift">箱を詰める</a>
+    <a href="./story.html">つくりかた</a>
+    <a href="./story.html#shop">店と地図</a>
+  </nav>
+  <button class="cart-btn" type="button" data-open-cart>かご<span class="cart-n" data-cart-n>0</span></button>
+  <button class="menu-btn" type="button" data-open-menu>メニュー</button>
+</header>
+<main id="main">
+<!-- ここまで共通の先頭 -->
+<section class="wrap shop-head">
+  <h1>飴を選ぶ</h1>
+  <form class="filters" data-filters aria-label="商品の絞り込み">
+    <fieldset class="seg"><legend class="sr">種類</legend><div data-cats></div></fieldset>
+    <label class="pick"><span>予算</span>
+      <select name="max"><option value="">指定なし</option><option value="700">700円まで</option><option value="1000">1,000円まで</option><option value="2000">2,000円まで</option><option value="4000">4,000円まで</option></select></label>
+    <label class="pick"><span>並び順</span>
+      <select name="sort"><option value="">短く溶ける順</option><option value="long">長くなめられる順</option><option value="low">価格の安い順</option><option value="high">価格の高い順</option></select></label>
+  </form>
+</section>
+
+<section class="wrap" aria-label="商品の一覧">
+  <p class="sr" role="status" data-count></p>
+  <ul class="grid" data-grid></ul>
+  <div class="none" data-none hidden><p>この条件に合う商品はありません。</p><button class="btn-line" type="button" data-reset>条件をすべて外す</button></div>
+  <noscript><p class="notice">商品の表示とかごには JavaScript を使っています。ブラウザの設定で有効にしてください。</p></noscript>
+</section>
+
+<section class="builder" id="gift">
+  <div class="wrap">
+    <div class="builder-head">
+      <h2>箱を詰める</h2>
+      <p>1マスに六粒ずつ。好きな味を選ぶと、箱に入っていきます。</p>
+    </div>
+    <div class="builder-body" data-builder></div>
+  </div>
+</section>
+
+<section class="section wrap send" id="send">
+  <h2>送料とお届け</h2>
+  <div class="send-grid">
+    <div class="table-wrap" data-zones></div>
+    <div class="send-text">
+      <h3>ご注文から発送まで</h3>
+      <p>正午までのご注文は、2営業日後に発送します。のしを掛ける箱は、もう1営業日いただきます。日曜と水曜は発送を休みます。</p>
+      <h3>離れた方へ贈るとき</h3>
+      <p>届け先を分けて入力できます。箱には金額の分かるものを入れません。</p>
+      <p><a class="link" href="./story.html#law">特定商取引法に基づく表記</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ここから共通の末尾 -->
+</main>
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-id"><p class="footer-logo">飴 ななふん</p><p>〒000-0000 徳島県三谷市船場町4-12<br><a href="tel:0880000177">088-000-0177</a><br>10:00〜17:30、日曜と水曜は休み</p></div>
+    <nav aria-label="フッターメニュー">
+      <a href="./shop.html">飴を選ぶ</a><a href="./shop.html#gift">箱を詰める</a><a href="./index.html#noshi">のしの選び方</a><a href="./index.html#care">飴の扱い</a>
+      <a href="./story.html">つくりかた</a><a href="./story.html#shop">店と地図</a><a href="./story.html#faq">よくある質問</a><a href="./story.html#law">特定商取引法に基づく表記</a>
+    </nav>
+  </div>
+  <!-- 制作見本の案内と配色の切り替え。公開するときは、この div を丸ごと消してください -->
+  <div class="wrap sample"><p>制作見本です。店、人物、商品、価格は架空のもので、注文は送信されません。</p><div role="group" aria-label="配色" data-themes><button type="button" data-theme-set="">赤紫蘇</button><button type="button" data-theme-set="matcha">抹茶</button><button type="button" data-theme-set="aizome">藍</button></div></div>
+</footer>
+<!-- ここまで共通の末尾 -->
+<script src="./products.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
