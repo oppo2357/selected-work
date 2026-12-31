@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ja" data-theme="orange">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>採用ピッチ資料 12枚の見本 | PowerPointで編集できるテンプレート</title>
+<meta name="description" content="事業、組織、評価と年収、募集要項、選考までを12枚にまとめた採用ピッチ資料の見本です。グラフと表はPowerPointのまま編集でき、配色は2種類あります。">
+<meta property="og:title" content="採用ピッチ資料 12枚の見本">
+<meta property="og:description" content="グラフも表もPowerPointで編集できる、採用ピッチ資料と会社紹介資料。">
+<meta property="og:image" content="assets/og.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/zenmaru-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <h1>採用ピッチ資料 12枚の見本</h1>
+  <fieldset class="themes">
+    <legend class="sr">配色</legend>
+    <label><input type="radio" name="theme" value="orange" checked><span>橙</span></label>
+    <label><input type="radio" name="theme" value="green"><span>緑</span></label>
+  </fieldset>
+  <a class="btn primary" href="assets/recruit-deck-jp-sample.pdf" download>見本PDFを保存</a>
+</header>
+
+<main class="viewer">
+  <section class="screen" id="full" aria-label="スライドの表示">
+    <div class="stage" id="stage" tabindex="0" role="group" aria-roledescription="スライド" aria-labelledby="slide-title">
+      <div class="canvas"><img id="slide" width="1920" height="1080" alt=""><div class="mark" id="mark" hidden></div></div>
+      <div class="fail" id="fail" hidden>
+        <p>スライドを読み込めませんでした。</p>
+        <button class="btn" type="button" id="retry">もう一度読み込む</button>
+      </div>
+    </div>
+    <div class="bar">
+      <div class="move">
+        <button class="btn" type="button" id="prev">前へ</button>
+        <output class="count" id="count" for="prev next">1 / 12</output>
+        <button class="btn" type="button" id="next">次へ</button>
+      </div>
+      <div class="tools">
+        <button class="btn" type="button" id="zoom" aria-pressed="false">拡大</button>
+        <button class="btn" type="button" id="fs">全画面</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="about">
+    <h2 id="slide-title"></h2>
+    <p class="ask"><span>候補者の疑問</span><b id="question"></b></p>
+    <h3>PowerPointで直せる部品</h3>
+    <ul class="parts" id="parts"></ul>
+  </aside>
+
+  <nav class="route" aria-label="スライドの一覧"><ol id="rail"></ol></nav>
+</main>
+
+<footer class="foot">
+  <p>会社、人物、数字はすべて架空の見本です。</p>
+  <p class="keys"><kbd>←</kbd> <kbd>→</kbd> 移動　<kbd>Z</kbd> 拡大　<kbd>F</kbd> 全画面</p>
+</footer>
+
+<noscript><p class="nojs">表示にはJavaScriptが必要です。<a href="assets/recruit-deck-jp-sample.pdf">見本PDFを開く</a>こともできます。</p></noscript>
+<script src="parts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

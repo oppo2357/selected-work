@@ -1,0 +1,112 @@
+@font-face { font-family: "Zen Maru Web"; font-weight: 700; src: url(assets/fonts/zenmaru-bold.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Plex JP Web"; font-weight: 400; src: url(assets/fonts/plexjp-regular.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Plex JP Web"; font-weight: 700; src: url(assets/fonts/plexjp-bold.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --ink: #1f2a30; --ink-2: #52626a; --main: #e85a12; --on-main: #1b1512; --deep: #23343c; --tint: #eaf1f2; --line: #c6d6da;
+  --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px; --r: 6px;
+}
+[data-theme="green"] { --ink: #1c2a26; --ink-2: #50625b; --main: #0b7a57; --on-main: #fff; --deep: #17352c; --tint: #eff2ea; --line: #cfdacf; }
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { font: 16px/1.6 "Plex JP Web", "Hiragino Sans", "Yu Gothic UI", sans-serif; color: var(--ink); background: #fff; min-height: 100vh; display: flex; flex-direction: column; -webkit-text-size-adjust: 100%; }
+h1, h2 { font-family: "Zen Maru Web", "Hiragino Maru Gothic ProN", "Yu Gothic UI", sans-serif; font-weight: 700; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
+
+.btn { font: inherit; font-weight: 700; line-height: 1.2; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: var(--r); min-height: 44px; padding: 0 var(--s3); display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.btn:hover { background: var(--tint); }
+.btn:disabled { color: var(--ink-2); background: var(--tint); border-color: var(--tint); cursor: default; }
+.btn.primary { background: var(--main); border-color: var(--main); color: var(--on-main); }
+.btn.primary:hover { filter: brightness(.94); }
+
+.top { display: flex; align-items: center; gap: var(--s4); padding: var(--s3) var(--s4); }
+.top h1 { font-size: 24px; line-height: 1.3; margin-right: auto; }
+.themes { border: 0; padding: var(--s1); display: flex; background: var(--tint); border-radius: calc(var(--r) + 4px); }
+.themes label { cursor: pointer; position: relative; }
+.themes input { position: absolute; opacity: 0; }
+.themes span { display: flex; align-items: center; gap: var(--s2); min-height: 44px; padding: 0 var(--s3); border-radius: var(--r); font-weight: 700; }
+.themes span::before { content: ""; width: 18px; height: 18px; border-radius: 50%; background: #e85a12; }
+.themes [value="green"] + span::before { background: #0b7a57; }
+.themes input:checked + span { background: #fff; box-shadow: 0 0 0 1px var(--line); }
+.themes input:focus-visible + span { outline: 3px solid var(--deep); outline-offset: 2px; }
+
+/* スライドの幅は、残った高さから決める。14インチの画面でも操作と一覧が隠れない。 */
+.viewer { --aside: 280px; --w: max(520px, min(100vw - var(--aside) - 88px, (100vh - 252px - 4.7vw) * 16 / 9));
+  flex: 1; display: grid; grid-template-columns: var(--w) minmax(var(--aside), 1fr); gap: 0 var(--s5); padding: 0 var(--s4); align-content: start; }
+.screen { min-width: 0; }
+.stage { aspect-ratio: 16 / 9; background: var(--tint); overflow: hidden; position: relative; box-shadow: 0 0 0 1px var(--line); cursor: zoom-in; touch-action: pan-y pinch-zoom; }
+.canvas { position: relative; width: 100%; }
+.stage img { display: block; width: 100%; height: auto; }
+.mark { position: absolute; outline: 3px solid var(--deep); outline-offset: -1px; pointer-events: none; }
+.stage.zoomed { overflow: auto; cursor: grab; touch-action: pan-x pan-y; scrollbar-width: thin; }
+.stage.zoomed.drag { cursor: grabbing; user-select: none; }
+.stage.zoomed .canvas { width: 200%; }
+.fail { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--s3); background: var(--tint); cursor: default; }
+
+.bar { display: flex; justify-content: space-between; gap: var(--s3); padding: var(--s3) 0; }
+.move, .tools { display: flex; align-items: center; gap: var(--s2); }
+.move .btn, .tools .btn { min-width: 96px; }
+.count { min-width: 76px; text-align: center; font-variant-numeric: tabular-nums; }
+
+.about h2 { font-size: 20px; line-height: 1.5; word-break: auto-phrase; }
+.about { min-width: 0; }
+.ask { margin-top: var(--s3); word-break: auto-phrase; }
+.ask span { display: block; font-size: 14px; color: var(--ink-2); }
+.ask b { font-weight: 400; }
+.about h3 { margin-top: var(--s4); font-size: 14px; font-weight: 400; color: var(--ink-2); }
+.parts { list-style: none; padding: 0; margin-top: var(--s1); }
+.parts li { border-top: 1px solid var(--line); }
+.parts li:last-child { border-bottom: 1px solid var(--line); }
+.parts button { width: 100%; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.parts button::after { content: ""; width: 9px; height: 9px; margin: -4px 5px 0 0; border: solid var(--ink-2); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.parts button[aria-expanded="true"]::after { transform: rotate(225deg); margin-top: 6px; }
+.parts button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.detail { padding-bottom: 12px; font-size: 14px; line-height: 1.5; }
+.detail table { width: 100%; margin-top: var(--s2); border-collapse: collapse; background: #fff; font-variant-numeric: tabular-nums; }
+.detail th, .detail td { border: 1px solid var(--line); padding: 2px var(--s2); text-align: right; font-weight: 400; }
+.detail th:first-child { text-align: left; }
+.detail thead th { background: var(--tint); }
+
+/* 一覧は、資料と同じ「線と停留所」 */
+.route { grid-column: 1 / -1; min-width: 0; }
+.route ol { list-style: none; padding: 4px 0 var(--s1); margin: 0 -5px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0; position: relative; }
+.route li { position: relative; padding: 0 5px; }
+.route li::after { content: ""; position: absolute; left: 0; right: 0; bottom: 9px; height: 4px; background: var(--main); }
+.route li:first-child::after { left: 50%; }
+.route li:last-child::after { right: 50%; }
+.route button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 3px; }
+.route img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--tint); box-shadow: 0 0 0 1px var(--line); }
+.route button::after { content: ""; display: block; position: relative; z-index: 1; width: 22px; height: 22px; margin: var(--s2) auto 0; border-radius: 50%; background: #fff; border: 4px solid var(--deep); }
+.route button:hover img { box-shadow: 0 0 0 2px var(--ink-2); }
+.route [aria-current="true"] img { box-shadow: 0 0 0 3px var(--main); }
+.route [aria-current="true"]::after { background: var(--deep); }
+
+.foot { display: flex; justify-content: space-between; gap: var(--s4); padding: var(--s2) var(--s4) var(--s3); font-size: 14px; color: var(--ink-2); }
+kbd { font: inherit; font-weight: 700; color: var(--ink); }
+.nojs { padding: var(--s4); }
+
+#full:fullscreen { background: var(--deep); display: flex; flex-direction: column; justify-content: center; }
+#full:fullscreen .stage { width: min(100vw, (100vh - 76px) * 16 / 9); margin: 0 auto; box-shadow: none; }
+#full:fullscreen .bar { padding: var(--s3) var(--s4); color: #fff; }
+
+@media (max-width: 900px) {
+  .top { flex-wrap: wrap; gap: var(--s3) var(--s2); padding: var(--s3); }
+  .top h1 { width: 100%; font-size: 21px; }
+  .top .btn { flex: 1; }
+  .viewer { display: flex; flex-direction: column; gap: 0; padding: 0; }
+  .screen { width: 100%; }
+  .stage { box-shadow: 0 0 0 1px var(--line); }
+  .stage.zoomed .canvas { width: 260%; }
+  .bar { padding: var(--s3) var(--s3) var(--s2); flex-wrap: wrap; gap: var(--s2); }
+  .move { flex: 1 1 280px; justify-content: space-between; }
+  .tools { flex: 1 1 200px; }
+  .tools .btn { flex: 1; }
+  .route { order: 2; width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .route::-webkit-scrollbar { display: none; }
+  .route ol { grid-template-columns: repeat(12, 124px); padding: 4px var(--s3) var(--s2); margin: 0; width: max-content; }
+  .about { order: 3; padding: var(--s3); }
+  .foot { padding: var(--s3); }
+  .keys { display: none; }
+}
