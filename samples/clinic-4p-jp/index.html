@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>とおみ坂眼科｜神奈川県汐見市の眼科</title>
+<meta name="description" content="神奈川県汐見市の眼科。見えにくさの理由を検査で調べ、画像を見ながら説明します。診療時間、費用の目安、予約、駅からの道順。">
+<meta name="format-detection" content="telephone=no">
+<!-- 公開するときに、URLを書き替えて有効にしてください
+<link rel="canonical" href="https://example.com/">
+<meta property="og:url" content="https://example.com/">
+<meta property="og:image" content="https://example.com/assets/img/waiting.webp">
+-->
+<meta property="og:title" content="とおみ坂眼科｜神奈川県汐見市の眼科">
+<meta property="og:description" content="神奈川県汐見市の眼科。見えにくさの理由を検査で調べ、画像を見ながら説明します。診療時間、費用の目安、予約、駅からの道順。">
+<meta property="og:type" content="website">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/fonts/fonts.css">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ進む</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.5 1.7a12 12 0 0 0 5.8 5.8L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<!-- ここから共通の先頭（4ページとも同じ） -->
+<header class="header">
+  <div class="header__in">
+    <a class="logo" href="./index.html">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle class="logo__disc" cx="20" cy="20" r="19"/><path class="logo__slit" d="M21 4c9 9 9 23 0 32 4-9 4-23 0-32z"/></svg>
+      とおみ坂眼科
+    </a>
+    <nav class="nav" id="nav" aria-label="主なページ">
+      <a href="./menu.html">診療案内・料金</a>
+      <a href="./clinic.html">医師紹介・院内設備</a>
+      <a href="./reserve.html#access">アクセス</a>
+      <a class="nav__tel" href="tel:0460000123">046-000-0123</a>
+      <a class="btn" href="./reserve.html">診察を予約する</a>
+    </nav>
+    <button class="size" type="button" aria-label="文字を大きく" aria-pressed="false">文字<span>を</span>大<span>きく</span></button>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav">メニュー</button>
+  </div>
+</header>
+<!-- ここまで共通の先頭 -->
+
+<main id="main">
+  <!-- はじめの画面 -->
+  <section class="hero">
+    <div class="hero__side">
+      <div class="hero__info">
+        <p class="today" data-today><span>今日の診療</span><strong class="today__main">午前 9:00から</strong><span>休診 木曜、土曜の午後、日曜、祝日</span></p>
+        <div class="hero__act">
+          <a class="btn" href="./reserve.html">診察を予約する</a>
+          <a class="btn btn--line" href="tel:0460000123"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>電話する</a>
+        </div>
+      </div>
+      <h1><span class="nb">見えにくさの理由を、</span><br><span class="nb">調べて、話す。</span></h1>
+    </div>
+    <div class="hero__photo">
+      <picture>
+        <source media="(max-width: 960px)" srcset="./assets/img/waiting-sp.webp">
+        <img src="./assets/img/waiting.webp" width="2048" height="1536" alt="待合室。大きな窓の外に若葉の楠と海が見え、患者さんが長椅子に座って外を眺めている" fetchpriority="high">
+      </picture>
+    </div>
+  </section>
+
+  <!-- 見え方から選ぶ -->
+  <section class="sight section" aria-labelledby="sight-h">
+    <div class="wrap">
+      <h2 id="sight-h">いま、どう見えていますか</h2>
+      <p class="lead">近いものを選ぶと、坂の上からの景色がその見え方に変わります。</p>
+    </div>
+    <div class="sight__grid">
+      <div class="sight__view" data-view="clear">
+        <img src="./assets/img/view.webp" width="2048" height="1152" alt="坂の上から見た港町。石段の先に瓦屋根の家並みと漁港、海が見える">
+        <img class="fx fx-haze" src="./assets/img/view.webp" alt="" loading="lazy">
+        <img class="fx fx-field" src="./assets/img/view.webp" alt="" loading="lazy">
+        <canvas class="fx fx-warp" aria-hidden="true"></canvas>
+        <img class="fx fx-double" src="./assets/img/view.webp" alt="" loading="lazy">
+        <img class="fx fx-blur" src="./assets/img/view.webp" alt="" loading="lazy">
+        <svg class="fx fx-float" viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g stroke-width="5" opacity=".74" stroke-linecap="round"><path d="M430 120c26 16 12 44 38 54s40-14 54 10-10 42 14 56"/><circle cx="410" cy="106" r="7"/><circle cx="560" cy="262" r="5"/><path d="M250 210c-14 22 10 34-4 54"/></g>
+          <g stroke-width="4" opacity=".6" stroke-linecap="round"><circle cx="300" cy="150" r="9"/><circle cx="326" cy="166" r="5"/><circle cx="622" cy="140" r="11"/><path d="M600 330c-30-6-34 22-62 12s-18-36-46-32"/><circle cx="214" cy="118" r="4"/><circle cx="470" cy="350" r="6"/></g>
+        </svg>
+      </div>
+      <div class="sight__side">
+        <div class="sight__opts" role="radiogroup" aria-labelledby="sight-h">
+          <label><input type="radio" name="sight" value="clear" checked><span>ふだんの見え方</span></label>
+          <label><input type="radio" name="sight" value="haze"><span>全体がかすむ、まぶしい</span></label>
+          <label><input type="radio" name="sight" value="field"><span>見えない場所が&#8203;ある</span></label>
+          <label><input type="radio" name="sight" value="warp"><span>まっすぐな線が&#8203;ゆがむ</span></label>
+          <label><input type="radio" name="sight" value="float"><span>黒い点や糸が&#8203;飛ぶ</span></label>
+          <label><input type="radio" name="sight" value="double"><span>二重に見える</span></label>
+          <label><input type="radio" name="sight" value="blur"><span>ピントが&#8203;合わない</span></label>
+        </div>
+        <div class="urgent">
+        <h3>予約を待たずに、お電話ください</h3>
+        <p>急に見えなくなった。幕が下りるように見える。強い痛みや吐き気がある。目に薬品が入った（まず水道水で10分以上洗ってください）。</p>
+      </div>
+      </div>
+      <div class="sight__note" aria-live="polite">
+        <p class="small" data-sight-hint>見え方は一例です。同じ病気でも人によって違い、これで診断はできません。</p>
+        <dl data-sight-info hidden style="display:contents">
+          <div><dt>考えられる原因の例</dt><dd data-cause></dd></div>
+          <div><dt>はじめに行う検査</dt><dd data-exam></dd></div>
+          <div><dt class="sr">予約</dt><dd><a class="btn" data-sight-go href="./reserve.html">この見え方で予約する</a></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 診療時間 -->
+  <section class="hours section wrap" id="hours" aria-labelledby="hours-h">
+    <div class="hours__grid">
+      <div>
+        <h2 id="hours-h">診療時間</h2>
+        <p class="today" data-today></p>
+        <a class="tel" href="tel:0460000123">046-000-0123</a>
+      </div>
+      <div>
+        <table class="hours__table" data-hours>
+        <thead>
+          <tr><th scope="col"><span class="sr">時間</span></th><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col">土</th><th scope="col">日祝</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row"><b>午前</b>9:00〜12:30</th><td>診療</td><td>診療</td><td>診療</td><td>休</td><td>診療</td><td>診療</td><td>休</td></tr>
+          <tr><th scope="row"><b>午後</b>14:30〜18:00</th><td>診療</td><td>手術</td><td>診療</td><td>休</td><td>診療</td><td>休</td><td>休</td></tr>
+        </tbody>
+      </table>
+        <p class="hours__foot">受付は、診療が終わる30分前までです。瞳を開く検査がある方は、午前は11:00、午後は16:30までにお越しください。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 診療の入口 -->
+  <section class="section wrap" aria-labelledby="care-h">
+    <div class="care">
+      <div class="care__photo"><img src="./assets/img/exam.webp" width="1600" height="1200" loading="lazy" alt="視能訓練士が眼球の模型を使って、患者さんに説明している"></div>
+      <div>
+        <h2 id="care-h">診ている病気と、相談</h2>
+        <div class="index">
+          <a href="./menu.html#cataract"><b>白内障</b><span>かすみ、まぶしさ。日帰りの手術も行います</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="./menu.html#glaucoma"><b>緑内障</b><span>自覚のないうちに進むため、定期の検査が中心です</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="./menu.html#retina"><b>網膜と黄斑の病気</b><span>ゆがみ、飛蚊症、糖尿病による目の病気</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="./menu.html#dry"><b>ドライアイ、アレルギー</b><span>乾く、かゆい、充血する、ごろごろする</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="./menu.html#child"><b>子どもの視力と近視</b><span>学校の検査で用紙をもらったとき</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="./menu.html#lens"><b>コンタクトレンズ、眼鏡</b><span>処方箋を出します。院内では販売していません</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a href="./menu.html#p-checkup"><b>予防・検診</b><span>市の検診、運転を続ける方の視野、入学前の視力</span><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 院長 -->
+  <section class="doctor" aria-labelledby="doctor-h">
+    <div class="doctor__text">
+      <h2 id="doctor-h">検査の画像を、<br>いっしょに見ながら話します。</h2>
+      <p>目の奥の写真は、撮ったその日にお見せします。どこが変わっていて、どこは変わっていないのか。次はいつ来ればよいのか。分かったことを、紙に書いてお渡しします。</p>
+      <p class="doctor__name">院長 汐入 和香</p>
+      <p style="margin-top:0">公益財団法人 日本眼科学会認定 眼科専門医</p>
+      <p><a class="link" href="./clinic.html">略歴と、検査の機器を見る<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+    </div>
+    <div class="doctor__photo"><img src="./assets/img/director.webp" width="1280" height="1600" loading="lazy" alt="院長の汐入和香。診察室の細隙灯顕微鏡の横に座っている"></div>
+  </section>
+
+  <!-- お知らせ -->
+  <section class="section wrap" aria-labelledby="news-h">
+    <div class="split">
+      <h2 id="news-h">お知らせ</h2>
+      <div class="folds">
+        <details class="fold" open>
+          <summary><time datetime="2026-12-14">2026年12月14日</time>年末年始の休診</summary>
+          <div class="fold__body fold__body--date"><p>12月29日（火）から1月3日（日）まで休診します。1月4日（月）は9:00から診療します。目薬は、お休みの分も含めてお渡しします。</p></div>
+        </details>
+        <details class="fold">
+          <summary><time datetime="2026-11-20">2026年11月20日</time>花粉の時期の目薬は、1月の受診で</summary>
+          <div class="fold__body fold__body--date"><p>花粉が飛び始める前から使う目薬があります。毎年かゆみの出る方は、1月のうちにご相談ください。</p></div>
+        </details>
+        <details class="fold">
+          <summary><time datetime="2026-10-05">2026年10月5日</time>駐車場が7台になりました</summary>
+          <div class="fold__body fold__body--date"><p>建物の裏に2台分を増やし、合わせて7台になりました。うち1台は車いすの方が使える幅です。</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- アクセス -->
+  <section class="access section wrap" aria-labelledby="access-h">
+    <div class="access__grid">
+      <div class="map" data-on="stairs">
+        <svg viewBox="0 0 560 440" role="img" aria-label="汐見駅から当院までの地図。駅の東口を出て海沿いの通りを進み、左の石段を上がると右手が当院です。バスの場合は坂上の停留所で降ります。">
+          <path class="m-sea" d="M0 372c90-14 150 10 250 2s190-26 310-8v74H0z"/>
+          <text x="400" y="418">汐見湾</text>
+          <path class="m-road" d="M84 306H560M452 306V96"/>
+          <path class="m-road m-road--s" d="M232 306V96M232 96H560M340 306V206H452"/>
+          <path class="m-step" d="M232 288V114"/>
+          <path class="m-rail" d="M50 0V372"/><path class="m-rail2" d="M50 0V372"/>
+          <rect class="m-sta" x="34" y="262" width="32" height="88"/>
+          <text x="80" y="346">汐見駅 東口</text>
+          <text x="244" y="336">海沿いの通り</text>
+          <text x="118" y="206">遠見の石段</text>
+          <text x="466" y="206">バス通り</text>
+          <g data-route="stairs"><path class="m-route" d="M72 306H232V96H308"/><path class="m-route" d="M72 306H232V96H308"/></g>
+          <g data-route="bus"><path class="m-route" d="M72 306H452V96H352"/><path class="m-route" d="M72 306H452V96H352"/></g>
+          <circle class="m-stop" cx="452" cy="96" r="9"/><text x="440" y="72">遠見坂上</text>
+          <circle class="m-pin" cx="330" cy="96" r="17"/><path class="m-pin2" d="M331 82c8 8 8 20 0 28 3.5-8 3.5-20 0-28z"/>
+          <text x="262" y="62" style="font-size:22px;font-weight:700">とおみ坂眼科</text>
+        </svg>
+      </div>
+      <div>
+        <h2 id="access-h">アクセス</h2>
+        <p class="lead">〒000-0000<br>神奈川県汐見市遠見坂2丁目14-3</p>
+        <div class="route">
+          <div class="seg" role="radiogroup" aria-label="駅からの道順">
+            <label><input type="radio" name="route" value="stairs" checked><span>歩いて6分</span></label>
+            <label><input type="radio" name="route" value="bus"><span>坂を通らずバスで</span></label>
+          </div>
+          <ol data-steps="stairs">
+            <li><b>改札</b><span>東口を出て、海沿いの通りをまっすぐ</span></li>
+            <li><b>2分</b><span>交番の先を左に曲がり、石段を上がる（48段、手すりあり）</span></li>
+            <li><b>6分</b><span>上がって右、大きな楠のある白い建物</span></li>
+          </ol>
+          <ol data-steps="bus" hidden>
+            <li><b>改札</b><span>東口の2番のりばから「遠見団地」行き</span></li>
+            <li><b>4分</b><span>「遠見坂上」で降りる（10分おき）</span></li>
+            <li><b>1分</b><span>停留所の角を西へ。段差はありません</span></li>
+          </ol>
+        </div>
+        <p style="margin-top:16px"><a class="link" href="./reserve.html#access">駐車場と、詳しい道順を見る<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ここから共通の末尾（4ページとも同じ） -->
+<footer class="footer wrap">
+  <div class="footer__in">
+    <div>
+      <a class="logo" href="./index.html">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle class="logo__disc" cx="20" cy="20" r="19"/><path class="logo__slit" d="M21 4c9 9 9 23 0 32 4-9 4-23 0-32z"/></svg>
+        とおみ坂眼科
+      </a>
+      <address>〒000-0000 <span class="nb">神奈川県汐見市遠見坂2丁目14-3</span><br>汐見駅 東口から徒歩6分</address>
+    </div>
+    <div>
+      <a class="tel" href="tel:0460000123" style="color:#fff">046-000-0123</a>
+      <p>午前 9:00〜12:30<br>午後 14:30〜18:00<br>休診 木曜、土曜の午後、日曜、祝日<br>火曜の午後は手術のため、外来は休みです。</p>
+    </div>
+    <nav aria-label="ページの一覧">
+      <a href="./index.html">トップ</a>
+      <a href="./menu.html">診療案内・料金</a>
+      <a href="./clinic.html">医師紹介・院内設備</a>
+      <a href="./reserve.html">初診予約・アクセス</a>
+    </nav>
+  </div>
+  <!-- 公開するときは、この div.sample を4ページとも消してください -->
+  <div class="sample">
+    <p>このサイトは制作見本です。医院、人物、費用、住所は架空のものです。</p>
+    <div class="seg" role="group" aria-label="配色の見本">
+      <button type="button" data-set-theme="" aria-pressed="true">若葉</button>
+      <button type="button" data-set-theme="anzu" aria-pressed="false">杏</button>
+      <button type="button" data-set-theme="kiri" aria-pressed="false">霧</button>
+    </div>
+  </div>
+</footer>
+<div class="bar">
+  <a href="tel:0460000123"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>電話する</a>
+  <a href="./reserve.html">診察を予約する</a>
+</div>
+<!-- ここまで共通の末尾 -->
+<script src="./app.js"></script>
+</body>
+</html>

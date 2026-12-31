@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>初診予約・アクセス｜とおみ坂眼科</title>
+<meta name="description" content="診察の予約と、駅からの道順、駐車場。受診の後にまぶしさが残る時間も、予約の前に確かめられます。">
+<meta name="format-detection" content="telephone=no">
+<!-- 公開するときに、URLを書き替えて有効にしてください
+<link rel="canonical" href="https://example.com/">
+<meta property="og:url" content="https://example.com/">
+<meta property="og:image" content="https://example.com/assets/img/waiting.webp">
+-->
+<meta property="og:title" content="初診予約・アクセス｜とおみ坂眼科">
+<meta property="og:description" content="診察の予約と、駅からの道順、駐車場。受診の後にまぶしさが残る時間も、予約の前に確かめられます。">
+<meta property="og:type" content="website">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/fonts/fonts.css">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body class="no-bar">
+<a class="skip" href="#main">本文へ進む</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.5 1.7a12 12 0 0 0 5.8 5.8L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<!-- ここから共通の先頭（4ページとも同じ） -->
+<header class="header">
+  <div class="header__in">
+    <a class="logo" href="./index.html">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle class="logo__disc" cx="20" cy="20" r="19"/><path class="logo__slit" d="M21 4c9 9 9 23 0 32 4-9 4-23 0-32z"/></svg>
+      とおみ坂眼科
+    </a>
+    <nav class="nav" id="nav" aria-label="主なページ">
+      <a href="./menu.html">診療案内・料金</a>
+      <a href="./clinic.html">医師紹介・院内設備</a>
+      <a href="./reserve.html#access">アクセス</a>
+      <a class="nav__tel" href="tel:0460000123">046-000-0123</a>
+      <a class="btn" href="./reserve.html" aria-current="page">診察を予約する</a>
+    </nav>
+    <button class="size" type="button" aria-label="文字を大きく" aria-pressed="false">文字<span>を</span>大<span>きく</span></button>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav">メニュー</button>
+  </div>
+</header>
+<!-- ここまで共通の先頭 -->
+
+<main id="main">
+  <section class="booking wrap">
+    <!-- 入力 -->
+    <div data-step="input">
+      <div class="rhead">
+        <h1><span class="nb">初診予約・</span><span class="nb">アクセス</span></h1>
+        <div class="urgent">
+        <h3>予約を待たずに、お電話ください</h3>
+        <p>急に見えなくなった。幕が下りるように見える。強い痛みや吐き気がある。目に薬品が入った（まず水道水で10分以上洗ってください）。</p>
+      </div>
+      </div>
+      <noscript><p style="margin-bottom:32px">この画面で日時を選ぶには、JavaScript を有効にしてください。お電話（046-000-0123）でも予約できます。</p></noscript>
+      <form class="book" id="book" novalidate>
+        <div>
+          <fieldset>
+            <legend>受診の種類</legend>
+            <div class="picks picks--5">
+              <label class="pick"><input type="radio" name="type" value="first" checked><span>初めて</span></label>
+              <label class="pick"><input type="radio" name="type" value="again"><span>再診</span></label>
+              <label class="pick"><input type="radio" name="type" value="checkup"><span>予防・検診</span></label>
+              <label class="pick"><input type="radio" name="type" value="surgery"><span>手術の相談</span></label>
+              <label class="pick"><input type="radio" name="type" value="lens"><span>コンタクト</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>希望の日時</legend>
+            <div class="cal" data-cal role="group" aria-label="日にち"></div>
+            <div class="times" data-times role="group" aria-label="時刻"></div>
+            <span class="err" id="e-slot" role="alert"></span>
+          </fieldset>
+
+          <fieldset data-when-symptom aria-describedby="e-symptom">
+            <legend>いちばん気になる見え方</legend>
+            <div class="picks">
+              <label class="pick"><input type="radio" name="symptom" value="haze"><span>全体がかすむ、まぶしい</span></label>
+              <label class="pick"><input type="radio" name="symptom" value="field"><span>見えない場所が&#8203;ある</span></label>
+              <label class="pick"><input type="radio" name="symptom" value="warp"><span>まっすぐな線が&#8203;ゆがむ</span></label>
+              <label class="pick"><input type="radio" name="symptom" value="float"><span>黒い点や糸が&#8203;飛ぶ</span></label>
+              <label class="pick"><input type="radio" name="symptom" value="double"><span>二重に見える</span></label>
+              <label class="pick"><input type="radio" name="symptom" value="blur"><span>ピントが&#8203;合わない</span></label>
+              <label class="pick"><input type="radio" name="symptom" value="dry"><span>乾く、かゆい、充血する</span></label>
+              <label class="pick"><input type="radio" name="symptom" value="check"><span>健診で再検査と&#8203;言われた</span></label>
+              <label class="pick"><input type="radio" name="symptom" value="none"><span>定期の検査、その他</span></label>
+            </div>
+            <span class="err" id="e-symptom" role="alert"></span>
+          </fieldset>
+
+          <fieldset>
+            <legend>受診する方</legend>
+            <div class="two" style="margin-top:0">
+              <div class="field"><label for="name">お名前</label><input id="name" name="name" autocomplete="name" aria-describedby="e-name" required><span class="err" id="e-name" role="alert"></span></div>
+              <div class="field"><label for="kana">ふりがな</label><input id="kana" name="kana" aria-describedby="e-kana" required><span class="err" id="e-kana" role="alert"></span></div>
+            </div>
+            <div class="field" role="group" aria-labelledby="l-birth">
+              <span class="field__label" id="l-birth">生年月日</span>
+              <div class="birth">
+                <select id="by" aria-label="年" aria-describedby="e-birth"><option value="">年</option></select>
+                <select id="bm" aria-label="月" aria-describedby="e-birth"><option value="">月</option></select>
+                <select id="bd" aria-label="日" aria-describedby="e-birth"><option value="">日</option></select>
+              </div>
+              <span class="err" id="e-birth" role="alert"></span>
+            </div>
+            <div class="two">
+              <div class="field"><label for="tel">電話番号</label><input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e-tel" required><span class="err" id="e-tel" role="alert"></span></div>
+              <div class="field"><label for="email">メール <em>なくても予約できます</em></label><input id="email" name="email" type="email" autocomplete="email" aria-describedby="e-email"><span class="err" id="e-email" role="alert"></span></div>
+            </div>
+            <div class="field" data-when-card hidden><label for="card">診察券の番号 <em>分かる方だけ</em></label><input id="card" name="card" inputmode="numeric" autocomplete="off"></div>
+            <label class="tick"><input type="checkbox" id="lens" name="lens"><span>コンタクトレンズを使っている</span></label>
+            <div class="field"><label for="note">伝えておきたいこと <em>なくてもかまいません</em></label><textarea id="note" name="note" rows="3" maxlength="400"></textarea></div>
+            <details class="fold" style="margin-top:24px;border-top:1px solid var(--c-line)">
+              <summary>個人情報の扱い</summary>
+              <div class="fold__body"><p>いただいた情報は、診察の準備と、予約の確認の連絡だけに使います。法令で定められた場合を除いて、ほかの会社や人に渡しません。開示、訂正、削除のご希望は、受付（046-000-0123）で伺います。</p></div>
+            </details>
+            <label class="tick"><input type="checkbox" id="agree" aria-describedby="e-agree"><span>個人情報の扱いに同意する</span></label>
+            <span class="err" id="e-agree" role="alert"></span>
+          </fieldset>
+
+          <div class="book__send"><button class="btn" type="submit">入力した内容を確認する</button></div>
+        </div>
+
+        <aside class="plan" aria-labelledby="plan-h">
+          <h2 id="plan-h">受診の日の見込み</h2>
+          <div data-plan aria-live="polite"></div>
+        </aside>
+      </form>
+    </div>
+
+    <!-- 確認 -->
+    <div data-step="confirm" hidden style="max-width:800px;padding-top:48px">
+      <h2 tabindex="-1">この内容で申し込みますか</h2>
+      <dl class="sheet" data-sheet></dl>
+      <div class="acts">
+        <button class="btn" type="button" data-send>この内容で申し込む</button>
+        <button class="btn btn--line" type="button" data-back>入力に戻って直す</button>
+      </div>
+      <span class="err" id="e-send" role="alert"></span>
+    </div>
+
+    <!-- 完了 -->
+    <div data-step="done" hidden style="max-width:800px;padding-top:48px">
+      <div class="no-print">
+        <h2 tabindex="-1">お申し込みを受け付けました</h2>
+        <p class="lead">受付時間のうちにお電話して、日時を確定します。まだ予約は決まっていません。</p>
+        <p class="small lead" data-sample-note>見本のため、入力した内容はどこにも送信されていません。</p>
+      </div>
+      <section class="memo" aria-labelledby="memo-h">
+        <h3 id="memo-h">受診の控え</h3>
+        <p style="margin-top:12px"><strong data-memo-when></strong><br><span data-memo-go></span></p>
+        <ul data-memo></ul>
+        <p style="margin-top:16px">とおみ坂眼科 <span data-tel>046-000-0123</span><br>神奈川県汐見市遠見坂2丁目14-3</p>
+      </section>
+      <div class="acts no-print">
+        <button class="btn" type="button" data-print>控えを印刷する</button>
+        <button class="btn btn--line" type="button" data-copy>控えの文をコピーする</button>
+        <span role="status" data-copied></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="access section wrap" id="access" aria-labelledby="access-h">
+    <div class="access__grid">
+      <div class="map" data-on="stairs">
+        <svg viewBox="0 0 560 440" role="img" aria-label="汐見駅から当院までの地図。駅の東口を出て海沿いの通りを進み、左の石段を上がると右手が当院です。バスの場合は坂上の停留所で降ります。">
+          <path class="m-sea" d="M0 372c90-14 150 10 250 2s190-26 310-8v74H0z"/>
+          <text x="400" y="418">汐見湾</text>
+          <path class="m-road" d="M84 306H560M452 306V96"/>
+          <path class="m-road m-road--s" d="M232 306V96M232 96H560M340 306V206H452"/>
+          <path class="m-step" d="M232 288V114"/>
+          <path class="m-rail" d="M50 0V372"/><path class="m-rail2" d="M50 0V372"/>
+          <rect class="m-sta" x="34" y="262" width="32" height="88"/>
+          <text x="80" y="346">汐見駅 東口</text>
+          <text x="244" y="336">海沿いの通り</text>
+          <text x="118" y="206">遠見の石段</text>
+          <text x="466" y="206">バス通り</text>
+          <g data-route="stairs"><path class="m-route" d="M72 306H232V96H308"/><path class="m-route" d="M72 306H232V96H308"/></g>
+          <g data-route="bus"><path class="m-route" d="M72 306H452V96H352"/><path class="m-route" d="M72 306H452V96H352"/></g>
+          <circle class="m-stop" cx="452" cy="96" r="9"/><text x="440" y="72">遠見坂上</text>
+          <circle class="m-pin" cx="330" cy="96" r="17"/><path class="m-pin2" d="M331 82c8 8 8 20 0 28 3.5-8 3.5-20 0-28z"/>
+          <text x="262" y="62" style="font-size:22px;font-weight:700">とおみ坂眼科</text>
+        </svg>
+      </div>
+      <div>
+        <h2 id="access-h">アクセス</h2>
+        <p class="lead">〒000-0000<br>神奈川県汐見市遠見坂2丁目14-3</p>
+        <div class="route">
+          <div class="seg" role="radiogroup" aria-label="駅からの道順">
+            <label><input type="radio" name="route" value="stairs" checked><span>歩いて6分</span></label>
+            <label><input type="radio" name="route" value="bus"><span>坂を通らずバスで</span></label>
+          </div>
+          <ol data-steps="stairs">
+            <li><b>改札</b><span>東口を出て、海沿いの通りをまっすぐ</span></li>
+            <li><b>2分</b><span>交番の先を左に曲がり、石段を上がる（48段、手すりあり）</span></li>
+            <li><b>6分</b><span>上がって右、大きな楠のある白い建物</span></li>
+          </ol>
+          <ol data-steps="bus" hidden>
+            <li><b>改札</b><span>東口の2番のりばから「遠見団地」行き</span></li>
+            <li><b>4分</b><span>「遠見坂上」で降りる（10分おき）</span></li>
+            <li><b>1分</b><span>停留所の角を西へ。段差はありません</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <dl class="dl" style="margin-top:72px">
+      <div><dt>駐車場</dt><dd>7台、無料。玄関の前に5台、建物の裏に2台。玄関にいちばん近い1台は、車いすの方が使える幅です。</dd></div>
+      <div><dt>車でお越しの方</dt><dd>バス通りから「遠見坂上」の信号を西へ。石段の側からは車で入れません。瞳を開く検査をした日は、ご本人は運転できません。</dd></div>
+      <div><dt>送り迎え</dt><dd>玄関の前に、車を停めて乗り降りできる場所があります。混んでいるときは受付に声をかけてください。</dd></div>
+      <div><dt>タクシー</dt><dd>汐見駅の東口から5分ほど。帰りの車は受付で呼べます。</dd></div>
+    </dl>
+  </section>
+</main>
+
+<!-- ここから共通の末尾（4ページとも同じ） -->
+<footer class="footer wrap">
+  <div class="footer__in">
+    <div>
+      <a class="logo" href="./index.html">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle class="logo__disc" cx="20" cy="20" r="19"/><path class="logo__slit" d="M21 4c9 9 9 23 0 32 4-9 4-23 0-32z"/></svg>
+        とおみ坂眼科
+      </a>
+      <address>〒000-0000 <span class="nb">神奈川県汐見市遠見坂2丁目14-3</span><br>汐見駅 東口から徒歩6分</address>
+    </div>
+    <div>
+      <a class="tel" href="tel:0460000123" style="color:#fff">046-000-0123</a>
+      <p>午前 9:00〜12:30<br>午後 14:30〜18:00<br>休診 木曜、土曜の午後、日曜、祝日<br>火曜の午後は手術のため、外来は休みです。</p>
+    </div>
+    <nav aria-label="ページの一覧">
+      <a href="./index.html">トップ</a>
+      <a href="./menu.html">診療案内・料金</a>
+      <a href="./clinic.html">医師紹介・院内設備</a>
+      <a href="./reserve.html">初診予約・アクセス</a>
+    </nav>
+  </div>
+  <!-- 公開するときは、この div.sample を4ページとも消してください -->
+  <div class="sample">
+    <p>このサイトは制作見本です。医院、人物、費用、住所は架空のものです。</p>
+    <div class="seg" role="group" aria-label="配色の見本">
+      <button type="button" data-set-theme="" aria-pressed="true">若葉</button>
+      <button type="button" data-set-theme="anzu" aria-pressed="false">杏</button>
+      <button type="button" data-set-theme="kiri" aria-pressed="false">霧</button>
+    </div>
+  </div>
+</footer>
+<!-- ここまで共通の末尾 -->
+<script src="./app.js"></script>
+</body>
+</html>

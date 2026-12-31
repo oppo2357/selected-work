@@ -1,0 +1,599 @@
+/* =========================================================
+   とおみ坂眼科  眼科・クリニック 4ページキット
+   ブランド設定: 色と余白はここだけで替えられます
+   ========================================================= */
+:root {
+  /* 色 */
+  --c-base: #ffffff;      /* 地の色 */
+  --c-pale: #f1f4e6;      /* 薄い面 */
+  --c-field: #d5e08e;     /* 大きな面、「今日」と「選択中」の印 */
+  --c-ink: #18214a;       /* 文字、濃い面 */
+  --c-ink-2: #525a7c;     /* 補助の文字 */
+  --c-line: #cdd2dc;      /* 罫線 */
+  --c-accent: #2a3fb4;    /* 押せるもの（白い文字が読める濃さに） */
+  --c-accent-2: #1f2f8c;  /* 押せるものにカーソルを載せた色 */
+  --c-alert: #a62b1f;     /* 入力の誤り、すぐ電話してほしい症状 */
+
+  /* 書体 */
+  --f-head: "BIZ UDPMincho Web", "BIZ UDPMincho", "Hiragino Mincho ProN", serif;
+  --f-body: "BIZ UDPGothic Web", "BIZ UDPGothic", "Hiragino Sans", "Yu Gothic", sans-serif;
+
+  /* 余白（4px基準） */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px;
+  --s6: 32px; --s7: 48px; --s8: 72px; --s9: 104px;
+  --wrap: 1240px;         /* 中身の最大幅 */
+  --gutter: 48px;         /* 画面の左右の余白 */
+}
+
+/* 配色2: 杏と葡萄 */
+[data-theme="anzu"] {
+  --c-pale: #fbf2e8; --c-field: #f3cda4; --c-ink: #3b1a2c; --c-ink-2: #705060;
+  --c-line: #e0d2cc; --c-accent: #8c2f50; --c-accent-2: #6d213c;
+}
+/* 配色3: 霧と青緑 */
+[data-theme="kiri"] {
+  --c-pale: #eef4f5; --c-field: #bfd8dc; --c-ink: #17292f; --c-ink-2: #4b6067;
+  --c-line: #c9d5d9; --c-accent: #0d606c; --c-accent-2: #084a54;
+}
+
+/* ---------- 土台 ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 112px; }
+html[data-size="large"] { font-size: 118%; }
+body {
+  --edge: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+  margin: 0; background: var(--c-base); color: var(--c-ink);
+  font: 400 1.0625rem/1.95 var(--f-body); overflow-wrap: anywhere; line-break: strict;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, table { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: var(--c-accent); text-underline-offset: .25em; text-decoration-thickness: 1px; }
+a:hover { color: var(--c-accent-2); text-decoration-thickness: 2px; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; }
+h1, h2, h3 { font-family: var(--f-head); font-weight: 400; text-wrap: balance; word-break: auto-phrase; }
+h1 { font-size: clamp(2.125rem, 1.5rem + 2.6vw, 4rem); line-height: 1.4; }
+h2 { font-size: clamp(1.75rem, 1.375rem + 1.4vw, 2.625rem); line-height: 1.45; }
+h3 { font-size: 1.4375rem; line-height: 1.6; }
+p, li, dd, summary { text-wrap: pretty; }
+strong { font-weight: 700; }
+:focus-visible { outline: 3px solid var(--c-accent); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: 0; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.nb { display: inline-block; }
+.skip { position: absolute; left: 16px; top: -80px; z-index: 30; background: var(--c-ink); color: #fff; padding: 12px 20px; }
+.skip:focus { top: 12px; color: #fff; }
+.wrap { padding-inline: var(--edge); }
+.section { padding-block: var(--s9); }
+.small { font-size: .9375rem; line-height: 1.75; color: var(--c-ink-2); }
+.lead { margin-top: var(--s4); }
+.icon { width: 1.25em; height: 1.25em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- 押せる部品 ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s3);
+  min-height: 56px; padding: 10px 28px; border: 1px solid var(--c-accent); border-radius: 4px;
+  background: var(--c-accent); color: #fff; font-weight: 700; line-height: 1.5; text-decoration: none;
+  transition: background-color .15s;
+}
+.btn:hover { background: var(--c-accent-2); border-color: var(--c-accent-2); color: #fff; }
+.btn--line { background: transparent; color: var(--c-accent); }
+.btn--line:hover { background: var(--c-accent); color: #fff; }
+.link { display: inline-flex; align-items: center; gap: var(--s2); min-height: 48px; font-weight: 700; }
+.tel { font-size: 1.75rem; line-height: 1.3; font-weight: 700; color: var(--c-ink); text-decoration: none; white-space: nowrap; }
+.tel:hover { color: var(--c-accent); text-decoration: underline; }
+
+/* 選ぶ部品（切り替えボタンの並び） */
+.seg { display: inline-flex; border: 1px solid var(--c-ink); border-radius: 4px; background: var(--c-base); overflow: hidden; }
+.seg > * { flex: 1 1 auto; position: relative; }
+.seg button, .seg span {
+  display: flex; align-items: center; justify-content: center; min-height: 48px; min-width: 72px; padding: 6px 18px;
+  border: 0; border-left: 1px solid var(--c-ink); background: transparent; line-height: 1.4; cursor: pointer;
+}
+.seg > button:first-child, .seg > :first-child span { border-left: 0; }
+.seg button[aria-pressed="true"], .seg button[aria-selected="true"], .seg input:checked + span { background: var(--c-field); box-shadow: inset 0 -4px 0 var(--c-ink); }
+.seg button:hover, .seg label:hover span { text-decoration: underline; text-underline-offset: .3em; }
+.seg button:focus-visible { outline-offset: -4px; }
+.seg input { position: absolute; opacity: 0; width: 1px; height: 1px; left: 50%; top: 50%; }
+.seg input:focus-visible + span { outline: 3px solid var(--c-accent); outline-offset: -4px; }
+
+/* ---------- 先頭の帯 ---------- */
+.header { position: sticky; top: 0; z-index: 20; background: var(--c-base); }
+.header__in { display: flex; align-items: center; gap: var(--s5); min-height: 88px; padding-inline: var(--gutter); }
+.logo { display: inline-flex; align-items: center; gap: var(--s3); color: var(--c-ink); text-decoration: none; font: 400 1.625rem/1.2 var(--f-head); white-space: nowrap; }
+.logo:hover { color: var(--c-ink); }
+.logo svg { width: 40px; height: 40px; flex: none; }
+.logo__disc { fill: var(--c-accent); }
+.logo__slit { fill: var(--c-field); }
+.nav { display: flex; align-items: center; gap: var(--s5); margin-left: auto; }
+.nav a:not(.btn) { display: inline-flex; align-items: center; min-height: 48px; color: var(--c-ink); text-decoration: none; white-space: nowrap; }
+.nav a:not(.btn):hover, .nav a:not(.btn)[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .5em; }
+.nav .btn { min-height: 48px; padding-block: 6px; white-space: nowrap; }
+.nav__tel { font-weight: 700; font-size: 1.1875rem; }
+.size { display: inline-flex; align-items: center; min-height: 48px; padding: 0 14px; border: 0; border-radius: 4px; background: var(--c-pale); white-space: nowrap; line-height: 1.4; }
+.size:hover, .size[aria-pressed="true"] { background: var(--c-field); }
+.burger { display: none; }
+
+/* ---------- 今日の診療 ---------- */
+.today > * { display: block; }
+.today__main { font: 400 1.75rem/1.5 var(--f-head); }
+
+/* ---------- TOP: はじめの画面 ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 41fr) minmax(0, 59fr); min-height: clamp(560px, calc(100svh - 88px), 780px); }
+.hero__side { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s5); padding: var(--s5) var(--s7) var(--s7) var(--gutter); }
+.hero h1 { writing-mode: vertical-rl; font-size: clamp(2.75rem, min(4.4vw, 7.4svh), 4.25rem); line-height: 1.6; letter-spacing: .04em; white-space: nowrap; text-wrap: initial; font-feature-settings: "vert"; justify-self: end; } /* "vert" は Safari で縦書きの句読点を正しい位置に置くため */
+.hero__info { align-self: end; }
+.hero__act { display: grid; gap: var(--s3); margin-top: var(--s5); max-width: 260px; }
+.hero__photo { position: relative; min-height: 420px; }
+.hero__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 60%; }
+
+/* ---------- TOP: 見え方 ---------- */
+.sight__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 384px); column-gap: var(--s7); padding-right: var(--edge); margin-top: var(--s6); }
+.sight__view { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: var(--c-ink); align-self: start; }
+.sight__view img, .sight__view canvas, .sight__view svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.fx { opacity: 0; transition: opacity .5s; pointer-events: none; }
+[data-view="haze"] .fx-haze, [data-view="field"] .fx-field, [data-view="warp"] .fx-warp, [data-view="float"] .fx-float, [data-view="blur"] .fx-blur { opacity: 1; }
+.sight__view .fx-haze { filter: blur(3px) sepia(.45) saturate(.75) contrast(.62) brightness(1.28); transform: scale(1.02); }
+.sight__view::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .5s; background: radial-gradient(circle at 68% 12%, rgb(255 246 214 / .85), rgb(255 240 200 / .28) 45%, rgb(255 240 200 / .12)); pointer-events: none; }
+.sight__view[data-view="haze"]::after { opacity: 1; }
+.sight__view .fx-field {
+  --hole: radial-gradient(ellipse 34% 30% at 30% 24%, #000 55%, transparent), radial-gradient(ellipse 26% 34% at 12% 50%, #000 50%, transparent), radial-gradient(ellipse 30% 20% at 58% 12%, #000 40%, transparent);
+  filter: blur(20px) saturate(.45) brightness(.9) contrast(.8); transform: scale(1.06); -webkit-mask-image: var(--hole); mask-image: var(--hole);
+}
+.sight__view .fx-blur { filter: blur(6px); transform: scale(1.03); }
+.sight__view[data-view="double"] .fx-double { opacity: .5; transform: translate(1.7%, -1.5%); }
+.fx-float g { fill: none; stroke: #20242e; filter: blur(1.6px); }
+.fx-float g:nth-child(1) { animation: drift 11s ease-in-out infinite alternate; }
+.fx-float g:nth-child(2) { animation: drift 15s ease-in-out -6s infinite alternate-reverse; }
+@keyframes drift { from { transform: translate(-14px, -10px); } to { transform: translate(18px, 26px); } }
+.sight__opts label { display: block; position: relative; cursor: pointer; word-break: keep-all; }
+.sight__opts input { position: absolute; opacity: 0; width: 1px; height: 1px; left: 24px; top: 24px; }
+.sight__opts span { display: flex; align-items: center; min-height: 56px; padding: 8px 20px; border-bottom: 1px solid var(--c-line); line-height: 1.5; }
+.sight__opts label:first-of-type span { border-top: 1px solid var(--c-line); }
+.sight__opts label:hover span { background: var(--c-pale); }
+.sight__opts input:checked + span { background: var(--c-field); }
+.sight__opts input:focus-visible + span { outline: 3px solid var(--c-accent); outline-offset: -3px; }
+.sight__note { display: grid; grid-template-columns: 1fr 1fr auto; gap: var(--s5) var(--s6); align-items: start; padding: var(--s5) 0 0 var(--edge); min-height: 124px; }
+.sight__note dt { font-size: .9375rem; color: var(--c-ink-2); }
+.sight__note dd { line-height: 1.75; }
+.sight__side { align-self: start; }
+.urgent { margin-top: var(--s5); }
+.urgent h3 { font: 700 1.0625rem/1.7 var(--f-body); color: var(--c-alert); }
+.urgent p { font-size: 1rem; line-height: 1.8; }
+
+/* ---------- 診療時間 ---------- */
+.hours { background: var(--c-field); }
+.hours__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s8); align-items: center; }
+.hours .today { margin-top: var(--s5); }
+.hours .tel { display: inline-block; margin-top: var(--s4); font-size: 2.125rem; }
+.hours__table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: center; }
+.hours__table th, .hours__table td { padding: 0 2px; height: 84px; border-top: 1px solid var(--c-ink); font-weight: 400; line-height: 1.4; }
+.hours__table thead th { height: 60px; border-top: 0; font-size: 1.1875rem; }
+.hours__table tbody th { text-align: left; }
+.hours__table th:first-child { width: 27%; }
+.hours__table tbody th b { display: block; font: 400 1.25rem/1.5 var(--f-head); }
+.hours__table tr:last-child > * { border-bottom: 1px solid var(--c-ink); }
+.hours__table .is-today { background: var(--c-base); }
+.hours__table small { font-size: .8125rem; }
+.mark { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: var(--c-ink); vertical-align: middle; }
+.mark--off { width: 16px; height: 2px; border-radius: 0; }
+.hours__foot { margin-top: var(--s4); font-size: 1rem; line-height: 1.8; }
+
+/* ---------- TOP: 診療の入口 ---------- */
+.care { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s8); align-items: center; }
+.care__photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 38% 50%; }
+.index { margin-top: var(--s5); border-top: 1px solid var(--c-ink); }
+.index a { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s5); align-items: center; padding: 16px 8px; border-bottom: 1px solid var(--c-line); color: var(--c-ink); text-decoration: none; }
+.index a:hover { background: var(--c-pale); }
+.index b { font: 400 1.4375rem/1.6 var(--f-head); }
+.index span { grid-column: 1; font-size: 1rem; line-height: 1.7; color: var(--c-ink-2); }
+.index .icon { grid-column: 2; grid-row: 1 / span 2; color: var(--c-accent); }
+
+/* ---------- TOP: 院長 ---------- */
+.doctor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 46%); background: var(--c-pale); }
+.doctor__text { padding: var(--s9) var(--s8) var(--s9) var(--edge); align-self: center; }
+.doctor__text > p { margin-top: var(--s4); }
+.doctor__name { font: 400 1.4375rem/1.7 var(--f-head); }
+.doctor__photo img { width: 100%; height: 100%; min-height: 600px; object-fit: cover; object-position: 50% 70%; }
+
+/* ---------- 開閉（お知らせ、質問） ---------- */
+.split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s6) var(--s8); align-items: start; }
+.folds { border-top: 1px solid var(--c-ink); }
+.fold { border-bottom: 1px solid var(--c-line); }
+.fold summary { display: flex; align-items: center; gap: var(--s5); min-height: 72px; padding: 14px 8px; cursor: pointer; list-style: none; line-height: 1.7; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary:hover { background: var(--c-pale); }
+.fold summary time { flex: none; width: 9.5em; color: var(--c-ink-2); }
+.fold summary::after { content: ""; flex: none; width: 10px; height: 10px; margin: 0 6px 4px auto; border: solid var(--c-accent); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.fold[open] summary::after { transform: rotate(225deg); margin-bottom: -6px; }
+.fold__body { padding: 0 48px 24px 8px; }
+.fold__body--date { padding-left: calc(9.5em + 32px); }
+
+/* ---------- 地図と道順 ---------- */
+.access { background: var(--c-pale); }
+.access__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s8); align-items: start; }
+.map { background: var(--c-base); }
+.map svg { width: 100%; font-family: var(--f-body); }
+.map text { font-size: 18px; fill: var(--c-ink); }
+.map .m-sea { fill: color-mix(in srgb, var(--c-accent) 14%, #fff); }
+.map .m-road { fill: none; stroke: #e2e5ea; stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; }
+.map .m-road--s { stroke-width: 14; }
+.map .m-step { fill: none; stroke: #aab1c0; stroke-width: 16; stroke-dasharray: 3 5; }
+.map .m-rail { fill: none; stroke: var(--c-ink-2); stroke-width: 7; }
+.map .m-rail2 { fill: none; stroke: #fff; stroke-width: 4; stroke-dasharray: 14 14; }
+.map .m-sta { fill: var(--c-ink); }
+.map .m-pin { fill: var(--c-accent); }
+.map .m-pin2 { fill: #fff; }
+.map .m-route { fill: none; stroke: var(--c-ink); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+.map .m-route + .m-route { stroke: var(--c-field); stroke-width: 6; }
+.map g[data-route] { opacity: 0; transition: opacity .3s; }
+.map[data-on="stairs"] g[data-route="stairs"], .map[data-on="bus"] g[data-route="bus"] { opacity: 1; }
+.map .m-stop { fill: #fff; stroke: var(--c-ink); stroke-width: 3; }
+.route { margin-top: var(--s5); }
+.route .seg { width: 100%; }
+.route ol { margin-top: var(--s5); }
+.route li { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); gap: var(--s4); padding-block: var(--s3); border-bottom: 1px solid var(--c-line); line-height: 1.8; }
+
+/* ---------- 表（概要、費用） ---------- */
+.dl { border-top: 1px solid var(--c-ink); }
+.dl > div { display: grid; grid-template-columns: minmax(7.5em, 3fr) minmax(0, 9fr); gap: var(--s5); padding: 18px 8px; border-bottom: 1px solid var(--c-line); line-height: 1.8; }
+.dl dt { font-weight: 700; }
+.fees { width: 100%; border-collapse: collapse; line-height: 1.7; }
+.fees th, .fees td { padding: 16px 8px; border-top: 1px solid var(--c-line); text-align: left; vertical-align: top; font-weight: 400; }
+.fees thead th { border-top: 0; padding-block: 0 8px; font-size: .9375rem; color: var(--c-ink-2); }
+.fees tbody tr:first-child > * { border-top-color: var(--c-ink); }
+.fees tbody tr:last-child > * { border-bottom: 1px solid var(--c-line); }
+.fees tbody th { font-weight: 700; width: 38%; }
+.fees .fees__group th { padding-top: var(--s6); border-top: 0; font: 400 1.3125rem/1.5 var(--f-head); }
+.fees .fees__group + tr > * { border-top-color: var(--c-ink); }
+.fees thead + tbody .fees__group th { padding-top: var(--s4); }
+.fees .num { text-align: right; white-space: nowrap; }
+.fees tbody .num { font-size: 1.1875rem; }
+
+/* ---------- 診療と費用 ---------- */
+.menuhead { padding-block: var(--s6) var(--s6); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--s5) var(--s8); align-items: center; }
+.menuhead h1, .rhead h1 { font-size: clamp(2.125rem, 1.5rem + 2vw, 3.5rem); }
+.menuhead h1 + p { margin-top: var(--s5); }
+.tabs { position: sticky; top: 88px; z-index: 10; background: var(--c-base); padding-block: var(--s3); }
+.tabs .seg { display: flex; }
+.tabs .seg button { flex: 1 1 0; min-height: 60px; font: 400 1.3125rem/1.4 var(--f-head); }
+/* 眼の模型から病名へ */
+.eye { display: grid; grid-template-columns: minmax(0, 1fr) 220px; align-items: stretch; }
+.eye__photo { position: relative; aspect-ratio: 722 / 550; }
+.eye__photo img { width: 100%; height: 100%; object-fit: cover; }
+.eye__photo svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; overflow: visible; fill: none; stroke: #fff; stroke-width: 5; }
+.eye__photo circle { fill: var(--c-field); stroke: var(--c-ink); stroke-width: 2; }
+.eye__photo path + path { stroke: var(--c-ink); stroke-width: 1.6; }
+.eye ul { position: relative; }
+.eye li { position: absolute; left: 0; right: 0; transform: translateY(-50%); }
+.eye a { display: block; padding: 8px 0 8px 14px; line-height: 1.6; color: var(--c-ink); text-decoration: none; }
+.eye a b { display: block; font: 400 1.25rem/1.5 var(--f-head); color: var(--c-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.eye a:hover b { text-decoration-thickness: 2px; }
+.eye a span { font-size: .9375rem; color: var(--c-ink-2); }
+.item, .risk { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: var(--s4) var(--s7); padding-block: 36px; border-bottom: 1px solid var(--c-line); scroll-margin-top: 76px; }
+.item h3, .risk h3 { font-size: 1.75rem; line-height: 1.5; }
+.item__fee { margin-top: var(--s2); font-size: .9375rem; line-height: 1.7; color: var(--c-ink-2); }
+.item__fee b { display: block; font: 400 1.4375rem/1.5 var(--f-body); color: var(--c-ink); }
+.subhead { margin-top: var(--s8); padding-bottom: var(--s4); border-bottom: 1px solid var(--c-ink); scroll-margin-top: 76px; }
+[role="tabpanel"] { scroll-margin-top: 76px; }
+.after { display: flex; align-items: center; justify-content: space-between; gap: var(--s5) var(--s7); padding-top: var(--s6); }
+.after .btn { flex: none; }
+.item dl { display: grid; gap: var(--s3); align-content: start; font-size: 1rem; line-height: 1.75; }
+.item dt { font-size: .9375rem; color: var(--c-ink-2); }
+.risk { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
+.risk dl { display: grid; gap: var(--s4); }
+.risk dl > div { display: grid; grid-template-columns: 9.6em minmax(0, 1fr); gap: var(--s5); }
+.risk dt { font-weight: 700; }
+.risk .price { font-size: 1.3125rem; line-height: 1.6; }
+.feeblock { margin-top: var(--s8); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s6) var(--s7); align-items: start; }
+.feeblock .seg { margin-top: var(--s4); }
+.feeblock .small { margin-top: var(--s4); }
+
+/* 初診の時間: 高さが分に比例 */
+.flow { background: var(--c-field); }
+.flow__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s7) var(--s9); align-items: start; }
+.flow__side { position: sticky; top: 120px; }
+.flow__side .seg { margin-top: var(--s5); }
+.flow__out { margin-top: var(--s6); display: grid; gap: var(--s4); }
+.flow__out dd { font: 400 2.125rem/1.35 var(--f-head); }
+.flow__out .small { color: var(--c-ink); }
+.flow__bar li { position: relative; padding-left: 92px; min-height: calc(var(--min) * 5.7px); }
+.flow__bar time { position: absolute; left: 0; top: -.85em; font-size: 1.0625rem; line-height: 1.7; }
+.flow__bar button { display: flex; align-items: center; gap: var(--s4); width: 100%; height: calc(var(--min) * 5.7px); min-height: 57px; padding: 8px 20px; border: 0; border-top: 1px solid var(--c-ink); background: transparent; text-align: left; line-height: 1.5; }
+.flow__bar button[aria-expanded="true"] { height: auto; }
+.flow__bar button b { font: 400 1.3125rem/1.5 var(--f-head); }
+.flow__bar button span { margin-left: auto; white-space: nowrap; }
+.flow__bar button:hover { background: color-mix(in srgb, var(--c-base) 45%, transparent); }
+.flow__bar li.is-open { background: var(--c-base) content-box; }
+.flow__bar button:focus-visible { outline-offset: -4px; }
+.flow__bar p { padding: 0 20px 14px; line-height: 1.8; }
+.flow__bar .flow__end { height: 1px; min-height: 0; }
+.flow__end::before { content: ""; position: absolute; left: 92px; right: 0; border-top: 1px solid var(--c-ink); }
+
+/* ---------- 医師と設備 ---------- */
+.dhead { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); }
+.dhead__photo img { width: 100%; height: 100%; max-height: 820px; object-fit: cover; object-position: 50% 80%; }
+.dhead__text { align-self: center; padding: var(--s7) var(--edge) var(--s7) var(--s8); }
+.dhead__text h1 { font-size: clamp(2rem, 1.375rem + 2vw, 3.25rem); }
+.dhead__text p { margin-top: var(--s4); }
+.dhead__text .doctor__name { margin-top: var(--s5); }
+.career { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s8); }
+.years { margin-top: var(--s5); }
+.years li { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: var(--s5); padding: 14px 8px; border-top: 1px solid var(--c-line); line-height: 1.8; }
+.years li:first-child { border-top-color: var(--c-ink); }
+.years b { font: 400 1.25rem/1.6 var(--f-head); }
+.quals { margin-top: var(--s5); display: grid; gap: var(--s4); }
+.gear { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s8) var(--s7); margin-top: var(--s7); }
+.gear img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.gear h3 { margin-top: var(--s5); }
+.gear dl { margin-top: var(--s3); }
+.gear dl div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: var(--s4); padding-block: 8px; border-top: 1px solid var(--c-line); line-height: 1.75; }
+.gear dt { color: var(--c-ink-2); }
+.clean { background: var(--c-ink); color: #fff; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 44%); }
+.clean__text { padding: var(--s9) var(--s8) var(--s9) var(--edge); }
+.clean dl { margin-top: var(--s6); }
+.clean dl div { padding-block: var(--s4); border-top: 1px solid rgb(255 255 255 / .35); }
+.clean dt { font: 400 1.3125rem/1.6 var(--f-head); color: var(--c-field); }
+.clean__photo img { width: 100%; height: 100%; object-fit: cover; }
+.rooms { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s5); margin-top: var(--s6); }
+.rooms figure:first-child { grid-row: 1 / span 2; display: flex; flex-direction: column; }
+.rooms figure:first-child img { flex: 1; min-height: 0; }
+.rooms img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.rooms figcaption { padding-top: var(--s3); font-size: 1rem; line-height: 1.75; }
+.easy { margin-top: var(--s7); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s7); }
+.easy li { padding: 14px 8px; border-top: 1px solid var(--c-line); line-height: 1.8; }
+
+/* ---------- 予約 ---------- */
+.rhead { padding-block: var(--s7) var(--s6); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s5) var(--s8); align-items: end; }
+.rhead .urgent { margin: 0; }
+.booking { padding-bottom: var(--s9); }
+.book { display: grid; grid-template-columns: minmax(0, 1fr) 372px; gap: var(--s8); align-items: start; }
+.book fieldset + fieldset { margin-top: var(--s8); }
+.book legend { font: 400 1.75rem/1.5 var(--f-head); padding: 0; margin-bottom: var(--s4); }
+.picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+.picks--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pick { position: relative; display: block; cursor: pointer; word-break: keep-all; }
+.pick input { position: absolute; opacity: 0; width: 1px; height: 1px; left: 20px; top: 20px; }
+.pick span { display: flex; align-items: center; min-height: 56px; height: 100%; padding: 8px 16px; border: 1px solid var(--c-line); border-radius: 4px; line-height: 1.5; }
+.picks--5 .pick span { padding-inline: 8px; justify-content: center; text-align: center; }
+.picks:not(.picks--5) > .pick:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.pick:hover span { border-color: var(--c-accent); }
+.pick input:checked + span { background: var(--c-field); border-color: var(--c-ink); }
+.pick input:focus-visible + span { outline: 3px solid var(--c-accent); outline-offset: 2px; }
+.pick input:disabled + span { cursor: not-allowed; color: var(--c-ink-2); background: #f0f1f4; border-color: #f0f1f4; }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--s1); }
+.cal > b { text-align: center; font-weight: 400; font-size: .9375rem; line-height: 2; }
+.cal .pick span { flex-direction: column; justify-content: center; min-height: 64px; padding: 4px 0; text-align: center; font-size: 1.1875rem; line-height: 1.35; }
+.cal small { font-size: .8125rem; line-height: 1.3; }
+.times { margin-top: var(--s5); min-height: 236px; }
+.times h3 { font: 700 1.0625rem/1.7 var(--f-body); margin-block: var(--s4) var(--s2); }
+.times .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(6em, 1fr)); gap: var(--s2); }
+.times .pick span { justify-content: center; gap: 6px; font-size: 1.125rem; padding-inline: 6px; }
+.times small { font-size: .8125rem; }
+.field { margin-top: var(--s5); }
+legend + .field, .two .field { margin-top: 0; }
+.field > label, .field__label { display: flex; align-items: baseline; gap: var(--s3); font-weight: 700; margin-bottom: 6px; }
+.field em, legend em { font: 400 .9375rem/1.5 var(--f-body); color: var(--c-ink-2); }
+.field input, .field select, .field textarea { width: 100%; min-height: 56px; padding: 10px 14px; border: 1px solid #7d849b; border-radius: 4px; background-color: var(--c-base); line-height: 1.6; font-size: 1.125rem; }
+.field select { appearance: none; padding-right: 32px; background: var(--c-base) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23525a7c' stroke-width='2'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center; }
+.field textarea { min-height: 112px; resize: vertical; }
+.field [aria-invalid="true"] { border-color: var(--c-alert); box-shadow: inset 0 0 0 1px var(--c-alert); }
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); margin-top: var(--s5); }
+.birth { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--s2); }
+.err { display: block; color: var(--c-alert); font-weight: 700; font-size: 1rem; line-height: 1.7; }
+.err:empty { display: none; }
+.err:not(:empty) { margin-top: 6px; }
+.tick { display: flex; gap: var(--s3); align-items: flex-start; margin-top: var(--s4); padding-block: 10px; cursor: pointer; }
+.tick input { width: 26px; height: 26px; margin: 3px 0 0; accent-color: var(--c-accent); flex: none; }
+.book__send { margin-top: var(--s6); }
+.book__send .btn { width: 100%; max-width: 420px; min-height: 64px; font-size: 1.125rem; }
+
+/* 受診の見込み */
+.plan { position: sticky; top: 112px; background: var(--c-pale); padding: var(--s5); }
+.plan h2 { font-size: 1.4375rem; }
+.plan__day { margin-top: var(--s3); }
+.plan__line { margin-top: var(--s4); }
+.plan__line li { display: grid; grid-template-columns: 12px minmax(0, 1fr); column-gap: var(--s4); min-height: var(--h, 0); position: relative; }
+.plan__line li::before { content: ""; background: var(--bar, transparent); }
+.plan__line time { display: block; font: 400 1.75rem/1.2 var(--f-head); margin-top: -.16em; }
+.plan__line li > div > span { display: block; font-size: 1rem; line-height: 1.6; padding: 4px 0 var(--s4); }
+.plan p { margin-top: var(--s4); font-size: 1rem; line-height: 1.8; }
+
+.sheet { border-top: 1px solid var(--c-ink); margin-top: var(--s6); }
+.sheet > div { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: var(--s4); padding: 14px 8px; border-bottom: 1px solid var(--c-line); line-height: 1.8; }
+.sheet dt { font-weight: 700; }
+.sheet dd { white-space: pre-line; }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-top: var(--s6); }
+.memo { background: var(--c-pale); padding: var(--s6); margin-top: var(--s6); }
+.memo ul { margin-top: var(--s4); }
+.memo li { display: flex; gap: var(--s3); padding-block: 8px; line-height: 1.75; }
+.memo li::before { content: ""; flex: none; width: 20px; height: 20px; margin-top: 5px; border: 2px solid var(--c-ink); background: #fff; }
+
+/* ---------- 末尾の帯 ---------- */
+.footer { background: var(--c-ink); color: #fff; padding-block: var(--s8) var(--s6); }
+.footer a { color: #fff; }
+.footer .logo__disc { fill: #fff; }
+.footer .logo__slit { fill: var(--c-ink); }
+.footer__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) auto; gap: var(--s6) var(--s8); }
+.footer address { font-style: normal; margin-top: var(--s4); }
+.footer nav { display: grid; align-content: start; }
+.footer nav a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
+.footer nav a:hover { text-decoration: underline; }
+.sample { margin-top: var(--s7); padding-top: var(--s5); border-top: 1px solid rgb(255 255 255 / .3); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s4) var(--s6); font-size: .9375rem; line-height: 1.75; }
+.sample .seg { border-color: #fff; background: transparent; }
+.sample .seg button { border-color: #fff; min-height: 44px; }
+.sample .seg button[aria-pressed="true"] { color: var(--c-ink); }
+.footer :focus-visible { outline-color: var(--c-field); }
+
+/* スマホの下に固定する帯 */
+.bar { display: none; }
+
+/* 文字を大きくしたとき、幅が足りない画面では先頭の電話番号を省く（末尾の帯と診療時間にもあります） */
+@media (min-width: 1241px) and (max-width: 1400px) { html[data-size="large"] .nav__tel { display: none; } }
+
+/* ---------- 1240px以下: メニューをたたむ ---------- */
+@media (max-width: 1240px) {
+  .header__in { gap: var(--s3); }
+  .size { margin-left: auto; order: 1; }
+  .burger { order: 2; display: inline-flex; align-items: center; justify-content: center; min-width: 88px; min-height: 48px; padding: 0 12px; border: 1px solid var(--c-ink); border-radius: 4px; background: transparent; white-space: nowrap; line-height: 1.4; }
+  .nav { order: 3; display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; margin: 0; padding: var(--s3) var(--gutter) var(--s6); background: var(--c-base); border-bottom: 1px solid var(--c-ink); max-height: calc(100svh - 72px); overflow: auto; }
+  .nav.is-open { display: flex; }
+  .nav a:not(.btn) { min-height: 60px; border-bottom: 1px solid var(--c-line); font-size: 1.1875rem; }
+  .nav .btn { margin-top: var(--s5); min-height: 56px; }
+}
+
+/* ---------- 960px以下 ---------- */
+@media (max-width: 960px) {
+  :root { --gutter: 32px; --s8: 56px; --s9: 72px; }
+  .header__in { min-height: 72px; }
+  .hero { grid-template-columns: auto minmax(0, 1fr); min-height: 0; }
+  .hero__side { display: contents; }
+  .hero h1 { grid-column: 1; grid-row: 1; justify-self: start; padding: var(--s4) var(--s5) 0 var(--gutter); font-size: clamp(2rem, min(9.6vw, 6.4svh), 3.75rem); }
+  .hero__photo { grid-column: 2; grid-row: 1; min-height: min(70vw, 560px); }
+  .hero__info { grid-column: 1 / -1; grid-row: 2; padding: var(--s5) var(--gutter) 0; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); align-items: center; }
+  .hero__act { margin: 0; max-width: none; }
+  .sight__grid { grid-template-columns: minmax(0, 1fr); padding-right: 0; margin-top: var(--s5); }
+  .sight__side { display: contents; }
+  .sight__opts { padding-inline: var(--gutter); margin-top: var(--s3); display: grid; grid-template-columns: 1fr 1fr; }
+  .sight__opts label:first-of-type { grid-column: 1 / -1; }
+  .sight__opts label:first-of-type span { border-top: 0; }
+  .sight__opts span { padding-inline: 12px; height: 100%; }
+  .sight__note { order: 1; padding-right: var(--gutter); }
+  .sight .urgent { order: 2; padding-inline: var(--gutter); margin-top: var(--s6); }
+  .hours__grid, .split, .access__grid, .menuhead, .rhead, .career, .feeblock, .risk, .care { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+  .menuhead, .rhead { gap: var(--s5); }
+  .care__photo { order: 2; }
+  .care__photo img { aspect-ratio: 4 / 3; }
+  .item { grid-template-columns: minmax(0, 1fr); scroll-margin-top: 76px; }
+  .risk { gap: var(--s4); }
+  .tabs { top: 72px; }
+  .flow__grid { grid-template-columns: minmax(0, 1fr); }
+  .flow__side { position: static; }
+  .flow__out { grid-template-columns: 1fr 1fr; }
+  .book { grid-template-columns: minmax(0, 1fr); gap: var(--s7); }
+  .book > div, .book > div > * { min-width: 0; }
+  .book > div { display: contents; }
+  .book fieldset + fieldset { margin-top: 0; }
+  .plan { position: static; order: 1; }
+  .book fieldset:last-of-type, .book__send { order: 2; }
+  .book__send { margin-top: calc(var(--s5) * -1); }
+  .clean__text, .doctor__text { padding-right: var(--s6); }
+  .dhead__text { padding-left: var(--s6); }
+}
+
+/* ---------- 640px以下 ---------- */
+@media (max-width: 640px) {
+  :root { --gutter: 20px; --s8: 48px; --s9: 64px; }
+  html { scroll-padding-top: 84px; }
+  .footer { padding-bottom: 104px; }
+  .no-bar .footer { padding-bottom: var(--s6); }
+  .header__in { min-height: 64px; gap: var(--s2); }
+  .logo { font-size: 1.25rem; gap: 6px; }
+  .logo svg { width: 30px; height: 30px; }
+  html[data-size="large"] .logo { font-size: 1.125rem; }
+  .size { padding-inline: 10px; font-size: .9375rem; }
+  .size span { display: none; } /* 狭い画面では「文字大」と表示 */
+  .burger { min-width: 5.2em; padding-inline: 6px; font-size: .9375rem; }
+  .hero h1 { padding: var(--s2) var(--s3) 0 var(--s4); line-height: 1.5; }
+  .hero__photo { min-height: min(124vw, 63svh); }
+  .hero__info { grid-template-columns: minmax(0, 1fr); gap: var(--s4); padding-top: var(--s4); }
+  .hero__act { display: none; } /* 予約と電話は、画面の下に固定した帯にあります */
+  .today__main { font-size: 1.5rem; }
+  .sight__view { aspect-ratio: 4 / 3; }
+  .sight__note { grid-template-columns: minmax(0, 1fr); gap: var(--s4); min-height: 0; padding-top: var(--s4); }
+  .sight__note .btn { width: 100%; }
+  .hours__table th:first-child { width: 25%; }
+  .hours__table th, .hours__table td { height: 68px; }
+  .hours__table tbody th { font-size: .875rem; }
+  .hours__table tbody th b { font-size: 1.125rem; }
+  .hours__table thead th { font-size: 1rem; }
+  .mark { width: 14px; height: 14px; }
+  .mark--off { width: 12px; height: 2px; }
+  .doctor, .dhead, .clean { grid-template-columns: minmax(0, 1fr); }
+  .doctor__photo { order: -1; }
+  .doctor__photo img { min-height: 0; aspect-ratio: 1; }
+  .dhead__photo img { aspect-ratio: 1; }
+  .doctor__text, .dhead__text, .clean__text { padding: var(--s7) var(--gutter); }
+  .clean__photo { order: -1; }
+  .fold summary { flex-wrap: wrap; gap: 0 var(--s3); position: relative; padding-right: 40px; }
+  .fold summary time { width: 100%; font-size: .9375rem; }
+  .fold summary::after { position: absolute; right: 8px; top: 50%; margin: -8px 0 0; }
+  .fold[open] summary::after { margin: -2px 0 0; }
+  .fold__body, .fold__body--date { padding: 0 8px 20px; }
+  .access .map { margin-inline: calc(var(--gutter) * -1); }
+  .route li { grid-template-columns: 4.6em minmax(0, 1fr); }
+  .dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .tabs { top: 64px; }
+  .tabs .seg button { font-size: 1.0625rem; padding-inline: 4px; min-width: 0; min-height: 56px; }
+  .item h3, .risk h3 { font-size: 1.5rem; }
+  .item dl { grid-template-columns: 1fr 1fr; gap: var(--s4); }
+  .eye { grid-template-columns: minmax(0, 1fr); margin-inline: calc(var(--gutter) * -1); }
+  .eye__photo { aspect-ratio: 3 / 2; }
+  .eye__photo svg { display: none; }
+  .eye ul { padding-inline: var(--gutter); }
+  .eye li { position: static; transform: none; border-bottom: 1px solid var(--c-line); }
+  .eye a { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s3); padding: 12px 0; }
+  .risk dl > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .fees th, .fees td { padding-inline: 4px; }
+  .fees tbody th { width: 62%; }
+  .fees .hide-s { display: none; }
+  .fees tbody .num { font-size: 1.0625rem; }
+  .feeblock .seg, .flow__side .seg { width: 100%; }
+  .flow__bar li { padding-left: 64px; }
+  .flow__bar time { font-size: 1rem; }
+  .flow__end::before { left: 64px; }
+  .flow__bar button, .flow__bar p { padding-inline: 12px; }
+  .flow__out { grid-template-columns: minmax(0, 1fr); }
+  .flow__out dd { font-size: 1.75rem; }
+  .gear { grid-template-columns: minmax(0, 1fr); gap: var(--s7); }
+  .rooms, .easy { grid-template-columns: minmax(0, 1fr); }
+  .rooms figure:first-child { grid-row: auto; }
+  .years li { grid-template-columns: 4.6em minmax(0, 1fr); gap: var(--s3); }
+  .picks--5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .picks--5 > .pick:first-child { grid-column: 1 / -1; }
+  .picks .pick span { padding-inline: 10px; }
+  .cal { gap: 2px; }
+  .cal .pick span { min-height: 58px; }
+  .two { grid-template-columns: minmax(0, 1fr); }
+  .birth { grid-template-columns: 1fr 1fr; }
+  .birth > :first-child { grid-column: 1 / -1; }
+  .sheet > div { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .memo { padding: var(--s5) var(--s4); }
+  .acts .btn { width: 100%; }
+  .after { flex-direction: column; align-items: stretch; }
+  .footer__in { grid-template-columns: minmax(0, 1fr); }
+  .bar { position: fixed; z-index: 15; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; background: var(--c-base); padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--c-accent); }
+  .bar a { display: flex; align-items: center; justify-content: center; gap: var(--s2); min-height: 64px; font-weight: 700; text-decoration: none; }
+  .bar a:last-child { background: var(--c-accent); color: #fff; }
+  .bar :focus-visible { outline-offset: -5px; }
+  .bar a:last-child:focus-visible { outline-color: #fff; }
+}
+@media (max-width: 440px) {
+  .sight__opts span { padding-inline: 8px; font-size: 1rem; }
+  html[data-size="large"] .sight__opts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 359px) {
+  .logo svg { display: none; }
+  .size, .burger { font-size: 14px; }
+  html[data-size="large"] .logo { font-size: 1rem; }
+  .hours .tel { font-size: 1.75rem; }
+}
+
+/* ---------- 動きを減らす設定 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- 印刷: 予約の控えだけを紙に出す ---------- */
+@media print {
+  .header, .tabs { position: static; }
+  .bar { display: none; }
+  body.has-memo > *:not(main), body.has-memo main > *:not(.booking), body.has-memo .no-print { display: none !important; }
+  body.has-memo { font-size: 12pt; }
+  body.has-memo .memo { background: none; padding: 0; }
+}

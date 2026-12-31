@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>診療案内・料金｜とおみ坂眼科</title>
+<meta name="description" content="白内障、緑内障、網膜の病気、ドライアイ、子どもの近視の診療内容と、負担割合ごとの費用の目安。初めての受診にかかる時間も載せています。">
+<meta name="format-detection" content="telephone=no">
+<!-- 公開するときに、URLを書き替えて有効にしてください
+<link rel="canonical" href="https://example.com/">
+<meta property="og:url" content="https://example.com/">
+<meta property="og:image" content="https://example.com/assets/img/waiting.webp">
+-->
+<meta property="og:title" content="診療案内・料金｜とおみ坂眼科">
+<meta property="og:description" content="白内障、緑内障、網膜の病気、ドライアイ、子どもの近視の診療内容と、負担割合ごとの費用の目安。初めての受診にかかる時間も載せています。">
+<meta property="og:type" content="website">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/fonts/fonts.css">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ進む</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.5 1.7a12 12 0 0 0 5.8 5.8L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<!-- ここから共通の先頭（4ページとも同じ） -->
+<header class="header">
+  <div class="header__in">
+    <a class="logo" href="./index.html">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle class="logo__disc" cx="20" cy="20" r="19"/><path class="logo__slit" d="M21 4c9 9 9 23 0 32 4-9 4-23 0-32z"/></svg>
+      とおみ坂眼科
+    </a>
+    <nav class="nav" id="nav" aria-label="主なページ">
+      <a href="./menu.html" aria-current="page">診療案内・料金</a>
+      <a href="./clinic.html">医師紹介・院内設備</a>
+      <a href="./reserve.html#access">アクセス</a>
+      <a class="nav__tel" href="tel:0460000123">046-000-0123</a>
+      <a class="btn" href="./reserve.html">診察を予約する</a>
+    </nav>
+    <button class="size" type="button" aria-label="文字を大きく" aria-pressed="false">文字<span>を</span>大<span>きく</span></button>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav">メニュー</button>
+  </div>
+</header>
+<!-- ここまで共通の先頭 -->
+
+<main id="main">
+  <div class="menuhead wrap">
+    <div>
+      <h1><span class="nb">診療案内・</span><span class="nb">料金</span></h1>
+      <p>金額は、窓口でお支払いいただく額の目安です。検査や手術を決める前に、その日の費用をお伝えします。</p>
+    </div>
+    <div class="eye">
+      <div class="eye__photo">
+        <img src="./assets/img/eye.webp" width="722" height="550" alt="眼球の模型の断面。前から順に、角膜、レンズ（水晶体）、網膜、視神経が見える">
+        <svg viewBox="0 0 722 550" preserveAspectRatio="none" aria-hidden="true"><path d="M490 215L560 66H722M598 198H722M660 271L688 330H722"/><path d="M490 215L560 66H722M598 198H722M660 271L688 330H722"/><circle cx="490" cy="215" r="6"/><circle cx="598" cy="198" r="6"/><circle cx="660" cy="271" r="6"/></svg>
+      </div>
+      <ul>
+        <li style="top:12%"><a href="#cataract"><span>レンズが濁る</span><b>白内障</b></a></li>
+        <li style="top:36%"><a href="#retina"><span>奥の膜が傷む</span><b>網膜と黄斑の病気</b></a></li>
+        <li style="top:60%"><a href="#glaucoma"><span>神経が弱る</span><b>緑内障</b></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="kinds">
+  <div class="tabs wrap">
+    <div class="seg" role="tablist" aria-label="診療の種類">
+      <button type="button" role="tab" id="tab-general" aria-controls="p-general" aria-selected="true">保険診療</button>
+      <button type="button" role="tab" id="tab-private" aria-controls="p-private" aria-selected="false">自由診療</button>
+      <button type="button" role="tab" id="tab-checkup" aria-controls="p-checkup" aria-selected="false">予防・検診</button>
+    </div>
+  </div>
+
+  <!-- 保険診療 -->
+  <section class="wrap" role="tabpanel" id="p-general" aria-labelledby="tab-general">
+    <article class="item" id="cataract">
+      <div><h3>白内障</h3><p class="item__fee"><b data-yen="8000">約2,400円</b>初めての受診と、瞳を開く検査<br><span data-rate>3割負担の目安</span></p></div>
+      <p>目の中のレンズが濁り、かすみやまぶしさが出ます。生活に困っていなければ、目薬と定期の検査で様子を見ます。運転や読書に支障が出てきたら、手術を相談します。</p>
+      <dl><div><dt>検査</dt><dd>視力、細隙灯、眼底</dd></div><div><dt>通う間隔</dt><dd>3〜6か月に1回</dd></div></dl>
+    </article>
+    <article class="item" id="glaucoma">
+      <div><h3>緑内障</h3><p class="item__fee"><b data-yen="9400">約2,820円</b>再診と、視野の検査<br><span data-rate>3割負担の目安</span></p></div>
+      <p>視野が少しずつ欠けていく病気です。欠けた視野は戻らないため、眼圧を下げる目薬で進み方をゆるやかにします。前回の結果と並べて、変わったところをお見せします。</p>
+      <dl><div><dt>検査</dt><dd>眼圧、視野、網膜の断面（OCT）</dd></div><div><dt>通う間隔</dt><dd>1〜3か月に1回。視野は年に2回</dd></div></dl>
+    </article>
+    <article class="item" id="retina">
+      <div><h3>網膜と黄斑の病気</h3><p class="item__fee"><b data-yen="7000">約2,100円</b>再診、眼底、OCT<br><span data-rate>3割負担の目安</span></p></div>
+      <p>ものがゆがむ、黒い点が急に増えた、糖尿病と言われた。そうした方の目の奥を調べます。糖尿病の方は、見えにくさがなくても年に1回の検査をおすすめします。</p>
+      <dl><div><dt>検査</dt><dd>瞳を開いて行う眼底、網膜の断面（OCT）</dd></div><div><dt>通う間隔</dt><dd>1か月〜1年に1回</dd></div></dl>
+    </article>
+    <article class="item" id="dry">
+      <div><h3>ドライアイ、アレルギー</h3><p class="item__fee"><b data-yen="6500">約1,950円</b>初めての受診<br><span data-rate>3割負担の目安</span></p></div>
+      <p>涙の量と目の表面の傷を調べ、原因に合わせて目薬を選びます。花粉の時期の前から使う目薬もあります。</p>
+      <dl><div><dt>検査</dt><dd>細隙灯、涙の量</dd></div><div><dt>通う間隔</dt><dd>2週間後に一度、その後は症状に合わせて</dd></div></dl>
+    </article>
+    <article class="item" id="child">
+      <div><h3>子どもの視力と近視</h3><p class="item__fee"><b data-yen="6500">約1,950円</b>初めての受診<br><span data-rate>3割負担の目安</span></p></div>
+      <p>学校の検査で用紙をもらったら、その用紙を持ってお越しください。目薬でピントを合わせる力を休ませて、本当の度数を測ることがあります。</p>
+      <dl><div><dt>検査</dt><dd>視力、屈折、目の動き</dd></div><div><dt>通う間隔</dt><dd>3〜6か月に1回</dd></div></dl>
+    </article>
+    <article class="item" id="lens">
+      <div><h3>コンタクトレンズ、眼鏡</h3><p class="item__fee"><b data-yen="4900">約1,470円</b>診察と検査<br><span data-rate>3割負担の目安</span></p></div>
+      <p>目の状態を確かめて、処方箋を出します。院内では販売していないので、お好きな店で作れます。初めてレンズを使う方には、着け外しの練習の時間をとります。</p>
+      <dl><div><dt>検査</dt><dd>視力、屈折、細隙灯</dd></div><div><dt>通う間隔</dt><dd>レンズの方は3か月に1回</dd></div></dl>
+    </article>
+
+    <h2 class="subhead" id="surgery">日帰り手術</h2>
+    <article class="item" id="cataract-op">
+      <div><h3>白内障の手術</h3><p class="item__fee"><b data-yen="155000">約46,500円</b>手術、片目<br><span data-rate>3割負担の目安</span></p></div>
+      <p>濁ったレンズを取り出し、人工のレンズを入れます。目薬の麻酔で行います。片目ずつ、日を分けて手術します。感染症や、眼圧が上がることがまれにあります。</p>
+      <dl><div><dt>手術の時間</dt><dd>10〜20分。院内で過ごす時間は約3時間</dd></div><div><dt>手術の後</dt><dd>翌日、3日後、1週間後に受診</dd></div></dl>
+    </article>
+    <article class="item" id="laser">
+      <div><h3>網膜のレーザー治療</h3><p class="item__fee"><b data-yen="100200">約30,060円</b>治療、片目<br><span data-rate>3割負担の目安</span></p></div>
+      <p>網膜の裂け目の周りを固めて、剥がれるのを防ぎます。糖尿病による網膜の病気にも行います。まぶしさと、軽い痛みを感じることがあります。</p>
+      <dl><div><dt>治療の時間</dt><dd>10〜15分</dd></div><div><dt>治療の後</dt><dd>1〜2週間後に受診</dd></div></dl>
+    </article>
+    <article class="item" id="lid">
+      <div><h3>まぶたのしこりの切開</h3><p class="item__fee"><b data-yen="7000">約2,100円</b>手術<br><span data-rate>3割負担の目安</span></p></div>
+      <p>霰粒腫などのしこりを、局所の麻酔をして取り除きます。数日のあいだ、腫れや内出血が出ることがあります。</p>
+      <dl><div><dt>手術の時間</dt><dd>15〜20分</dd></div><div><dt>手術の後</dt><dd>1週間後に受診</dd></div></dl>
+    </article>
+
+    <div class="feeblock">
+      <div>
+        <h2>費用の目安</h2>
+        <div class="seg" role="radiogroup" aria-label="保険の負担割合">
+          <label><input type="radio" name="rate-a" value="1"><span>1割</span></label>
+          <label><input type="radio" name="rate-a" value="2"><span>2割</span></label>
+          <label><input type="radio" name="rate-a" value="3" checked><span>3割</span></label>
+        </div>
+        <p class="small">薬局でのお薬代は含みません。診療報酬の改定で変わることがあります。</p>
+        <p class="small">ひと月の支払いには、年齢と所得で決まる上限があります（高額療養費制度）。手術が決まったら、必要な手続きをご案内します。</p>
+      </div>
+      <table class="fees">
+        <thead><tr><th scope="col">内容</th><th scope="col" class="hide-s">含まれるもの</th><th scope="col" class="num" data-rate>3割負担の目安</th></tr></thead>
+        <tbody>
+          <tr class="fees__group"><th scope="rowgroup" colspan="3">診察と検査</th></tr>
+          <tr><th scope="row">初めての受診</th><td class="hide-s">診察、視力、眼圧、細隙灯</td><td class="num" data-yen="6500">約1,950円</td></tr>
+          <tr><th scope="row">初めての受診と、瞳を開く検査</th><td class="hide-s">上の内容と、眼底</td><td class="num" data-yen="8000">約2,400円</td></tr>
+          <tr><th scope="row">再診</th><td class="hide-s">診察、視力、眼圧、細隙灯</td><td class="num" data-yen="3600">約1,080円</td></tr>
+          <tr><th scope="row">視野の検査（両目）</th><td class="hide-s">診察料は別</td><td class="num" data-yen="5800">約1,740円</td></tr>
+          <tr><th scope="row">網膜の断面（OCT）</th><td class="hide-s">診察料は別</td><td class="num" data-yen="1900">約570円</td></tr>
+          <tr><th scope="row">コンタクトレンズの処方</th><td class="hide-s">診察と検査</td><td class="num" data-yen="4900">約1,470円</td></tr>
+        </tbody>
+        <tbody>
+          <tr class="fees__group"><th scope="rowgroup" colspan="3">日帰り手術</th></tr>
+          <tr><th scope="row">白内障の手術（片目）</th><td class="hide-s">手術、単焦点の眼内レンズ</td><td class="num" data-yen="155000">約46,500円</td></tr>
+          <tr><th scope="row">手術前の検査</th><td class="hide-s">採血、眼の長さ、角膜の測定</td><td class="num" data-yen="14000">約4,200円</td></tr>
+          <tr><th scope="row">網膜のレーザー治療（片目）</th><td class="hide-s">治療のみ。診察料は別</td><td class="num" data-yen="100200">約30,060円</td></tr>
+          <tr><th scope="row">まぶたのしこりの切開</th><td class="hide-s">手術のみ。診察料は別</td><td class="num" data-yen="7000">約2,100円</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 自由診療: 費用、内容、リスクを同じ場所に書く -->
+  <section class="wrap" role="tabpanel" id="p-private" aria-labelledby="tab-private">
+    <p class="lead" style="margin-block:32px 24px">ここに載せた費用には、公的医療保険が使えません。受けるかどうかは、説明を聞いた後にお決めください。金額はすべて税込みです。</p>
+    <article class="risk" id="multifocal">
+      <h3>多焦点の眼内レンズ</h3>
+      <dl>
+        <div><dt>内容</dt><dd>白内障の手術で、遠くと近くにピントが合うレンズを入れます。手術そのものには保険が使え、レンズの差額をお支払いいただく「選定療養」です。</dd></div>
+        <div><dt>標準的な費用</dt><dd class="price">片目 275,000円（保険の手術費用とは別）</dd></div>
+        <div><dt>回数と期間</dt><dd>手術は片目1回。受診は手術後3か月までに5回ほど</dd></div>
+        <div><dt>主なリスク、副作用</dt><dd>夜に光がにじむ、輪が見える。単焦点より、くっきり感が弱く感じられることがある。感染症、眼圧の上昇。眼鏡が必要な場面が残ることがある。</dd></div>
+      </dl>
+    </article>
+    <article class="risk" id="orthok">
+      <h3>オルソケラトロジー</h3>
+      <dl>
+        <div><dt>内容</dt><dd>寝ている間に専用のコンタクトレンズを着け、角膜の形を変えて、日中を裸眼で過ごせるようにします。国内で承認を受けたレンズを使います。</dd></div>
+        <div><dt>標準的な費用</dt><dd class="price">両目 1年目 165,000円、2年目から 年55,000円</dd></div>
+        <div><dt>回数と期間</dt><dd>1年目は8回ほど。やめると、度数は少しずつ元に戻ります</dd></div>
+        <div><dt>主なリスク、副作用</dt><dd>角膜の感染症や傷。洗浄と定期の検査を守らないと起こりやすくなる。夜に光がにじむ、見え方が日によって変わる。</dd></div>
+      </dl>
+    </article>
+    <article class="risk" id="myopia">
+      <h3>子どもの近視の進み方を抑える目薬</h3>
+      <dl>
+        <div><dt>内容</dt><dd>寝る前に1滴さします。近視を治すものではなく、進み方をゆるやかにするための目薬です。国内で承認を受けた薬を使います。</dd></div>
+        <div><dt>標準的な費用</dt><dd class="price">月 4,400円（診察と検査を含む）</dd></div>
+        <div><dt>回数と期間</dt><dd>3か月に1回の受診。2年以上続けるのが目安</dd></div>
+        <div><dt>主なリスク、副作用</dt><dd>まぶしさ、近くの見えにくさ、目の充血やかゆみ。効き方には個人差があり、進行が抑えられないこともある。</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <!-- 予防・検診 -->
+  <section class="wrap" role="tabpanel" id="p-checkup" aria-labelledby="tab-checkup">
+    <p class="lead" style="margin-block:32px 8px">見えにくさがない方の検査です。公的医療保険は使えません。気になる症状がある方は、保険診療で受診してください。</p>
+    <article class="item" id="city-checkup">
+      <div><h3>汐見市の眼科検診</h3><p class="item__fee"><b>1,000円</b>市の受診券を使うとき</p></div>
+      <p>40歳から70歳まで、5歳ごとの節目に市から受診券が届きます。緑内障や糖尿病による網膜の病気など、自分では気づきにくい変化がないかを調べます。</p>
+      <dl><div><dt>検査</dt><dd>視力、眼圧、眼底写真</dd></div><div><dt>時間</dt><dd>約40分。瞳を開く目薬は使いません</dd></div></dl>
+    </article>
+    <article class="item" id="eye-checkup">
+      <div><h3>目の検診</h3><p class="item__fee"><b>8,800円</b>税込み</p></div>
+      <p>受診券の年にあたらない方が、ご自身で受ける検診です。家族に緑内障の方がいる方、強い近視の方は、40歳になる前でもご相談ください。</p>
+      <dl><div><dt>検査</dt><dd>視力、眼圧、眼底写真、網膜の断面（OCT）</dd></div><div><dt>時間</dt><dd>約60分。結果はその日にお話しします</dd></div></dl>
+    </article>
+    <article class="item" id="drive-checkup">
+      <div><h3>運転を続ける方の視野検査</h3><p class="item__fee"><b>5,500円</b>税込み</p></div>
+      <p>信号や歩行者の見落としにつながる、視野の欠けがないかを調べます。免許の更新に使う検査ではありません。</p>
+      <dl><div><dt>検査</dt><dd>両目の視力、視野</dd></div><div><dt>時間</dt><dd>約40分</dd></div></dl>
+    </article>
+    <article class="item" id="preschool-checkup">
+      <div><h3>入園、入学の前の視力検査</h3><p class="item__fee"><b>2,200円</b>税込み</p></div>
+      <p>3歳から6歳のお子さんが対象です。片目だけ見えにくいことは、まわりから気づきにくいため、絵や輪の向きを答えてもらって左右それぞれを測ります。</p>
+      <dl><div><dt>検査</dt><dd>視力、目の位置、屈折</dd></div><div><dt>時間</dt><dd>約30分</dd></div></dl>
+    </article>
+    <div class="after">
+      <p>検診で分かることには限りがあり、病気がないことを証明するものではありません。詳しい検査が必要なときは、日を改めて保険診療でご案内します。</p>
+      <a class="btn" href="./reserve.html?type=checkup">検診を予約する</a>
+    </div>
+  </section>
+
+  </div>
+
+  <!-- 初診の時間 -->
+  <section class="flow section wrap" id="flow" aria-labelledby="flow-h" style="margin-top:104px">
+    <div class="flow__grid">
+      <div class="flow__side">
+        <h2 id="flow-h">初めての受診にかかる時間</h2>
+        <p class="lead">9:30に来院した場合の例です。瞳を開く検査があるかどうかで、長さが変わります。</p>
+        <div class="seg" role="radiogroup" aria-label="瞳を開く検査">
+          <label><input type="radio" name="wide" value="yes" checked><span>瞳を開く検査あり</span></label>
+          <label><input type="radio" name="wide" value="no"><span>なし</span></label>
+        </div>
+        <dl class="flow__out" aria-live="polite">
+          <div><dt>院内で過ごす時間</dt><dd data-flow-total>およそ90分</dd></div>
+          <div><dt>まぶしさ、ぼやけ</dt><dd data-flow-glare>目薬から4〜6時間</dd></div>
+        </dl>
+        <p class="lead" data-flow-note>帰りの運転はできません。まぶしさには個人差があります。</p>
+      </div>
+      <ol class="flow__bar">
+        <li data-min="10" style="--min:10"><time>9:30</time><button type="button" aria-expanded="false"><b>受付と問診</b><span>10分</span></button><p hidden>マイナ保険証か資格確認書と、お薬手帳を確かめます。いつから、どちらの目が、どう見えにくいかを伺います。</p></li>
+        <li data-min="20" style="--min:20"><time>9:40</time><button type="button" aria-expanded="false"><b>視力と眼圧の検査</b><span>20分</span></button><p hidden>視能訓練士が行います。眼圧の検査では、目に軽く風が当たります。いまの眼鏡の度数も測ります。</p></li>
+        <li class="is-open" data-min="25" data-only="wide" style="--min:25"><time>10:00</time><button type="button" aria-expanded="true"><b>瞳が開くのを待つ</b><span>25分</span></button><p>目薬をさして、明かりを落とした部屋でお待ちいただきます。少しずつ、手元がぼやけてきます。</p></li>
+        <li data-min="15" data-only="wide" style="--min:15"><time>10:25</time><button type="button" aria-expanded="false"><b>目の奥の検査</b><span>15分</span></button><p hidden>眼底を直接診て、写真と断面の画像を撮ります。強い光が当たりますが、痛みはありません。</p></li>
+        <li data-min="10" style="--min:10"><time>10:40</time><button type="button" aria-expanded="false"><b>診察と説明</b><span>10分</span></button><p hidden>画像を見ながら、分かったことと、次にすることをお話しします。要点は紙に書いてお渡しします。</p></li>
+        <li data-min="10" style="--min:10"><time>10:50</time><button type="button" aria-expanded="false"><b>会計</b><span>10分</span></button><p hidden>現金、クレジットカード、電子マネーが使えます。処方箋は、お好きな薬局で使えます。</p></li>
+        <li class="flow__end"><time>11:00</time></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 質問 -->
+  <section class="section wrap" aria-labelledby="faq-h">
+    <div class="split">
+      <div>
+        <h2 id="faq-h">よくいただく質問</h2>
+        <p class="lead"><a class="link" href="./reserve.html">診察を予約する<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      </div>
+      <div class="folds">
+        <details class="fold"><summary>予約なしでも診てもらえますか</summary><div class="fold__body"><p>受付時間のあいだは、予約がなくても診察します。予約の方を先にご案内するので、お待ちいただくことがあります。急に見えにくくなったときは、来る前にお電話ください。</p></div></details>
+        <details class="fold"><summary>車で行っても大丈夫ですか</summary><div class="fold__body"><p>瞳を開く検査をした日は、運転できません。初めての方、飛蚊症や糖尿病の検査の方は、バスか、ご家族の車でお越しください。</p></div></details>
+        <details class="fold"><summary>コンタクトレンズを着けたまま行ってもよいですか</summary><div class="fold__body"><p>検査の前に外します。ケースと、眼鏡をお持ちください。ハードレンズの方は、受診の前に外しておく日数をお電話でご案内します。</p></div></details>
+        <details class="fold"><summary>白内障と言われました。すぐに手術が必要ですか</summary><div class="fold__body"><p>多くの場合、急ぐ必要はありません。運転、読書、仕事で困っているかどうかを伺い、検査の結果と合わせて時期を相談します。</p></div></details>
+        <details class="fold"><summary>子どもの受診に、付き添いは必要ですか</summary><div class="fold__body"><p>中学生までは、保護者の方がごいっしょにお越しください。目薬で度数を測ると、数時間から数日、手元がぼやけることがあります。</p></div></details>
+        <details class="fold"><summary>ほかの病院の画像や紹介状は持っていったほうがよいですか</summary><div class="fold__body"><p>あればお持ちください。前の結果と比べられると、進み方が分かります。なくても受診できます。</p></div></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ここから共通の末尾（4ページとも同じ） -->
+<footer class="footer wrap">
+  <div class="footer__in">
+    <div>
+      <a class="logo" href="./index.html">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle class="logo__disc" cx="20" cy="20" r="19"/><path class="logo__slit" d="M21 4c9 9 9 23 0 32 4-9 4-23 0-32z"/></svg>
+        とおみ坂眼科
+      </a>
+      <address>〒000-0000 <span class="nb">神奈川県汐見市遠見坂2丁目14-3</span><br>汐見駅 東口から徒歩6分</address>
+    </div>
+    <div>
+      <a class="tel" href="tel:0460000123" style="color:#fff">046-000-0123</a>
+      <p>午前 9:00〜12:30<br>午後 14:30〜18:00<br>休診 木曜、土曜の午後、日曜、祝日<br>火曜の午後は手術のため、外来は休みです。</p>
+    </div>
+    <nav aria-label="ページの一覧">
+      <a href="./index.html">トップ</a>
+      <a href="./menu.html">診療案内・料金</a>
+      <a href="./clinic.html">医師紹介・院内設備</a>
+      <a href="./reserve.html">初診予約・アクセス</a>
+    </nav>
+  </div>
+  <!-- 公開するときは、この div.sample を4ページとも消してください -->
+  <div class="sample">
+    <p>このサイトは制作見本です。医院、人物、費用、住所は架空のものです。</p>
+    <div class="seg" role="group" aria-label="配色の見本">
+      <button type="button" data-set-theme="" aria-pressed="true">若葉</button>
+      <button type="button" data-set-theme="anzu" aria-pressed="false">杏</button>
+      <button type="button" data-set-theme="kiri" aria-pressed="false">霧</button>
+    </div>
+  </div>
+</footer>
+<div class="bar">
+  <a href="tel:0460000123"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>電話する</a>
+  <a href="./reserve.html">診察を予約する</a>
+</div>
+<!-- ここまで共通の末尾 -->
+<script src="./app.js"></script>
+</body>
+</html>
