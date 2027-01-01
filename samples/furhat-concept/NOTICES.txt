@@ -1,0 +1,4 @@
+three.js, MIT License, Copyright three.js authors. https://github.com/mrdoob/three.js
+MediaPipe canonical face model (basis for the mask relief, modified), Apache License 2.0, Copyright The MediaPipe Authors. https://github.com/google-ai-edge/mediapipe
+Familjen Grotesk and Schibsted Grotesk, SIL Open Font License 1.1. Licence texts are in fonts/.
+The Furhat name belongs to Furhat Robotics. This independent concept uses no Furhat Robotics photographs.
